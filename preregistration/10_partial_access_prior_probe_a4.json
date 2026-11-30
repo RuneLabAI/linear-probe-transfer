@@ -1,0 +1,11 @@
+{
+  "id": "10_partial_access_prior_probe_a4",
+  "study": "Partial-Access Prior-Regularized Probe (A4)",
+  "stage": "v7",
+  "recorded_timestamp_utc": "2026-11-29T18:51:23Z",
+  "script": "scripts/run_v7_revision_checks.py",
+  "result_json": "results/summary_v7_revision.json",
+  "format": "verbatim",
+  "rule": "Transfer helps under partial access iff the prior-regularized probe (primary: prior-regularized L2-logistic regression with penalty strength lambda chosen strictly on the k target examples, anchored to the LOFO multi-source N=600 mean_shift direction) beats both the native-k (best of native mean_shift and native L2-LR) and transfer-only probes by >= 0.01 median AUROC at k <= 16 on at least 3 of 4 mechanism tasks.",
+  "outcome": "NOT_MET (1/4 tasks met at k <= 16: TruthfulQA at k=16 achieved 0.8339 vs. 0.8170 native and 0.8219 transfer)."
+}

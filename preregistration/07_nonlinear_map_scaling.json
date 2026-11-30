@@ -1,0 +1,10 @@
+{
+  "id": "07_nonlinear_map_scaling",
+  "study": "Nonlinear Map Scaling (N in {600, 2k, 5k, 20k})",
+  "stage": "v6",
+  "script": "scripts/eval_nonlinear_maps.py",
+  "result_json": "results/summary_nonlinear_map.json",
+  "format": "verbatim",
+  "rule": "A nonlinear map HELPS iff, at some anchor size N, the best nonlinear map beats orthogonal Procrustes at the same N by >= 0.01 median transfer AUROC (mean_shift probe) on >= 3 of 5 tasks, with a paired bootstrap 95% CI excluding zero on each of those tasks, and no task loses more than 0.005 AUROC. Otherwise: LINEAR SUFFICIENT.",
+  "outcome": "NOT_MET (0/5 tasks at every N on both mean_shift and l2_lr(C*); 0/4 on the four mechanism tasks)."
+}

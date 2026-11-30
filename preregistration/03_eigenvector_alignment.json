@@ -1,0 +1,10 @@
+{
+  "id": "03_eigenvector_alignment",
+  "study": "Eigenvector Alignment (Original 12)",
+  "stage": "v4.1",
+  "script": "scripts/eval_eig_align.py",
+  "result_json": "results/summary_eig_align.json",
+  "format": "verbatim",
+  "rule": "Mechanism SUPPORTED iff on >= 3/4 tasks at 0.6 -> 0.6 (unit of aggregation = 12 directed pairs): (1) Median Spearman rho(log lambda_k, signed r_k) > +0.30 across the 12 directed pairs with >= 10/12 pairs positive (rho > 0); AND (2) Top-quartile source variance eigenvectors (Q1, highest lambda_k) exceed bottom-quartile non-zero eigenvectors (Q4, lowest lambda_k > 1e-8) in mean cross-model signed correlation r_k by >= +0.15 on >= 10/12 directed pairs; AND (3) Median cross-model probe cosine cos(R_{A->B} w_A(gamma), w_B(gamma)) increases monotonically as gamma -> 1.0 (gamma in {0.001, 0.01, 0.1, 0.3, 0.5, 0.9, 1.0}, allowing at most 1 adjacent inversion within 1-SD seed noise).",
+  "outcome": "MET (all three gates met on 4/4 tasks, 48/48 positive entries)."
+}

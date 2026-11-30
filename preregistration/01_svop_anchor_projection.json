@@ -1,0 +1,10 @@
+{
+  "id": "01_svop_anchor_projection",
+  "study": "Anchor-Subspace Projection (SV-OP)",
+  "stage": "v3",
+  "script": "scripts/eval_svop.py",
+  "result_json": "results/summary_svop_mechanism.json",
+  "format": "paraphrased_from_preregistration_log",
+  "rule": "Part A requires Spearman rho >= +0.50 (p < 0.001) between E_256(w) and above-chance cross-model transfer retention; Part B requires SV-OP (alpha=1.0) to beat l2_lr by >= +0.02 AUROC (95% CI > 0) on hh-rlhf and >= 2/3 other tasks, match or beat centered Relative Representations on TPR@1%FPR and PR-AUC, and hold XSTest cal200 tau_95 FPR <= 12.0%.",
+  "outcome": "NOT_MET (Part A rho=+0.01 core / -0.22 all; Part B degraded XSTest and MATH-500)."
+}

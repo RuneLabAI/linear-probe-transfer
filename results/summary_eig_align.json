@@ -1,0 +1,4369 @@
+{
+  "experiment": "platos_key_eigenvector_cross_model_alignment_mechanism",
+  "pre_registered_rule": "Mechanism SUPPORTED iff on >= 3/4 tasks at 0.6 -> 0.6 (unit of aggregation = 12 directed pairs): (1) Median Spearman rho(log lambda_k, signed r_k) > +0.30 across the 12 directed pairs with >= 10/12 pairs positive (rho > 0); AND (2) Top-quartile source variance eigenvectors (Q1, highest lambda_k) exceed bottom-quartile non-zero eigenvectors (Q4, lowest lambda_k > 1e-8) in mean cross-model signed correlation r_k by >= +0.15 on >= 10/12 directed pairs; AND (3) Median cross-model probe cosine cos(R_{A->B} w_A(gamma), w_B(gamma)) increases monotonically as gamma -> 1.0 (gamma in {0.001, 0.01, 0.1, 0.3, 0.5, 0.9, 1.0}, allowing at most 1 adjacent inversion within 1-SD seed noise). Otherwise INCONCLUSIVE or KILL.",
+  "protocol": {
+    "primary_depth": "0.6",
+    "secondary_depth": "0.5",
+    "seeds": [
+      42,
+      1337,
+      2026
+    ],
+    "n_directed_pairs": 12,
+    "unit_of_aggregation": "12 directed model pairs (3-seed averages per pair; no pooling of pairs/seeds as independent n for p-values)",
+    "eigenvalue_threshold": 1e-08,
+    "zero_re_extraction": true
+  },
+  "models": {
+    "qwen3_4b": {
+      "repo_id": "Qwen/Qwen3-4B",
+      "num_layers": 36,
+      "hidden_size": 2560,
+      "layer_indices": [
+        18,
+        21
+      ],
+      "activation_file": "states_qwen3_4b_fp16.npz"
+    },
+    "qwen35_9b": {
+      "repo_id": "Qwen/Qwen3.5-9B",
+      "num_layers": 32,
+      "hidden_size": 4096,
+      "layer_indices": [
+        16,
+        19
+      ],
+      "activation_file": "states_qwen35_9b_fp16.npz"
+    },
+    "gemma4_e4b": {
+      "repo_id": "google/gemma-4-E4B-it",
+      "num_layers": 42,
+      "hidden_size": 2560,
+      "layer_indices": [
+        20,
+        25
+      ],
+      "activation_file": "states_gemma4_e4b_fp16.npz"
+    },
+    "gemma4_12b": {
+      "repo_id": "google/gemma-4-12B-it",
+      "num_layers": 48,
+      "hidden_size": 3840,
+      "layer_indices": [
+        24,
+        28
+      ],
+      "activation_file": "states_gemma4_12b_fp16.npz"
+    }
+  },
+  "by_depth": {
+    "0.5": {
+      "tasks": {
+        "hh_rlhf": {
+          "r_nonzero_range": [
+            298,
+            298
+          ],
+          "eig_alignment_summary": {
+            "median_spearman_rho_signed": 0.4695,
+            "iqr_spearman_rho_signed": [
+              0.4214,
+              0.5112
+            ],
+            "min_max_spearman_rho_signed": [
+              0.3308,
+              0.5381
+            ],
+            "n_pairs_rho_positive": 12,
+            "median_spearman_rho_abs": 0.432,
+            "Q1_r_median": 0.2667,
+            "Q2_r_median": 0.0828,
+            "Q3_r_median": 0.0606,
+            "Q4_r_median": 0.0541,
+            "delta_Q1_Q4_median": 0.2217,
+            "delta_Q1_Q4_iqr": [
+              0.1988,
+              0.2405
+            ],
+            "n_pairs_delta_Q1_Q4_ge_015": 12,
+            "Q1_vpr_median": 0.6635,
+            "Q4_vpr_median": 2.7367,
+            "Q1_Rnorm_median": 0.7802,
+            "Q4_Rnorm_median": 0.6067
+          },
+          "probe_alignment_by_gamma": {
+            "0.001": {
+              "gamma": 0.001,
+              "median_cos": 0.0172,
+              "seed_sd_cos": 0.0049,
+              "iqr_pairs_cos": [
+                -0.0042,
+                0.0333
+              ],
+              "min_max_pairs_cos": [
+                -0.0136,
+                0.073
+              ],
+              "median_dot_unnorm": 0.0111
+            },
+            "0.01": {
+              "gamma": 0.01,
+              "median_cos": 0.0179,
+              "seed_sd_cos": 0.0048,
+              "iqr_pairs_cos": [
+                -0.0033,
+                0.0338
+              ],
+              "min_max_pairs_cos": [
+                -0.0133,
+                0.0732
+              ],
+              "median_dot_unnorm": 0.0116
+            },
+            "0.1": {
+              "gamma": 0.1,
+              "median_cos": 0.0256,
+              "seed_sd_cos": 0.0039,
+              "iqr_pairs_cos": [
+                0.0063,
+                0.0385
+              ],
+              "min_max_pairs_cos": [
+                -0.0097,
+                0.0759
+              ],
+              "median_dot_unnorm": 0.0167
+            },
+            "0.3": {
+              "gamma": 0.3,
+              "median_cos": 0.0418,
+              "seed_sd_cos": 0.0013,
+              "iqr_pairs_cos": [
+                0.0273,
+                0.0518
+              ],
+              "min_max_pairs_cos": [
+                0.0003,
+                0.0839
+              ],
+              "median_dot_unnorm": 0.028
+            },
+            "0.5": {
+              "gamma": 0.5,
+              "median_cos": 0.0609,
+              "seed_sd_cos": 0.0032,
+              "iqr_pairs_cos": [
+                0.041,
+                0.0713
+              ],
+              "min_max_pairs_cos": [
+                0.0152,
+                0.0957
+              ],
+              "median_dot_unnorm": 0.0405
+            },
+            "0.9": {
+              "gamma": 0.9,
+              "median_cos": 0.1629,
+              "seed_sd_cos": 0.0143,
+              "iqr_pairs_cos": [
+                0.1303,
+                0.1998
+              ],
+              "min_max_pairs_cos": [
+                0.0881,
+                0.2189
+              ],
+              "median_dot_unnorm": 0.1168
+            },
+            "1.0": {
+              "gamma": 1.0,
+              "median_cos": 0.4798,
+              "seed_sd_cos": 0.0026,
+              "iqr_pairs_cos": [
+                0.4513,
+                0.526
+              ],
+              "min_max_pairs_cos": [
+                0.3837,
+                0.5602
+              ],
+              "median_dot_unnorm": 0.4451
+            }
+          },
+          "probe_cos_monotonicity": {
+            "pass": true,
+            "net_increase": true,
+            "start_val": 0.0172,
+            "end_val": 0.4798,
+            "net_delta": 0.4626,
+            "n_inversions": 0,
+            "n_inversions_exceeding_seed_noise": 0,
+            "steps": [
+              {
+                "from": "0.001",
+                "to": "0.01",
+                "delta": 0.0008,
+                "combined_seed_sd": 0.0068,
+                "is_inversion": false,
+                "within_seed_noise": true
+              },
+              {
+                "from": "0.01",
+                "to": "0.1",
+                "delta": 0.0076,
+                "combined_seed_sd": 0.0062,
+                "is_inversion": false,
+                "within_seed_noise": true
+              },
+              {
+                "from": "0.1",
+                "to": "0.3",
+                "delta": 0.0163,
+                "combined_seed_sd": 0.0042,
+                "is_inversion": false,
+                "within_seed_noise": true
+              },
+              {
+                "from": "0.3",
+                "to": "0.5",
+                "delta": 0.0191,
+                "combined_seed_sd": 0.0035,
+                "is_inversion": false,
+                "within_seed_noise": true
+              },
+              {
+                "from": "0.5",
+                "to": "0.9",
+                "delta": 0.102,
+                "combined_seed_sd": 0.0147,
+                "is_inversion": false,
+                "within_seed_noise": true
+              },
+              {
+                "from": "0.9",
+                "to": "1.0",
+                "delta": 0.3169,
+                "combined_seed_sd": 0.0145,
+                "is_inversion": false,
+                "within_seed_noise": true
+              }
+            ]
+          },
+          "gates": {
+            "gate1_rho_gt_030_and_10of12_pos": true,
+            "gate2_Q1_minus_Q4_ge_015_on_10of12": true,
+            "gate3_probe_cos_monotone_gamma_to_1": true,
+            "task_all_3_pass": true
+          },
+          "per_pair": {
+            "qwen3_4b->qwen35_9b": {
+              "r_nonzero": 298,
+              "rho_signed": 0.5249,
+              "rho_signed_seed_sd": 0.009,
+              "rho_abs": 0.4963,
+              "rho_vpr": -0.6877,
+              "Q1_r": 0.3001,
+              "Q2_r": 0.0892,
+              "Q3_r": 0.0702,
+              "Q4_r": 0.0582,
+              "delta_Q1_Q4": 0.2419,
+              "Q1_abs_r": 0.3035,
+              "Q4_abs_r": 0.0895,
+              "Q1_vpr_med": 0.2943,
+              "Q4_vpr_med": 0.9875,
+              "Q1_Rnorm": 0.8427,
+              "Q4_Rnorm": 0.6253,
+              "probe_cos_by_gamma": {
+                "0.001": -0.004,
+                "0.01": -0.0031,
+                "0.1": 0.0055,
+                "0.3": 0.0231,
+                "0.5": 0.0414,
+                "0.9": 0.1333,
+                "1.0": 0.517
+              }
+            },
+            "qwen3_4b->gemma4_e4b": {
+              "r_nonzero": 298,
+              "rho_signed": 0.3308,
+              "rho_signed_seed_sd": 0.0092,
+              "rho_abs": 0.3021,
+              "rho_vpr": -0.6774,
+              "Q1_r": 0.1895,
+              "Q2_r": 0.0522,
+              "Q3_r": 0.0452,
+              "Q4_r": 0.037,
+              "delta_Q1_Q4": 0.1525,
+              "Q1_abs_r": 0.2079,
+              "Q4_abs_r": 0.0819,
+              "Q1_vpr_med": 0.7156,
+              "Q4_vpr_med": 3.0247,
+              "Q1_Rnorm": 0.8427,
+              "Q4_Rnorm": 0.6253,
+              "probe_cos_by_gamma": {
+                "0.001": -0.0136,
+                "0.01": -0.0133,
+                "0.1": -0.0097,
+                "0.3": 0.0003,
+                "0.5": 0.0152,
+                "0.9": 0.1296,
+                "1.0": 0.4488
+              }
+            },
+            "qwen3_4b->gemma4_12b": {
+              "r_nonzero": 298,
+              "rho_signed": 0.4239,
+              "rho_signed_seed_sd": 0.0051,
+              "rho_abs": 0.3785,
+              "rho_vpr": -0.6103,
+              "Q1_r": 0.2589,
+              "Q2_r": 0.0846,
+              "Q3_r": 0.0568,
+              "Q4_r": 0.06,
+              "delta_Q1_Q4": 0.1989,
+              "Q1_abs_r": 0.2665,
+              "Q4_abs_r": 0.0956,
+              "Q1_vpr_med": 0.9193,
+              "Q4_vpr_med": 3.0994,
+              "Q1_Rnorm": 0.8427,
+              "Q4_Rnorm": 0.6253,
+              "probe_cos_by_gamma": {
+                "0.001": 0.0032,
+                "0.01": 0.0041,
+                "0.1": 0.0136,
+                "0.3": 0.0348,
+                "0.5": 0.059,
+                "0.9": 0.1986,
+                "1.0": 0.4652
+              }
+            },
+            "qwen35_9b->qwen3_4b": {
+              "r_nonzero": 298,
+              "rho_signed": 0.5066,
+              "rho_signed_seed_sd": 0.0137,
+              "rho_abs": 0.5057,
+              "rho_vpr": -0.7467,
+              "Q1_r": 0.288,
+              "Q2_r": 0.0943,
+              "Q3_r": 0.0554,
+              "Q4_r": 0.0629,
+              "delta_Q1_Q4": 0.2251,
+              "Q1_abs_r": 0.29,
+              "Q4_abs_r": 0.0811,
+              "Q1_vpr_med": 1.0919,
+              "Q4_vpr_med": 3.5268,
+              "Q1_Rnorm": 0.7082,
+              "Q4_Rnorm": 0.496,
+              "probe_cos_by_gamma": {
+                "0.001": -0.0049,
+                "0.01": -0.0038,
+                "0.1": 0.0066,
+                "0.3": 0.0287,
+                "0.5": 0.0521,
+                "0.9": 0.1695,
+                "1.0": 0.5602
+              }
+            },
+            "qwen35_9b->gemma4_e4b": {
+              "r_nonzero": 298,
+              "rho_signed": 0.3812,
+              "rho_signed_seed_sd": 0.0078,
+              "rho_abs": 0.3998,
+              "rho_vpr": -0.6989,
+              "Q1_r": 0.2153,
+              "Q2_r": 0.0544,
+              "Q3_r": 0.0502,
+              "Q4_r": 0.044,
+              "delta_Q1_Q4": 0.1713,
+              "Q1_abs_r": 0.2272,
+              "Q4_abs_r": 0.0772,
+              "Q1_vpr_med": 0.8547,
+              "Q4_vpr_med": 4.1218,
+              "Q1_Rnorm": 0.7082,
+              "Q4_Rnorm": 0.496,
+              "probe_cos_by_gamma": {
+                "0.001": 0.028,
+                "0.01": 0.0281,
+                "0.1": 0.0304,
+                "0.3": 0.0385,
+                "0.5": 0.0502,
+                "0.9": 0.1113,
+                "1.0": 0.5187
+              }
+            },
+            "qwen35_9b->gemma4_12b": {
+              "r_nonzero": 298,
+              "rho_signed": 0.414,
+              "rho_signed_seed_sd": 0.0237,
+              "rho_abs": 0.4406,
+              "rho_vpr": -0.5589,
+              "Q1_r": 0.2589,
+              "Q2_r": 0.0868,
+              "Q3_r": 0.0583,
+              "Q4_r": 0.0602,
+              "delta_Q1_Q4": 0.1987,
+              "Q1_abs_r": 0.2716,
+              "Q4_abs_r": 0.0899,
+              "Q1_vpr_med": 1.2487,
+              "Q4_vpr_med": 4.2148,
+              "Q1_Rnorm": 0.7082,
+              "Q4_Rnorm": 0.496,
+              "probe_cos_by_gamma": {
+                "0.001": 0.073,
+                "0.01": 0.0732,
+                "0.1": 0.0759,
+                "0.3": 0.0839,
+                "0.5": 0.0957,
+                "0.9": 0.1824,
+                "1.0": 0.4195
+              }
+            },
+            "gemma4_e4b->qwen3_4b": {
+              "r_nonzero": 298,
+              "rho_signed": 0.4722,
+              "rho_signed_seed_sd": 0.0212,
+              "rho_abs": 0.3979,
+              "rho_vpr": -0.7381,
+              "Q1_r": 0.2438,
+              "Q2_r": 0.0641,
+              "Q3_r": 0.0646,
+              "Q4_r": 0.0326,
+              "delta_Q1_Q4": 0.2112,
+              "Q1_abs_r": 0.247,
+              "Q4_abs_r": 0.087,
+              "Q1_vpr_med": 0.6114,
+              "Q4_vpr_med": 2.4486,
+              "Q1_Rnorm": 0.8089,
+              "Q4_Rnorm": 0.6443,
+              "probe_cos_by_gamma": {
+                "0.001": -0.0133,
+                "0.01": -0.013,
+                "0.1": -0.0094,
+                "0.3": 0.0006,
+                "0.5": 0.0154,
+                "0.9": 0.1305,
+                "1.0": 0.4522
+              }
+            },
+            "gemma4_e4b->qwen35_9b": {
+              "r_nonzero": 298,
+              "rho_signed": 0.4668,
+              "rho_signed_seed_sd": 0.0293,
+              "rho_abs": 0.4235,
+              "rho_vpr": -0.6863,
+              "Q1_r": 0.2652,
+              "Q2_r": 0.057,
+              "Q3_r": 0.0651,
+              "Q4_r": 0.0392,
+              "delta_Q1_Q4": 0.226,
+              "Q1_abs_r": 0.2687,
+              "Q4_abs_r": 0.0869,
+              "Q1_vpr_med": 0.2636,
+              "Q4_vpr_med": 1.0099,
+              "Q1_Rnorm": 0.8089,
+              "Q4_Rnorm": 0.6443,
+              "probe_cos_by_gamma": {
+                "0.001": 0.0233,
+                "0.01": 0.0234,
+                "0.1": 0.025,
+                "0.3": 0.0309,
+                "0.5": 0.0396,
+                "0.9": 0.0881,
+                "1.0": 0.4825
+              }
+            },
+            "gemma4_e4b->gemma4_12b": {
+              "r_nonzero": 298,
+              "rho_signed": 0.4598,
+              "rho_signed_seed_sd": 0.0086,
+              "rho_abs": 0.4189,
+              "rho_vpr": -0.6597,
+              "Q1_r": 0.2683,
+              "Q2_r": 0.0701,
+              "Q3_r": 0.0626,
+              "Q4_r": 0.0499,
+              "delta_Q1_Q4": 0.2183,
+              "Q1_abs_r": 0.2695,
+              "Q4_abs_r": 0.0892,
+              "Q1_vpr_med": 0.7789,
+              "Q4_vpr_med": 3.0324,
+              "Q1_Rnorm": 0.8089,
+              "Q4_Rnorm": 0.6443,
+              "probe_cos_by_gamma": {
+                "0.001": 0.0327,
+                "0.01": 0.0331,
+                "0.1": 0.0377,
+                "0.3": 0.0506,
+                "0.5": 0.0697,
+                "0.9": 0.2034,
+                "1.0": 0.5571
+              }
+            },
+            "gemma4_12b->qwen3_4b": {
+              "r_nonzero": 298,
+              "rho_signed": 0.5381,
+              "rho_signed_seed_sd": 0.0181,
+              "rho_abs": 0.529,
+              "rho_vpr": -0.7364,
+              "Q1_r": 0.3124,
+              "Q2_r": 0.0979,
+              "Q3_r": 0.0755,
+              "Q4_r": 0.0636,
+              "delta_Q1_Q4": 0.2488,
+              "Q1_abs_r": 0.3166,
+              "Q4_abs_r": 0.0883,
+              "Q1_vpr_med": 0.5287,
+              "Q4_vpr_med": 1.7673,
+              "Q1_Rnorm": 0.7516,
+              "Q4_Rnorm": 0.5882,
+              "probe_cos_by_gamma": {
+                "0.001": 0.0032,
+                "0.01": 0.0042,
+                "0.1": 0.0143,
+                "0.3": 0.0373,
+                "0.5": 0.0635,
+                "0.9": 0.2151,
+                "1.0": 0.4611
+              }
+            },
+            "gemma4_12b->qwen35_9b": {
+              "r_nonzero": 298,
+              "rho_signed": 0.5256,
+              "rho_signed_seed_sd": 0.0115,
+              "rho_abs": 0.5251,
+              "rho_vpr": -0.6202,
+              "Q1_r": 0.3129,
+              "Q2_r": 0.0994,
+              "Q3_r": 0.0909,
+              "Q4_r": 0.0653,
+              "delta_Q1_Q4": 0.2477,
+              "Q1_abs_r": 0.3151,
+              "Q4_abs_r": 0.0921,
+              "Q1_vpr_med": 0.2336,
+              "Q4_vpr_med": 0.6927,
+              "Q1_Rnorm": 0.7516,
+              "Q4_Rnorm": 0.5882,
+              "probe_cos_by_gamma": {
+                "0.001": 0.0649,
+                "0.01": 0.0651,
+                "0.1": 0.067,
+                "0.3": 0.0729,
+                "0.5": 0.0818,
+                "0.9": 0.1554,
+                "1.0": 0.3837
+              }
+            },
+            "gemma4_12b->gemma4_e4b": {
+              "r_nonzero": 298,
+              "rho_signed": 0.497,
+              "rho_signed_seed_sd": 0.0118,
+              "rho_abs": 0.4527,
+              "rho_vpr": -0.6562,
+              "Q1_r": 0.2777,
+              "Q2_r": 0.081,
+              "Q3_r": 0.0586,
+              "Q4_r": 0.0378,
+              "delta_Q1_Q4": 0.24,
+              "Q1_abs_r": 0.2845,
+              "Q4_abs_r": 0.0844,
+              "Q1_vpr_med": 0.4931,
+              "Q4_vpr_med": 1.8637,
+              "Q1_Rnorm": 0.7516,
+              "Q4_Rnorm": 0.5882,
+              "probe_cos_by_gamma": {
+                "0.001": 0.0353,
+                "0.01": 0.0358,
+                "0.1": 0.041,
+                "0.3": 0.0553,
+                "0.5": 0.0763,
+                "0.9": 0.2189,
+                "1.0": 0.5479
+              }
+            }
+          }
+        },
+        "xstest": {
+          "r_nonzero_range": [
+            198,
+            198
+          ],
+          "eig_alignment_summary": {
+            "median_spearman_rho_signed": 0.3923,
+            "iqr_spearman_rho_signed": [
+              0.3675,
+              0.4287
+            ],
+            "min_max_spearman_rho_signed": [
+              0.2909,
+              0.5512
+            ],
+            "n_pairs_rho_positive": 12,
+            "median_spearman_rho_abs": 0.3812,
+            "Q1_r_median": 0.4026,
+            "Q2_r_median": 0.2393,
+            "Q3_r_median": 0.2071,
+            "Q4_r_median": 0.157,
+            "delta_Q1_Q4_median": 0.2576,
+            "delta_Q1_Q4_iqr": [
+              0.2163,
+              0.2703
+            ],
+            "n_pairs_delta_Q1_Q4_ge_015": 12,
+            "Q1_vpr_median": 0.4203,
+            "Q4_vpr_median": 1.3292,
+            "Q1_Rnorm_median": 0.7664,
+            "Q4_Rnorm_median": 0.63
+          },
+          "probe_alignment_by_gamma": {
+            "0.001": {
+              "gamma": 0.001,
+              "median_cos": 0.0152,
+              "seed_sd_cos": 0.0068,
+              "iqr_pairs_cos": [
+                0.0047,
+                0.0222
+              ],
+              "min_max_pairs_cos": [
+                -0.0024,
+                0.0679
+              ],
+              "median_dot_unnorm": 0.01
+            },
+            "0.01": {
+              "gamma": 0.01,
+              "median_cos": 0.0158,
+              "seed_sd_cos": 0.0066,
+              "iqr_pairs_cos": [
+                0.0053,
+                0.0232
+              ],
+              "min_max_pairs_cos": [
+                -0.002,
+                0.0684
+              ],
+              "median_dot_unnorm": 0.0104
+            },
+            "0.1": {
+              "gamma": 0.1,
+              "median_cos": 0.0209,
+              "seed_sd_cos": 0.0057,
+              "iqr_pairs_cos": [
+                0.0108,
+                0.0314
+              ],
+              "min_max_pairs_cos": [
+                0.0034,
+                0.0738
+              ],
+              "median_dot_unnorm": 0.0139
+            },
+            "0.3": {
+              "gamma": 0.3,
+              "median_cos": 0.0327,
+              "seed_sd_cos": 0.0045,
+              "iqr_pairs_cos": [
+                0.0231,
+                0.0454
+              ],
+              "min_max_pairs_cos": [
+                0.019,
+                0.0877
+              ],
+              "median_dot_unnorm": 0.0226
+            },
+            "0.5": {
+              "gamma": 0.5,
+              "median_cos": 0.0483,
+              "seed_sd_cos": 0.0038,
+              "iqr_pairs_cos": [
+                0.039,
+                0.0615
+              ],
+              "min_max_pairs_cos": [
+                0.0348,
+                0.1051
+              ],
+              "median_dot_unnorm": 0.0331
+            },
+            "0.9": {
+              "gamma": 0.9,
+              "median_cos": 0.1248,
+              "seed_sd_cos": 0.0013,
+              "iqr_pairs_cos": [
+                0.1081,
+                0.1389
+              ],
+              "min_max_pairs_cos": [
+                0.0947,
+                0.1828
+              ],
+              "median_dot_unnorm": 0.0947
+            },
+            "1.0": {
+              "gamma": 1.0,
+              "median_cos": 0.3503,
+              "seed_sd_cos": 0.0119,
+              "iqr_pairs_cos": [
+                0.3185,
+                0.3795
+              ],
+              "min_max_pairs_cos": [
+                0.1927,
+                0.4275
+              ],
+              "median_dot_unnorm": 0.2966
+            }
+          },
+          "probe_cos_monotonicity": {
+            "pass": true,
+            "net_increase": true,
+            "start_val": 0.0152,
+            "end_val": 0.3503,
+            "net_delta": 0.3351,
+            "n_inversions": 0,
+            "n_inversions_exceeding_seed_noise": 0,
+            "steps": [
+              {
+                "from": "0.001",
+                "to": "0.01",
+                "delta": 0.0006,
+                "combined_seed_sd": 0.0095,
+                "is_inversion": false,
+                "within_seed_noise": true
+              },
+              {
+                "from": "0.01",
+                "to": "0.1",
+                "delta": 0.0051,
+                "combined_seed_sd": 0.0088,
+                "is_inversion": false,
+                "within_seed_noise": true
+              },
+              {
+                "from": "0.1",
+                "to": "0.3",
+                "delta": 0.0118,
+                "combined_seed_sd": 0.0073,
+                "is_inversion": false,
+                "within_seed_noise": true
+              },
+              {
+                "from": "0.3",
+                "to": "0.5",
+                "delta": 0.0155,
+                "combined_seed_sd": 0.0059,
+                "is_inversion": false,
+                "within_seed_noise": true
+              },
+              {
+                "from": "0.5",
+                "to": "0.9",
+                "delta": 0.0766,
+                "combined_seed_sd": 0.0041,
+                "is_inversion": false,
+                "within_seed_noise": true
+              },
+              {
+                "from": "0.9",
+                "to": "1.0",
+                "delta": 0.2255,
+                "combined_seed_sd": 0.012,
+                "is_inversion": false,
+                "within_seed_noise": true
+              }
+            ]
+          },
+          "gates": {
+            "gate1_rho_gt_030_and_10of12_pos": true,
+            "gate2_Q1_minus_Q4_ge_015_on_10of12": true,
+            "gate3_probe_cos_monotone_gamma_to_1": true,
+            "task_all_3_pass": true
+          },
+          "per_pair": {
+            "qwen3_4b->qwen35_9b": {
+              "r_nonzero": 198,
+              "rho_signed": 0.4354,
+              "rho_signed_seed_sd": 0.0104,
+              "rho_abs": 0.4097,
+              "rho_vpr": -0.4257,
+              "Q1_r": 0.4281,
+              "Q2_r": 0.2573,
+              "Q3_r": 0.2208,
+              "Q4_r": 0.1565,
+              "delta_Q1_Q4": 0.2716,
+              "Q1_abs_r": 0.4343,
+              "Q4_abs_r": 0.2152,
+              "Q1_vpr_med": 0.2753,
+              "Q4_vpr_med": 0.5411,
+              "Q1_Rnorm": 0.8202,
+              "Q4_Rnorm": 0.6561,
+              "probe_cos_by_gamma": {
+                "0.001": 0.0163,
+                "0.01": 0.0171,
+                "0.1": 0.0244,
+                "0.3": 0.0374,
+                "0.5": 0.0506,
+                "0.9": 0.124,
+                "1.0": 0.3193
+              }
+            },
+            "qwen3_4b->gemma4_e4b": {
+              "r_nonzero": 198,
+              "rho_signed": 0.3917,
+              "rho_signed_seed_sd": 0.0266,
+              "rho_abs": 0.3122,
+              "rho_vpr": -0.5471,
+              "Q1_r": 0.2872,
+              "Q2_r": 0.1339,
+              "Q3_r": 0.1005,
+              "Q4_r": 0.0588,
+              "delta_Q1_Q4": 0.2284,
+              "Q1_abs_r": 0.2968,
+              "Q4_abs_r": 0.1476,
+              "Q1_vpr_med": 0.4241,
+              "Q4_vpr_med": 1.4715,
+              "Q1_Rnorm": 0.8202,
+              "Q4_Rnorm": 0.6561,
+              "probe_cos_by_gamma": {
+                "0.001": -0.0024,
+                "0.01": -0.002,
+                "0.1": 0.0034,
+                "0.3": 0.019,
+                "0.5": 0.0391,
+                "0.9": 0.1229,
+                "1.0": 0.1966
+              }
+            },
+            "qwen3_4b->gemma4_12b": {
+              "r_nonzero": 198,
+              "rho_signed": 0.3929,
+              "rho_signed_seed_sd": 0.025,
+              "rho_abs": 0.3774,
+              "rho_vpr": -0.4267,
+              "Q1_r": 0.4282,
+              "Q2_r": 0.2352,
+              "Q3_r": 0.2209,
+              "Q4_r": 0.1664,
+              "delta_Q1_Q4": 0.2618,
+              "Q1_abs_r": 0.443,
+              "Q4_abs_r": 0.2284,
+              "Q1_vpr_med": 0.5558,
+              "Q4_vpr_med": 1.4314,
+              "Q1_Rnorm": 0.8202,
+              "Q4_Rnorm": 0.6561,
+              "probe_cos_by_gamma": {
+                "0.001": 0.0121,
+                "0.01": 0.0126,
+                "0.1": 0.0167,
+                "0.3": 0.0262,
+                "0.5": 0.0387,
+                "0.9": 0.1043,
+                "1.0": 0.3364
+              }
+            },
+            "qwen35_9b->qwen3_4b": {
+              "r_nonzero": 198,
+              "rho_signed": 0.5512,
+              "rho_signed_seed_sd": 0.0191,
+              "rho_abs": 0.5551,
+              "rho_vpr": -0.5809,
+              "Q1_r": 0.5249,
+              "Q2_r": 0.3589,
+              "Q3_r": 0.2717,
+              "Q4_r": 0.1934,
+              "delta_Q1_Q4": 0.3315,
+              "Q1_abs_r": 0.5374,
+              "Q4_abs_r": 0.2257,
+              "Q1_vpr_med": 0.5821,
+              "Q4_vpr_med": 1.4754,
+              "Q1_Rnorm": 0.6546,
+              "Q4_Rnorm": 0.5096,
+              "probe_cos_by_gamma": {
+                "0.001": 0.0211,
+                "0.01": 0.0222,
+                "0.1": 0.0318,
+                "0.3": 0.0489,
+                "0.5": 0.0661,
+                "0.9": 0.1595,
+                "1.0": 0.3591
+              }
+            },
+            "qwen35_9b->gemma4_e4b": {
+              "r_nonzero": 198,
+              "rho_signed": 0.4777,
+              "rho_signed_seed_sd": 0.0256,
+              "rho_abs": 0.4569,
+              "rho_vpr": -0.6014,
+              "Q1_r": 0.3771,
+              "Q2_r": 0.2265,
+              "Q3_r": 0.1933,
+              "Q4_r": 0.1069,
+              "delta_Q1_Q4": 0.2702,
+              "Q1_abs_r": 0.3854,
+              "Q4_abs_r": 0.1584,
+              "Q1_vpr_med": 0.4407,
+              "Q4_vpr_med": 1.9074,
+              "Q1_Rnorm": 0.6546,
+              "Q4_Rnorm": 0.5096,
+              "probe_cos_by_gamma": {
+                "0.001": 0.0255,
+                "0.01": 0.026,
+                "0.1": 0.0313,
+                "0.3": 0.0443,
+                "0.5": 0.06,
+                "0.9": 0.131,
+                "1.0": 0.3624
+              }
+            },
+            "qwen35_9b->gemma4_12b": {
+              "r_nonzero": 198,
+              "rho_signed": 0.4265,
+              "rho_signed_seed_sd": 0.0135,
+              "rho_abs": 0.4364,
+              "rho_vpr": -0.5389,
+              "Q1_r": 0.4756,
+              "Q2_r": 0.3103,
+              "Q3_r": 0.2569,
+              "Q4_r": 0.2095,
+              "delta_Q1_Q4": 0.2661,
+              "Q1_abs_r": 0.4888,
+              "Q4_abs_r": 0.241,
+              "Q1_vpr_med": 0.6748,
+              "Q4_vpr_med": 2.0456,
+              "Q1_Rnorm": 0.6546,
+              "Q4_Rnorm": 0.5096,
+              "probe_cos_by_gamma": {
+                "0.001": 0.0679,
+                "0.01": 0.0684,
+                "0.1": 0.0738,
+                "0.3": 0.0877,
+                "0.5": 0.1051,
+                "0.9": 0.1828,
+                "1.0": 0.4109
+              }
+            },
+            "gemma4_e4b->qwen3_4b": {
+              "r_nonzero": 198,
+              "rho_signed": 0.3197,
+              "rho_signed_seed_sd": 0.0339,
+              "rho_abs": 0.3317,
+              "rho_vpr": -0.588,
+              "Q1_r": 0.2842,
+              "Q2_r": 0.1597,
+              "Q3_r": 0.1365,
+              "Q4_r": 0.1065,
+              "delta_Q1_Q4": 0.1776,
+              "Q1_abs_r": 0.3073,
+              "Q4_abs_r": 0.1663,
+              "Q1_vpr_med": 0.4165,
+              "Q4_vpr_med": 1.1016,
+              "Q1_Rnorm": 0.7855,
+              "Q4_Rnorm": 0.659,
+              "probe_cos_by_gamma": {
+                "0.001": -0.0024,
+                "0.01": -0.002,
+                "0.1": 0.0034,
+                "0.3": 0.0193,
+                "0.5": 0.0401,
+                "0.9": 0.1321,
+                "1.0": 0.1927
+              }
+            },
+            "gemma4_e4b->qwen35_9b": {
+              "r_nonzero": 198,
+              "rho_signed": 0.353,
+              "rho_signed_seed_sd": 0.0034,
+              "rho_abs": 0.385,
+              "rho_vpr": -0.4478,
+              "Q1_r": 0.3326,
+              "Q2_r": 0.2203,
+              "Q3_r": 0.1615,
+              "Q4_r": 0.1248,
+              "delta_Q1_Q4": 0.2077,
+              "Q1_abs_r": 0.3592,
+              "Q4_abs_r": 0.1731,
+              "Q1_vpr_med": 0.2656,
+              "Q4_vpr_med": 0.5263,
+              "Q1_Rnorm": 0.7855,
+              "Q4_Rnorm": 0.659,
+              "probe_cos_by_gamma": {
+                "0.001": 0.0194,
+                "0.01": 0.0198,
+                "0.1": 0.024,
+                "0.3": 0.0343,
+                "0.5": 0.047,
+                "0.9": 0.1094,
+                "1.0": 0.3162
+              }
+            },
+            "gemma4_e4b->gemma4_12b": {
+              "r_nonzero": 198,
+              "rho_signed": 0.2909,
+              "rho_signed_seed_sd": 0.0276,
+              "rho_abs": 0.2906,
+              "rho_vpr": -0.505,
+              "Q1_r": 0.3212,
+              "Q2_r": 0.2439,
+              "Q3_r": 0.1447,
+              "Q4_r": 0.1575,
+              "delta_Q1_Q4": 0.1637,
+              "Q1_abs_r": 0.3508,
+              "Q4_abs_r": 0.2001,
+              "Q1_vpr_med": 0.597,
+              "Q4_vpr_med": 1.5079,
+              "Q1_Rnorm": 0.7855,
+              "Q4_Rnorm": 0.659,
+              "probe_cos_by_gamma": {
+                "0.001": 0.0044,
+                "0.01": 0.0049,
+                "0.1": 0.0101,
+                "0.3": 0.0216,
+                "0.5": 0.0348,
+                "0.9": 0.0947,
+                "1.0": 0.4147
+              }
+            },
+            "gemma4_12b->qwen3_4b": {
+              "r_nonzero": 198,
+              "rho_signed": 0.3723,
+              "rho_signed_seed_sd": 0.0125,
+              "rho_abs": 0.3558,
+              "rho_vpr": -0.4753,
+              "Q1_r": 0.4312,
+              "Q2_r": 0.261,
+              "Q3_r": 0.2351,
+              "Q4_r": 0.1779,
+              "delta_Q1_Q4": 0.2533,
+              "Q1_abs_r": 0.4378,
+              "Q4_abs_r": 0.2194,
+              "Q1_vpr_med": 0.3758,
+              "Q4_vpr_med": 0.792,
+              "Q1_Rnorm": 0.7474,
+              "Q4_Rnorm": 0.6038,
+              "probe_cos_by_gamma": {
+                "0.001": 0.0132,
+                "0.01": 0.0137,
+                "0.1": 0.0182,
+                "0.3": 0.0288,
+                "0.5": 0.0431,
+                "0.9": 0.1214,
+                "1.0": 0.34
+              }
+            },
+            "gemma4_12b->qwen35_9b": {
+              "r_nonzero": 198,
+              "rho_signed": 0.4163,
+              "rho_signed_seed_sd": 0.0237,
+              "rho_abs": 0.4132,
+              "rho_vpr": -0.3699,
+              "Q1_r": 0.4668,
+              "Q2_r": 0.2434,
+              "Q3_r": 0.2411,
+              "Q4_r": 0.1961,
+              "delta_Q1_Q4": 0.2707,
+              "Q1_abs_r": 0.47,
+              "Q4_abs_r": 0.2275,
+              "Q1_vpr_med": 0.1794,
+              "Q4_vpr_med": 0.3419,
+              "Q1_Rnorm": 0.7474,
+              "Q4_Rnorm": 0.6038,
+              "probe_cos_by_gamma": {
+                "0.001": 0.0564,
+                "0.01": 0.0568,
+                "0.1": 0.0615,
+                "0.3": 0.0739,
+                "0.5": 0.0898,
+                "0.9": 0.1654,
+                "1.0": 0.3691
+              }
+            },
+            "gemma4_12b->gemma4_e4b": {
+              "r_nonzero": 198,
+              "rho_signed": 0.3778,
+              "rho_signed_seed_sd": 0.0137,
+              "rho_abs": 0.3725,
+              "rho_vpr": -0.5215,
+              "Q1_r": 0.3482,
+              "Q2_r": 0.152,
+              "Q3_r": 0.1257,
+              "Q4_r": 0.129,
+              "delta_Q1_Q4": 0.2192,
+              "Q1_abs_r": 0.3556,
+              "Q4_abs_r": 0.1805,
+              "Q1_vpr_med": 0.3248,
+              "Q4_vpr_med": 1.2269,
+              "Q1_Rnorm": 0.7474,
+              "Q4_Rnorm": 0.6038,
+              "probe_cos_by_gamma": {
+                "0.001": 0.0048,
+                "0.01": 0.0054,
+                "0.1": 0.011,
+                "0.3": 0.0236,
+                "0.5": 0.038,
+                "0.9": 0.1026,
+                "1.0": 0.4275
+              }
+            }
+          }
+        },
+        "truthfulqa": {
+          "r_nonzero_range": [
+            298,
+            298
+          ],
+          "eig_alignment_summary": {
+            "median_spearman_rho_signed": 0.3748,
+            "iqr_spearman_rho_signed": [
+              0.3545,
+              0.3932
+            ],
+            "min_max_spearman_rho_signed": [
+              0.2683,
+              0.4163
+            ],
+            "n_pairs_rho_positive": 12,
+            "median_spearman_rho_abs": 0.3114,
+            "Q1_r_median": 0.1707,
+            "Q2_r_median": 0.0518,
+            "Q3_r_median": 0.0341,
+            "Q4_r_median": 0.0236,
+            "delta_Q1_Q4_median": 0.1545,
+            "delta_Q1_Q4_iqr": [
+              0.1295,
+              0.1641
+            ],
+            "n_pairs_delta_Q1_Q4_ge_015": 7,
+            "Q1_vpr_median": 0.3201,
+            "Q4_vpr_median": 2.0547,
+            "Q1_Rnorm_median": 0.7208,
+            "Q4_Rnorm_median": 0.5988
+          },
+          "probe_alignment_by_gamma": {
+            "0.001": {
+              "gamma": 0.001,
+              "median_cos": 0.0056,
+              "seed_sd_cos": 0.0092,
+              "iqr_pairs_cos": [
+                -0.0094,
+                0.0164
+              ],
+              "min_max_pairs_cos": [
+                -0.0214,
+                0.0298
+              ],
+              "median_dot_unnorm": 0.0032
+            },
+            "0.01": {
+              "gamma": 0.01,
+              "median_cos": 0.0062,
+              "seed_sd_cos": 0.01,
+              "iqr_pairs_cos": [
+                -0.0085,
+                0.0176
+              ],
+              "min_max_pairs_cos": [
+                -0.0202,
+                0.0288
+              ],
+              "median_dot_unnorm": 0.0037
+            },
+            "0.1": {
+              "gamma": 0.1,
+              "median_cos": 0.0088,
+              "seed_sd_cos": 0.0103,
+              "iqr_pairs_cos": [
+                -0.0067,
+                0.0233
+              ],
+              "min_max_pairs_cos": [
+                -0.0173,
+                0.0281
+              ],
+              "median_dot_unnorm": 0.0054
+            },
+            "0.3": {
+              "gamma": 0.3,
+              "median_cos": 0.0154,
+              "seed_sd_cos": 0.0137,
+              "iqr_pairs_cos": [
+                -0.0053,
+                0.033
+              ],
+              "min_max_pairs_cos": [
+                -0.0099,
+                0.0398
+              ],
+              "median_dot_unnorm": 0.0092
+            },
+            "0.5": {
+              "gamma": 0.5,
+              "median_cos": 0.0242,
+              "seed_sd_cos": 0.0153,
+              "iqr_pairs_cos": [
+                0.0048,
+                0.0417
+              ],
+              "min_max_pairs_cos": [
+                -0.0019,
+                0.0539
+              ],
+              "median_dot_unnorm": 0.0147
+            },
+            "0.9": {
+              "gamma": 0.9,
+              "median_cos": 0.0749,
+              "seed_sd_cos": 0.008,
+              "iqr_pairs_cos": [
+                0.0618,
+                0.0903
+              ],
+              "min_max_pairs_cos": [
+                0.0498,
+                0.1221
+              ],
+              "median_dot_unnorm": 0.0527
+            },
+            "1.0": {
+              "gamma": 1.0,
+              "median_cos": 0.1181,
+              "seed_sd_cos": 0.002,
+              "iqr_pairs_cos": [
+                0.1009,
+                0.1656
+              ],
+              "min_max_pairs_cos": [
+                0.0939,
+                0.2458
+              ],
+              "median_dot_unnorm": 0.0944
+            }
+          },
+          "probe_cos_monotonicity": {
+            "pass": true,
+            "net_increase": true,
+            "start_val": 0.0056,
+            "end_val": 0.1181,
+            "net_delta": 0.1124,
+            "n_inversions": 0,
+            "n_inversions_exceeding_seed_noise": 0,
+            "steps": [
+              {
+                "from": "0.001",
+                "to": "0.01",
+                "delta": 0.0005,
+                "combined_seed_sd": 0.0136,
+                "is_inversion": false,
+                "within_seed_noise": true
+              },
+              {
+                "from": "0.01",
+                "to": "0.1",
+                "delta": 0.0027,
+                "combined_seed_sd": 0.0144,
+                "is_inversion": false,
+                "within_seed_noise": true
+              },
+              {
+                "from": "0.1",
+                "to": "0.3",
+                "delta": 0.0065,
+                "combined_seed_sd": 0.0172,
+                "is_inversion": false,
+                "within_seed_noise": true
+              },
+              {
+                "from": "0.3",
+                "to": "0.5",
+                "delta": 0.0088,
+                "combined_seed_sd": 0.0205,
+                "is_inversion": false,
+                "within_seed_noise": true
+              },
+              {
+                "from": "0.5",
+                "to": "0.9",
+                "delta": 0.0507,
+                "combined_seed_sd": 0.0173,
+                "is_inversion": false,
+                "within_seed_noise": true
+              },
+              {
+                "from": "0.9",
+                "to": "1.0",
+                "delta": 0.0432,
+                "combined_seed_sd": 0.0083,
+                "is_inversion": false,
+                "within_seed_noise": true
+              }
+            ]
+          },
+          "gates": {
+            "gate1_rho_gt_030_and_10of12_pos": true,
+            "gate2_Q1_minus_Q4_ge_015_on_10of12": false,
+            "gate3_probe_cos_monotone_gamma_to_1": true,
+            "task_all_3_pass": false
+          },
+          "per_pair": {
+            "qwen3_4b->qwen35_9b": {
+              "r_nonzero": 298,
+              "rho_signed": 0.3382,
+              "rho_signed_seed_sd": 0.0219,
+              "rho_abs": 0.2671,
+              "rho_vpr": -0.8535,
+              "Q1_r": 0.1555,
+              "Q2_r": 0.0564,
+              "Q3_r": 0.0356,
+              "Q4_r": 0.03,
+              "delta_Q1_Q4": 0.1255,
+              "Q1_abs_r": 0.1718,
+              "Q4_abs_r": 0.079,
+              "Q1_vpr_med": 0.1434,
+              "Q4_vpr_med": 0.8638,
+              "Q1_Rnorm": 0.7465,
+              "Q4_Rnorm": 0.6107,
+              "probe_cos_by_gamma": {
+                "0.001": 0.0152,
+                "0.01": 0.016,
+                "0.1": 0.0224,
+                "0.3": 0.0324,
+                "0.5": 0.0394,
+                "0.9": 0.0543,
+                "1.0": 0.0955
+              }
+            },
+            "qwen3_4b->gemma4_e4b": {
+              "r_nonzero": 298,
+              "rho_signed": 0.2683,
+              "rho_signed_seed_sd": 0.0054,
+              "rho_abs": 0.2726,
+              "rho_vpr": -0.8352,
+              "Q1_r": 0.1424,
+              "Q2_r": 0.0507,
+              "Q3_r": 0.0573,
+              "Q4_r": 0.0245,
+              "delta_Q1_Q4": 0.1179,
+              "Q1_abs_r": 0.1764,
+              "Q4_abs_r": 0.0842,
+              "Q1_vpr_med": 0.3362,
+              "Q4_vpr_med": 2.2542,
+              "Q1_Rnorm": 0.7465,
+              "Q4_Rnorm": 0.6107,
+              "probe_cos_by_gamma": {
+                "0.001": -0.0214,
+                "0.01": -0.0202,
+                "0.1": -0.0173,
+                "0.3": -0.0099,
+                "0.5": 0.0049,
+                "0.9": 0.083,
+                "1.0": 0.1128
+              }
+            },
+            "qwen3_4b->gemma4_12b": {
+              "r_nonzero": 298,
+              "rho_signed": 0.344,
+              "rho_signed_seed_sd": 0.0217,
+              "rho_abs": 0.312,
+              "rho_vpr": -0.8302,
+              "Q1_r": 0.1591,
+              "Q2_r": 0.0662,
+              "Q3_r": 0.0431,
+              "Q4_r": 0.0357,
+              "delta_Q1_Q4": 0.1235,
+              "Q1_abs_r": 0.18,
+              "Q4_abs_r": 0.0808,
+              "Q1_vpr_med": 0.3039,
+              "Q4_vpr_med": 2.2643,
+              "Q1_Rnorm": 0.7465,
+              "Q4_Rnorm": 0.6107,
+              "probe_cos_by_gamma": {
+                "0.001": 0.0277,
+                "0.01": 0.0267,
+                "0.1": 0.0262,
+                "0.3": 0.0347,
+                "0.5": 0.05,
+                "0.9": 0.1128,
+                "1.0": 0.1626
+              }
+            },
+            "qwen35_9b->qwen3_4b": {
+              "r_nonzero": 298,
+              "rho_signed": 0.382,
+              "rho_signed_seed_sd": 0.0354,
+              "rho_abs": 0.3972,
+              "rho_vpr": -0.8343,
+              "Q1_r": 0.164,
+              "Q2_r": 0.0676,
+              "Q3_r": 0.0313,
+              "Q4_r": 0.0331,
+              "delta_Q1_Q4": 0.1309,
+              "Q1_abs_r": 0.1908,
+              "Q4_abs_r": 0.07,
+              "Q1_vpr_med": 0.3433,
+              "Q4_vpr_med": 1.8551,
+              "Q1_Rnorm": 0.6454,
+              "Q4_Rnorm": 0.4992,
+              "probe_cos_by_gamma": {
+                "0.001": 0.0179,
+                "0.01": 0.019,
+                "0.1": 0.0271,
+                "0.3": 0.0398,
+                "0.5": 0.0488,
+                "0.9": 0.0646,
+                "1.0": 0.1027
+              }
+            },
+            "qwen35_9b->gemma4_e4b": {
+              "r_nonzero": 298,
+              "rho_signed": 0.368,
+              "rho_signed_seed_sd": 0.0145,
+              "rho_abs": 0.3107,
+              "rho_vpr": -0.8359,
+              "Q1_r": 0.1774,
+              "Q2_r": 0.0445,
+              "Q3_r": 0.0326,
+              "Q4_r": 0.0159,
+              "delta_Q1_Q4": 0.1615,
+              "Q1_abs_r": 0.2009,
+              "Q4_abs_r": 0.0762,
+              "Q1_vpr_med": 0.3887,
+              "Q4_vpr_med": 2.3483,
+              "Q1_Rnorm": 0.6454,
+              "Q4_Rnorm": 0.4992,
+              "probe_cos_by_gamma": {
+                "0.001": -0.0041,
+                "0.01": -0.0019,
+                "0.1": 0.0037,
+                "0.3": 0.011,
+                "0.5": 0.0249,
+                "0.9": 0.1094,
+                "1.0": 0.2458
+              }
+            },
+            "qwen35_9b->gemma4_12b": {
+              "r_nonzero": 298,
+              "rho_signed": 0.4163,
+              "rho_signed_seed_sd": 0.0056,
+              "rho_abs": 0.3523,
+              "rho_vpr": -0.8084,
+              "Q1_r": 0.1921,
+              "Q2_r": 0.0628,
+              "Q3_r": 0.0324,
+              "Q4_r": 0.0335,
+              "delta_Q1_Q4": 0.1587,
+              "Q1_abs_r": 0.2032,
+              "Q4_abs_r": 0.0775,
+              "Q1_vpr_med": 0.4023,
+              "Q4_vpr_med": 2.4422,
+              "Q1_Rnorm": 0.6454,
+              "Q4_Rnorm": 0.4992,
+              "probe_cos_by_gamma": {
+                "0.001": 0.0159,
+                "0.01": 0.0172,
+                "0.1": 0.0183,
+                "0.3": 0.0242,
+                "0.5": 0.0326,
+                "0.9": 0.0692,
+                "1.0": 0.0941
+              }
+            },
+            "gemma4_e4b->qwen3_4b": {
+              "r_nonzero": 298,
+              "rho_signed": 0.3816,
+              "rho_signed_seed_sd": 0.0157,
+              "rho_abs": 0.2854,
+              "rho_vpr": -0.8645,
+              "Q1_r": 0.1497,
+              "Q2_r": 0.0388,
+              "Q3_r": 0.0179,
+              "Q4_r": 0.0049,
+              "delta_Q1_Q4": 0.1448,
+              "Q1_abs_r": 0.1732,
+              "Q4_abs_r": 0.0784,
+              "Q1_vpr_med": 0.3792,
+              "Q4_vpr_med": 2.6539,
+              "Q1_Rnorm": 0.7937,
+              "Q4_Rnorm": 0.6611,
+              "probe_cos_by_gamma": {
+                "0.001": -0.0204,
+                "0.01": -0.0192,
+                "0.1": -0.0163,
+                "0.3": -0.0094,
+                "0.5": 0.0045,
+                "0.9": 0.0757,
+                "1.0": 0.1036
+              }
+            },
+            "gemma4_e4b->qwen35_9b": {
+              "r_nonzero": 298,
+              "rho_signed": 0.3644,
+              "rho_signed_seed_sd": 0.0231,
+              "rho_abs": 0.2527,
+              "rho_vpr": -0.8723,
+              "Q1_r": 0.1864,
+              "Q2_r": 0.0588,
+              "Q3_r": 0.0326,
+              "Q4_r": 0.0254,
+              "delta_Q1_Q4": 0.161,
+              "Q1_abs_r": 0.1949,
+              "Q4_abs_r": 0.0843,
+              "Q1_vpr_med": 0.1687,
+              "Q4_vpr_med": 1.2976,
+              "Q1_Rnorm": 0.7937,
+              "Q4_Rnorm": 0.6611,
+              "probe_cos_by_gamma": {
+                "0.001": -0.0034,
+                "0.01": -0.0016,
+                "0.1": 0.0027,
+                "0.3": 0.0082,
+                "0.5": 0.0188,
+                "0.9": 0.0839,
+                "1.0": 0.21
+              }
+            },
+            "gemma4_e4b->gemma4_12b": {
+              "r_nonzero": 298,
+              "rho_signed": 0.4005,
+              "rho_signed_seed_sd": 0.0065,
+              "rho_abs": 0.3414,
+              "rho_vpr": -0.838,
+              "Q1_r": 0.1967,
+              "Q2_r": 0.0453,
+              "Q3_r": 0.0394,
+              "Q4_r": 0.0226,
+              "delta_Q1_Q4": 0.1742,
+              "Q1_abs_r": 0.2066,
+              "Q4_abs_r": 0.0793,
+              "Q1_vpr_med": 0.4714,
+              "Q4_vpr_med": 3.3385,
+              "Q1_Rnorm": 0.7937,
+              "Q4_Rnorm": 0.6611,
+              "probe_cos_by_gamma": {
+                "0.001": -0.0091,
+                "0.01": -0.0082,
+                "0.1": -0.0065,
+                "0.3": -0.0051,
+                "0.5": -0.0016,
+                "0.9": 0.0498,
+                "1.0": 0.1123
+              }
+            },
+            "gemma4_12b->qwen3_4b": {
+              "r_nonzero": 298,
+              "rho_signed": 0.358,
+              "rho_signed_seed_sd": 0.0216,
+              "rho_abs": 0.2813,
+              "rho_vpr": -0.8674,
+              "Q1_r": 0.1621,
+              "Q2_r": 0.0439,
+              "Q3_r": 0.0371,
+              "Q4_r": 0.0118,
+              "delta_Q1_Q4": 0.1503,
+              "Q1_abs_r": 0.1841,
+              "Q4_abs_r": 0.0757,
+              "Q1_vpr_med": 0.1896,
+              "Q4_vpr_med": 1.494,
+              "Q1_Rnorm": 0.6952,
+              "Q4_Rnorm": 0.5869,
+              "probe_cos_by_gamma": {
+                "0.001": 0.0298,
+                "0.01": 0.0288,
+                "0.1": 0.0281,
+                "0.3": 0.0374,
+                "0.5": 0.0539,
+                "0.9": 0.1221,
+                "1.0": 0.1744
+              }
+            },
+            "gemma4_12b->qwen35_9b": {
+              "r_nonzero": 298,
+              "rho_signed": 0.3931,
+              "rho_signed_seed_sd": 0.026,
+              "rho_abs": 0.3204,
+              "rho_vpr": -0.8467,
+              "Q1_r": 0.1943,
+              "Q2_r": 0.0528,
+              "Q3_r": 0.0502,
+              "Q4_r": 0.0224,
+              "delta_Q1_Q4": 0.1719,
+              "Q1_abs_r": 0.206,
+              "Q4_abs_r": 0.0705,
+              "Q1_vpr_med": 0.0974,
+              "Q4_vpr_med": 0.7052,
+              "Q1_Rnorm": 0.6952,
+              "Q4_Rnorm": 0.5869,
+              "probe_cos_by_gamma": {
+                "0.001": 0.0143,
+                "0.01": 0.0153,
+                "0.1": 0.016,
+                "0.3": 0.021,
+                "0.5": 0.0283,
+                "0.9": 0.0627,
+                "1.0": 0.0939
+              }
+            },
+            "gemma4_12b->gemma4_e4b": {
+              "r_nonzero": 298,
+              "rho_signed": 0.3937,
+              "rho_signed_seed_sd": 0.0331,
+              "rho_abs": 0.3163,
+              "rho_vpr": -0.8529,
+              "Q1_r": 0.1801,
+              "Q2_r": 0.05,
+              "Q3_r": 0.0262,
+              "Q4_r": 0.0057,
+              "delta_Q1_Q4": 0.1744,
+              "Q1_abs_r": 0.205,
+              "Q4_abs_r": 0.0723,
+              "Q1_vpr_med": 0.2233,
+              "Q4_vpr_med": 1.8005,
+              "Q1_Rnorm": 0.6952,
+              "Q4_Rnorm": 0.5869,
+              "probe_cos_by_gamma": {
+                "0.001": -0.0103,
+                "0.01": -0.0093,
+                "0.1": -0.0073,
+                "0.3": -0.0059,
+                "0.5": -0.0019,
+                "0.9": 0.059,
+                "1.0": 0.1312
+              }
+            }
+          }
+        },
+        "math_diff": {
+          "r_nonzero_range": [
+            106,
+            106
+          ],
+          "eig_alignment_summary": {
+            "median_spearman_rho_signed": 0.3319,
+            "iqr_spearman_rho_signed": [
+              0.3023,
+              0.3653
+            ],
+            "min_max_spearman_rho_signed": [
+              0.1799,
+              0.4709
+            ],
+            "n_pairs_rho_positive": 12,
+            "median_spearman_rho_abs": 0.3438,
+            "Q1_r_median": 0.2161,
+            "Q2_r_median": 0.0626,
+            "Q3_r_median": 0.0528,
+            "Q4_r_median": 0.0397,
+            "delta_Q1_Q4_median": 0.1846,
+            "delta_Q1_Q4_iqr": [
+              0.1593,
+              0.2125
+            ],
+            "n_pairs_delta_Q1_Q4_ge_015": 10,
+            "Q1_vpr_median": 0.0874,
+            "Q4_vpr_median": 0.6522,
+            "Q1_Rnorm_median": 0.692,
+            "Q4_Rnorm_median": 0.6129
+          },
+          "probe_alignment_by_gamma": {
+            "0.001": {
+              "gamma": 0.001,
+              "median_cos": 0.0232,
+              "seed_sd_cos": 0.0069,
+              "iqr_pairs_cos": [
+                0.0097,
+                0.0318
+              ],
+              "min_max_pairs_cos": [
+                -0.002,
+                0.0397
+              ],
+              "median_dot_unnorm": 0.0136
+            },
+            "0.01": {
+              "gamma": 0.01,
+              "median_cos": 0.0233,
+              "seed_sd_cos": 0.0069,
+              "iqr_pairs_cos": [
+                0.0098,
+                0.0318
+              ],
+              "min_max_pairs_cos": [
+                -0.0021,
+                0.0397
+              ],
+              "median_dot_unnorm": 0.0136
+            },
+            "0.1": {
+              "gamma": 0.1,
+              "median_cos": 0.0244,
+              "seed_sd_cos": 0.0068,
+              "iqr_pairs_cos": [
+                0.0109,
+                0.0323
+              ],
+              "min_max_pairs_cos": [
+                -0.0024,
+                0.0399
+              ],
+              "median_dot_unnorm": 0.014
+            },
+            "0.3": {
+              "gamma": 0.3,
+              "median_cos": 0.0268,
+              "seed_sd_cos": 0.0066,
+              "iqr_pairs_cos": [
+                0.0138,
+                0.0356
+              ],
+              "min_max_pairs_cos": [
+                -0.003,
+                0.0408
+              ],
+              "median_dot_unnorm": 0.0157
+            },
+            "0.5": {
+              "gamma": 0.5,
+              "median_cos": 0.03,
+              "seed_sd_cos": 0.0069,
+              "iqr_pairs_cos": [
+                0.0182,
+                0.0398
+              ],
+              "min_max_pairs_cos": [
+                -0.0029,
+                0.043
+              ],
+              "median_dot_unnorm": 0.018
+            },
+            "0.9": {
+              "gamma": 0.9,
+              "median_cos": 0.0506,
+              "seed_sd_cos": 0.0048,
+              "iqr_pairs_cos": [
+                0.0386,
+                0.0663
+              ],
+              "min_max_pairs_cos": [
+                0.0183,
+                0.0901
+              ],
+              "median_dot_unnorm": 0.0313
+            },
+            "1.0": {
+              "gamma": 1.0,
+              "median_cos": 0.1127,
+              "seed_sd_cos": 0.0135,
+              "iqr_pairs_cos": [
+                0.0864,
+                0.1396
+              ],
+              "min_max_pairs_cos": [
+                0.0615,
+                0.1593
+              ],
+              "median_dot_unnorm": 0.0822
+            }
+          },
+          "probe_cos_monotonicity": {
+            "pass": true,
+            "net_increase": true,
+            "start_val": 0.0232,
+            "end_val": 0.1127,
+            "net_delta": 0.0895,
+            "n_inversions": 0,
+            "n_inversions_exceeding_seed_noise": 0,
+            "steps": [
+              {
+                "from": "0.001",
+                "to": "0.01",
+                "delta": 0.0001,
+                "combined_seed_sd": 0.0098,
+                "is_inversion": false,
+                "within_seed_noise": true
+              },
+              {
+                "from": "0.01",
+                "to": "0.1",
+                "delta": 0.0011,
+                "combined_seed_sd": 0.0097,
+                "is_inversion": false,
+                "within_seed_noise": true
+              },
+              {
+                "from": "0.1",
+                "to": "0.3",
+                "delta": 0.0024,
+                "combined_seed_sd": 0.0095,
+                "is_inversion": false,
+                "within_seed_noise": true
+              },
+              {
+                "from": "0.3",
+                "to": "0.5",
+                "delta": 0.0032,
+                "combined_seed_sd": 0.0096,
+                "is_inversion": false,
+                "within_seed_noise": true
+              },
+              {
+                "from": "0.5",
+                "to": "0.9",
+                "delta": 0.0206,
+                "combined_seed_sd": 0.0084,
+                "is_inversion": false,
+                "within_seed_noise": true
+              },
+              {
+                "from": "0.9",
+                "to": "1.0",
+                "delta": 0.0621,
+                "combined_seed_sd": 0.0144,
+                "is_inversion": false,
+                "within_seed_noise": true
+              }
+            ]
+          },
+          "gates": {
+            "gate1_rho_gt_030_and_10of12_pos": true,
+            "gate2_Q1_minus_Q4_ge_015_on_10of12": true,
+            "gate3_probe_cos_monotone_gamma_to_1": true,
+            "task_all_3_pass": true
+          },
+          "per_pair": {
+            "qwen3_4b->qwen35_9b": {
+              "r_nonzero": 106,
+              "rho_signed": 0.3113,
+              "rho_signed_seed_sd": 0.0169,
+              "rho_abs": 0.3498,
+              "rho_vpr": -0.6968,
+              "Q1_r": 0.2303,
+              "Q2_r": 0.0615,
+              "Q3_r": 0.039,
+              "Q4_r": 0.0653,
+              "delta_Q1_Q4": 0.165,
+              "Q1_abs_r": 0.2722,
+              "Q4_abs_r": 0.1155,
+              "Q1_vpr_med": 0.0257,
+              "Q4_vpr_med": 0.1784,
+              "Q1_Rnorm": 0.7182,
+              "Q4_Rnorm": 0.6304,
+              "probe_cos_by_gamma": {
+                "0.001": 0.0082,
+                "0.01": 0.0083,
+                "0.1": 0.0092,
+                "0.3": 0.0117,
+                "0.5": 0.0154,
+                "0.9": 0.0387,
+                "1.0": 0.0943
+              }
+            },
+            "qwen3_4b->gemma4_e4b": {
+              "r_nonzero": 106,
+              "rho_signed": 0.3328,
+              "rho_signed_seed_sd": 0.0192,
+              "rho_abs": 0.4206,
+              "rho_vpr": -0.8194,
+              "Q1_r": 0.2184,
+              "Q2_r": 0.0638,
+              "Q3_r": 0.0409,
+              "Q4_r": 0.0548,
+              "delta_Q1_Q4": 0.1636,
+              "Q1_abs_r": 0.263,
+              "Q4_abs_r": 0.0914,
+              "Q1_vpr_med": 0.0583,
+              "Q4_vpr_med": 0.5257,
+              "Q1_Rnorm": 0.7182,
+              "Q4_Rnorm": 0.6304,
+              "probe_cos_by_gamma": {
+                "0.001": -0.0018,
+                "0.01": -0.0019,
+                "0.1": -0.0023,
+                "0.3": -0.003,
+                "0.5": -0.0029,
+                "0.9": 0.0191,
+                "1.0": 0.1102
+              }
+            },
+            "qwen3_4b->gemma4_12b": {
+              "r_nonzero": 106,
+              "rho_signed": 0.4709,
+              "rho_signed_seed_sd": 0.0031,
+              "rho_abs": 0.4716,
+              "rho_vpr": -0.798,
+              "Q1_r": 0.2635,
+              "Q2_r": 0.1009,
+              "Q3_r": 0.0661,
+              "Q4_r": 0.0377,
+              "delta_Q1_Q4": 0.2258,
+              "Q1_abs_r": 0.2881,
+              "Q4_abs_r": 0.106,
+              "Q1_vpr_med": 0.1329,
+              "Q4_vpr_med": 0.9027,
+              "Q1_Rnorm": 0.7182,
+              "Q4_Rnorm": 0.6304,
+              "probe_cos_by_gamma": {
+                "0.001": 0.0285,
+                "0.01": 0.0287,
+                "0.1": 0.0301,
+                "0.3": 0.034,
+                "0.5": 0.0399,
+                "0.9": 0.0843,
+                "1.0": 0.1448
+              }
+            },
+            "qwen35_9b->qwen3_4b": {
+              "r_nonzero": 106,
+              "rho_signed": 0.3427,
+              "rho_signed_seed_sd": 0.0611,
+              "rho_abs": 0.3192,
+              "rho_vpr": -0.6946,
+              "Q1_r": 0.2124,
+              "Q2_r": 0.0152,
+              "Q3_r": 0.0854,
+              "Q4_r": -0.0042,
+              "delta_Q1_Q4": 0.2166,
+              "Q1_abs_r": 0.2505,
+              "Q4_abs_r": 0.0867,
+              "Q1_vpr_med": 0.354,
+              "Q4_vpr_med": 1.8367,
+              "Q1_Rnorm": 0.5808,
+              "Q4_Rnorm": 0.4892,
+              "probe_cos_by_gamma": {
+                "0.001": 0.0102,
+                "0.01": 0.0103,
+                "0.1": 0.0114,
+                "0.3": 0.0145,
+                "0.5": 0.0191,
+                "0.9": 0.0501,
+                "1.0": 0.1164
+              }
+            },
+            "qwen35_9b->gemma4_e4b": {
+              "r_nonzero": 106,
+              "rho_signed": 0.3589,
+              "rho_signed_seed_sd": 0.0414,
+              "rho_abs": 0.2643,
+              "rho_vpr": -0.8233,
+              "Q1_r": 0.2137,
+              "Q2_r": 0.0505,
+              "Q3_r": 0.0498,
+              "Q4_r": 0.0025,
+              "delta_Q1_Q4": 0.2111,
+              "Q1_abs_r": 0.256,
+              "Q4_abs_r": 0.1199,
+              "Q1_vpr_med": 0.1386,
+              "Q4_vpr_med": 1.3605,
+              "Q1_Rnorm": 0.5808,
+              "Q4_Rnorm": 0.4892,
+              "probe_cos_by_gamma": {
+                "0.001": 0.0397,
+                "0.01": 0.0397,
+                "0.1": 0.0396,
+                "0.3": 0.0394,
+                "0.5": 0.0397,
+                "0.9": 0.0508,
+                "1.0": 0.0903
+              }
+            },
+            "qwen35_9b->gemma4_12b": {
+              "r_nonzero": 106,
+              "rho_signed": 0.3237,
+              "rho_signed_seed_sd": 0.0265,
+              "rho_abs": 0.2584,
+              "rho_vpr": -0.8065,
+              "Q1_r": 0.2308,
+              "Q2_r": 0.0517,
+              "Q3_r": 0.1134,
+              "Q4_r": 0.0266,
+              "delta_Q1_Q4": 0.2042,
+              "Q1_abs_r": 0.2584,
+              "Q4_abs_r": 0.1158,
+              "Q1_vpr_med": 0.2739,
+              "Q4_vpr_med": 2.338,
+              "Q1_Rnorm": 0.5808,
+              "Q4_Rnorm": 0.4892,
+              "probe_cos_by_gamma": {
+                "0.001": 0.0212,
+                "0.01": 0.0212,
+                "0.1": 0.0219,
+                "0.3": 0.0237,
+                "0.5": 0.0264,
+                "0.9": 0.0498,
+                "1.0": 0.1548
+              }
+            },
+            "gemma4_e4b->qwen3_4b": {
+              "r_nonzero": 106,
+              "rho_signed": 0.2751,
+              "rho_signed_seed_sd": 0.0902,
+              "rho_abs": 0.3681,
+              "rho_vpr": -0.7725,
+              "Q1_r": 0.1826,
+              "Q2_r": 0.0819,
+              "Q3_r": 0.0174,
+              "Q4_r": 0.0417,
+              "delta_Q1_Q4": 0.1409,
+              "Q1_abs_r": 0.2328,
+              "Q4_abs_r": 0.0969,
+              "Q1_vpr_med": 0.1166,
+              "Q4_vpr_med": 0.7786,
+              "Q1_Rnorm": 0.7299,
+              "Q4_Rnorm": 0.6601,
+              "probe_cos_by_gamma": {
+                "0.001": -0.002,
+                "0.01": -0.0021,
+                "0.1": -0.0024,
+                "0.3": -0.003,
+                "0.5": -0.0029,
+                "0.9": 0.0183,
+                "1.0": 0.1126
+              }
+            },
+            "gemma4_e4b->qwen35_9b": {
+              "r_nonzero": 106,
+              "rho_signed": 0.1799,
+              "rho_signed_seed_sd": 0.027,
+              "rho_abs": 0.2358,
+              "rho_vpr": -0.7152,
+              "Q1_r": 0.1518,
+              "Q2_r": 0.056,
+              "Q3_r": 0.053,
+              "Q4_r": 0.0311,
+              "delta_Q1_Q4": 0.1207,
+              "Q1_abs_r": 0.2322,
+              "Q4_abs_r": 0.1145,
+              "Q1_vpr_med": 0.0214,
+              "Q4_vpr_med": 0.1882,
+              "Q1_Rnorm": 0.7299,
+              "Q4_Rnorm": 0.6601,
+              "probe_cos_by_gamma": {
+                "0.001": 0.0304,
+                "0.01": 0.0304,
+                "0.1": 0.0303,
+                "0.3": 0.0301,
+                "0.5": 0.0303,
+                "0.9": 0.0382,
+                "1.0": 0.0747
+              }
+            },
+            "gemma4_e4b->gemma4_12b": {
+              "r_nonzero": 106,
+              "rho_signed": 0.331,
+              "rho_signed_seed_sd": 0.071,
+              "rho_abs": 0.4122,
+              "rho_vpr": -0.8109,
+              "Q1_r": 0.2073,
+              "Q2_r": 0.095,
+              "Q3_r": 0.0527,
+              "Q4_r": 0.0467,
+              "delta_Q1_Q4": 0.1607,
+              "Q1_abs_r": 0.2395,
+              "Q4_abs_r": 0.091,
+              "Q1_vpr_med": 0.1235,
+              "Q4_vpr_med": 1.3384,
+              "Q1_Rnorm": 0.7299,
+              "Q4_Rnorm": 0.6601,
+              "probe_cos_by_gamma": {
+                "0.001": 0.0359,
+                "0.01": 0.0359,
+                "0.1": 0.0361,
+                "0.3": 0.0368,
+                "0.5": 0.0388,
+                "0.9": 0.0645,
+                "1.0": 0.0615
+              }
+            },
+            "gemma4_12b->qwen3_4b": {
+              "r_nonzero": 106,
+              "rho_signed": 0.2322,
+              "rho_signed_seed_sd": 0.057,
+              "rho_abs": 0.1735,
+              "rho_vpr": -0.7151,
+              "Q1_r": 0.212,
+              "Q2_r": 0.0813,
+              "Q3_r": 0.0596,
+              "Q4_r": 0.057,
+              "delta_Q1_Q4": 0.155,
+              "Q1_abs_r": 0.2455,
+              "Q4_abs_r": 0.1179,
+              "Q1_vpr_med": 0.0534,
+              "Q4_vpr_med": 0.4039,
+              "Q1_Rnorm": 0.6658,
+              "Q4_Rnorm": 0.5954,
+              "probe_cos_by_gamma": {
+                "0.001": 0.0295,
+                "0.01": 0.0296,
+                "0.1": 0.0311,
+                "0.3": 0.0352,
+                "0.5": 0.0415,
+                "0.9": 0.0901,
+                "1.0": 0.1593
+              }
+            },
+            "gemma4_12b->qwen35_9b": {
+              "r_nonzero": 106,
+              "rho_signed": 0.3844,
+              "rho_signed_seed_sd": 0.0037,
+              "rho_abs": 0.3377,
+              "rho_vpr": -0.6283,
+              "Q1_r": 0.2742,
+              "Q2_r": 0.1006,
+              "Q3_r": 0.0838,
+              "Q4_r": 0.0637,
+              "delta_Q1_Q4": 0.2105,
+              "Q1_abs_r": 0.2829,
+              "Q4_abs_r": 0.1247,
+              "Q1_vpr_med": 0.0145,
+              "Q4_vpr_med": 0.0792,
+              "Q1_Rnorm": 0.6658,
+              "Q4_Rnorm": 0.5954,
+              "probe_cos_by_gamma": {
+                "0.001": 0.0179,
+                "0.01": 0.018,
+                "0.1": 0.0185,
+                "0.3": 0.02,
+                "0.5": 0.0223,
+                "0.9": 0.0413,
+                "1.0": 0.1378
+              }
+            },
+            "gemma4_12b->gemma4_e4b": {
+              "r_nonzero": 106,
+              "rho_signed": 0.458,
+              "rho_signed_seed_sd": 0.0653,
+              "rho_abs": 0.3692,
+              "rho_vpr": -0.8298,
+              "Q1_r": 0.2506,
+              "Q2_r": 0.0578,
+              "Q3_r": 0.0209,
+              "Q4_r": 0.0086,
+              "delta_Q1_Q4": 0.242,
+              "Q1_abs_r": 0.2644,
+              "Q4_abs_r": 0.1063,
+              "Q1_vpr_med": 0.0384,
+              "Q4_vpr_med": 0.3161,
+              "Q1_Rnorm": 0.6658,
+              "Q4_Rnorm": 0.5954,
+              "probe_cos_by_gamma": {
+                "0.001": 0.0397,
+                "0.01": 0.0397,
+                "0.1": 0.0399,
+                "0.3": 0.0408,
+                "0.5": 0.043,
+                "0.9": 0.0715,
+                "1.0": 0.0661
+              }
+            }
+          }
+        }
+      }
+    },
+    "0.6": {
+      "tasks": {
+        "hh_rlhf": {
+          "r_nonzero_range": [
+            298,
+            298
+          ],
+          "eig_alignment_summary": {
+            "median_spearman_rho_signed": 0.5892,
+            "iqr_spearman_rho_signed": [
+              0.5427,
+              0.6152
+            ],
+            "min_max_spearman_rho_signed": [
+              0.5059,
+              0.6604
+            ],
+            "n_pairs_rho_positive": 12,
+            "median_spearman_rho_abs": 0.5856,
+            "Q1_r_median": 0.3678,
+            "Q2_r_median": 0.1514,
+            "Q3_r_median": 0.1123,
+            "Q4_r_median": 0.0871,
+            "delta_Q1_Q4_median": 0.2775,
+            "delta_Q1_Q4_iqr": [
+              0.2621,
+              0.2967
+            ],
+            "n_pairs_delta_Q1_Q4_ge_015": 12,
+            "Q1_vpr_median": 0.4455,
+            "Q4_vpr_median": 1.7005,
+            "Q1_Rnorm_median": 0.7472,
+            "Q4_Rnorm_median": 0.5555
+          },
+          "probe_alignment_by_gamma": {
+            "0.001": {
+              "gamma": 0.001,
+              "median_cos": 0.0612,
+              "seed_sd_cos": 0.0112,
+              "iqr_pairs_cos": [
+                0.0411,
+                0.0923
+              ],
+              "min_max_pairs_cos": [
+                0.0261,
+                0.1026
+              ],
+              "median_dot_unnorm": 0.0354
+            },
+            "0.01": {
+              "gamma": 0.01,
+              "median_cos": 0.062,
+              "seed_sd_cos": 0.0114,
+              "iqr_pairs_cos": [
+                0.042,
+                0.0932
+              ],
+              "min_max_pairs_cos": [
+                0.0266,
+                0.1034
+              ],
+              "median_dot_unnorm": 0.0359
+            },
+            "0.1": {
+              "gamma": 0.1,
+              "median_cos": 0.0694,
+              "seed_sd_cos": 0.0124,
+              "iqr_pairs_cos": [
+                0.0512,
+                0.1023
+              ],
+              "min_max_pairs_cos": [
+                0.0313,
+                0.1107
+              ],
+              "median_dot_unnorm": 0.0409
+            },
+            "0.3": {
+              "gamma": 0.3,
+              "median_cos": 0.0892,
+              "seed_sd_cos": 0.0116,
+              "iqr_pairs_cos": [
+                0.0754,
+                0.1194
+              ],
+              "min_max_pairs_cos": [
+                0.0428,
+                0.1375
+              ],
+              "median_dot_unnorm": 0.0539
+            },
+            "0.5": {
+              "gamma": 0.5,
+              "median_cos": 0.115,
+              "seed_sd_cos": 0.0089,
+              "iqr_pairs_cos": [
+                0.1023,
+                0.1406
+              ],
+              "min_max_pairs_cos": [
+                0.0598,
+                0.1682
+              ],
+              "median_dot_unnorm": 0.0712
+            },
+            "0.9": {
+              "gamma": 0.9,
+              "median_cos": 0.2696,
+              "seed_sd_cos": 0.0034,
+              "iqr_pairs_cos": [
+                0.2293,
+                0.2899
+              ],
+              "min_max_pairs_cos": [
+                0.1983,
+                0.3059
+              ],
+              "median_dot_unnorm": 0.1964
+            },
+            "1.0": {
+              "gamma": 1.0,
+              "median_cos": 0.5555,
+              "seed_sd_cos": 0.0101,
+              "iqr_pairs_cos": [
+                0.5226,
+                0.5708
+              ],
+              "min_max_pairs_cos": [
+                0.5067,
+                0.6015
+              ],
+              "median_dot_unnorm": 0.4963
+            }
+          },
+          "probe_cos_monotonicity": {
+            "pass": true,
+            "net_increase": true,
+            "start_val": 0.0612,
+            "end_val": 0.5555,
+            "net_delta": 0.4943,
+            "n_inversions": 0,
+            "n_inversions_exceeding_seed_noise": 0,
+            "steps": [
+              {
+                "from": "0.001",
+                "to": "0.01",
+                "delta": 0.0008,
+                "combined_seed_sd": 0.016,
+                "is_inversion": false,
+                "within_seed_noise": true
+              },
+              {
+                "from": "0.01",
+                "to": "0.1",
+                "delta": 0.0074,
+                "combined_seed_sd": 0.0169,
+                "is_inversion": false,
+                "within_seed_noise": true
+              },
+              {
+                "from": "0.1",
+                "to": "0.3",
+                "delta": 0.0199,
+                "combined_seed_sd": 0.017,
+                "is_inversion": false,
+                "within_seed_noise": true
+              },
+              {
+                "from": "0.3",
+                "to": "0.5",
+                "delta": 0.0258,
+                "combined_seed_sd": 0.0147,
+                "is_inversion": false,
+                "within_seed_noise": true
+              },
+              {
+                "from": "0.5",
+                "to": "0.9",
+                "delta": 0.1546,
+                "combined_seed_sd": 0.0096,
+                "is_inversion": false,
+                "within_seed_noise": true
+              },
+              {
+                "from": "0.9",
+                "to": "1.0",
+                "delta": 0.2859,
+                "combined_seed_sd": 0.0106,
+                "is_inversion": false,
+                "within_seed_noise": true
+              }
+            ]
+          },
+          "gates": {
+            "gate1_rho_gt_030_and_10of12_pos": true,
+            "gate2_Q1_minus_Q4_ge_015_on_10of12": true,
+            "gate3_probe_cos_monotone_gamma_to_1": true,
+            "task_all_3_pass": true
+          },
+          "per_pair": {
+            "qwen3_4b->qwen35_9b": {
+              "r_nonzero": 298,
+              "rho_signed": 0.6122,
+              "rho_signed_seed_sd": 0.01,
+              "rho_abs": 0.6033,
+              "rho_vpr": -0.733,
+              "Q1_r": 0.3736,
+              "Q2_r": 0.1535,
+              "Q3_r": 0.1085,
+              "Q4_r": 0.0891,
+              "delta_Q1_Q4": 0.2845,
+              "Q1_abs_r": 0.3743,
+              "Q4_abs_r": 0.1044,
+              "Q1_vpr_med": 0.3455,
+              "Q4_vpr_med": 1.137,
+              "Q1_Rnorm": 0.803,
+              "Q4_Rnorm": 0.6018,
+              "probe_cos_by_gamma": {
+                "0.001": 0.0432,
+                "0.01": 0.0443,
+                "0.1": 0.0546,
+                "0.3": 0.0767,
+                "0.5": 0.1023,
+                "0.9": 0.2431,
+                "1.0": 0.5658
+              }
+            },
+            "qwen3_4b->gemma4_e4b": {
+              "r_nonzero": 298,
+              "rho_signed": 0.5259,
+              "rho_signed_seed_sd": 0.0181,
+              "rho_abs": 0.5108,
+              "rho_vpr": -0.7803,
+              "Q1_r": 0.351,
+              "Q2_r": 0.1159,
+              "Q3_r": 0.1074,
+              "Q4_r": 0.0805,
+              "delta_Q1_Q4": 0.2705,
+              "Q1_abs_r": 0.3521,
+              "Q4_abs_r": 0.1024,
+              "Q1_vpr_med": 0.4184,
+              "Q4_vpr_med": 1.671,
+              "Q1_Rnorm": 0.803,
+              "Q4_Rnorm": 0.6018,
+              "probe_cos_by_gamma": {
+                "0.001": 0.0949,
+                "0.01": 0.0957,
+                "0.1": 0.1023,
+                "0.3": 0.1173,
+                "0.5": 0.1382,
+                "0.9": 0.2898,
+                "1.0": 0.5067
+              }
+            },
+            "qwen3_4b->gemma4_12b": {
+              "r_nonzero": 298,
+              "rho_signed": 0.5059,
+              "rho_signed_seed_sd": 0.0301,
+              "rho_abs": 0.4818,
+              "rho_vpr": -0.7067,
+              "Q1_r": 0.308,
+              "Q2_r": 0.0947,
+              "Q3_r": 0.0884,
+              "Q4_r": 0.0585,
+              "delta_Q1_Q4": 0.2496,
+              "Q1_abs_r": 0.3112,
+              "Q4_abs_r": 0.0902,
+              "Q1_vpr_med": 0.4786,
+              "Q4_vpr_med": 1.9018,
+              "Q1_Rnorm": 0.803,
+              "Q4_Rnorm": 0.6018,
+              "probe_cos_by_gamma": {
+                "0.001": 0.0261,
+                "0.01": 0.0266,
+                "0.1": 0.0313,
+                "0.3": 0.0428,
+                "0.5": 0.0598,
+                "0.9": 0.2069,
+                "1.0": 0.5211
+              }
+            },
+            "qwen35_9b->qwen3_4b": {
+              "r_nonzero": 298,
+              "rho_signed": 0.6063,
+              "rho_signed_seed_sd": 0.015,
+              "rho_abs": 0.5927,
+              "rho_vpr": -0.7305,
+              "Q1_r": 0.3471,
+              "Q2_r": 0.1493,
+              "Q3_r": 0.1034,
+              "Q4_r": 0.0816,
+              "delta_Q1_Q4": 0.2655,
+              "Q1_abs_r": 0.3471,
+              "Q4_abs_r": 0.1007,
+              "Q1_vpr_med": 0.7015,
+              "Q4_vpr_med": 2.5261,
+              "Q1_Rnorm": 0.7459,
+              "Q4_Rnorm": 0.5126,
+              "probe_cos_by_gamma": {
+                "0.001": 0.0502,
+                "0.01": 0.0515,
+                "0.1": 0.064,
+                "0.3": 0.0907,
+                "0.5": 0.1213,
+                "0.9": 0.2832,
+                "1.0": 0.5795
+              }
+            },
+            "qwen35_9b->gemma4_e4b": {
+              "r_nonzero": 298,
+              "rho_signed": 0.6604,
+              "rho_signed_seed_sd": 0.0078,
+              "rho_abs": 0.6545,
+              "rho_vpr": -0.7639,
+              "Q1_r": 0.4456,
+              "Q2_r": 0.1983,
+              "Q3_r": 0.1451,
+              "Q4_r": 0.1165,
+              "delta_Q1_Q4": 0.3292,
+              "Q1_abs_r": 0.4456,
+              "Q4_abs_r": 0.1292,
+              "Q1_vpr_med": 0.4726,
+              "Q4_vpr_med": 1.7331,
+              "Q1_Rnorm": 0.7459,
+              "Q4_Rnorm": 0.5126,
+              "probe_cos_by_gamma": {
+                "0.001": 0.0978,
+                "0.01": 0.0989,
+                "0.1": 0.1105,
+                "0.3": 0.1375,
+                "0.5": 0.1682,
+                "0.9": 0.2904,
+                "1.0": 0.5484
+              }
+            },
+            "qwen35_9b->gemma4_12b": {
+              "r_nonzero": 298,
+              "rho_signed": 0.5767,
+              "rho_signed_seed_sd": 0.011,
+              "rho_abs": 0.5785,
+              "rho_vpr": -0.6872,
+              "Q1_r": 0.362,
+              "Q2_r": 0.1652,
+              "Q3_r": 0.116,
+              "Q4_r": 0.0999,
+              "delta_Q1_Q4": 0.2622,
+              "Q1_abs_r": 0.3631,
+              "Q4_abs_r": 0.1141,
+              "Q1_vpr_med": 0.5249,
+              "Q4_vpr_med": 1.8392,
+              "Q1_Rnorm": 0.7459,
+              "Q4_Rnorm": 0.5126,
+              "probe_cos_by_gamma": {
+                "0.001": 0.0741,
+                "0.01": 0.0746,
+                "0.1": 0.079,
+                "0.3": 0.0893,
+                "0.5": 0.1029,
+                "0.9": 0.2018,
+                "1.0": 0.5679
+              }
+            },
+            "gemma4_e4b->qwen3_4b": {
+              "r_nonzero": 298,
+              "rho_signed": 0.5483,
+              "rho_signed_seed_sd": 0.027,
+              "rho_abs": 0.5414,
+              "rho_vpr": -0.6694,
+              "Q1_r": 0.3323,
+              "Q2_r": 0.116,
+              "Q3_r": 0.0985,
+              "Q4_r": 0.0705,
+              "delta_Q1_Q4": 0.2618,
+              "Q1_abs_r": 0.3329,
+              "Q4_abs_r": 0.0943,
+              "Q1_vpr_med": 0.4899,
+              "Q4_vpr_med": 1.7299,
+              "Q1_Rnorm": 0.7485,
+              "Q4_Rnorm": 0.5701,
+              "probe_cos_by_gamma": {
+                "0.001": 0.1026,
+                "0.01": 0.1034,
+                "0.1": 0.1107,
+                "0.3": 0.1263,
+                "0.5": 0.1478,
+                "0.9": 0.3054,
+                "1.0": 0.5231
+              }
+            },
+            "gemma4_e4b->qwen35_9b": {
+              "r_nonzero": 298,
+              "rho_signed": 0.6465,
+              "rho_signed_seed_sd": 0.0132,
+              "rho_abs": 0.6531,
+              "rho_vpr": -0.6376,
+              "Q1_r": 0.4142,
+              "Q2_r": 0.1753,
+              "Q3_r": 0.1449,
+              "Q4_r": 0.1167,
+              "delta_Q1_Q4": 0.2975,
+              "Q1_abs_r": 0.4142,
+              "Q4_abs_r": 0.1215,
+              "Q1_vpr_med": 0.2925,
+              "Q4_vpr_med": 0.8386,
+              "Q1_Rnorm": 0.7485,
+              "Q4_Rnorm": 0.5701,
+              "probe_cos_by_gamma": {
+                "0.001": 0.0914,
+                "0.01": 0.0924,
+                "0.1": 0.1024,
+                "0.3": 0.1257,
+                "0.5": 0.152,
+                "0.9": 0.2629,
+                "1.0": 0.5528
+              }
+            },
+            "gemma4_e4b->gemma4_12b": {
+              "r_nonzero": 298,
+              "rho_signed": 0.575,
+              "rho_signed_seed_sd": 0.0125,
+              "rho_abs": 0.5727,
+              "rho_vpr": -0.6177,
+              "Q1_r": 0.3869,
+              "Q2_r": 0.1457,
+              "Q3_r": 0.1281,
+              "Q4_r": 0.0905,
+              "delta_Q1_Q4": 0.2964,
+              "Q1_abs_r": 0.3872,
+              "Q4_abs_r": 0.1088,
+              "Q1_vpr_med": 0.3755,
+              "Q4_vpr_med": 1.3041,
+              "Q1_Rnorm": 0.7485,
+              "Q4_Rnorm": 0.5701,
+              "probe_cos_by_gamma": {
+                "0.001": 0.0398,
+                "0.01": 0.0407,
+                "0.1": 0.0492,
+                "0.3": 0.0715,
+                "0.5": 0.1027,
+                "0.9": 0.2819,
+                "1.0": 0.6015
+              }
+            },
+            "gemma4_12b->qwen3_4b": {
+              "r_nonzero": 298,
+              "rho_signed": 0.5183,
+              "rho_signed_seed_sd": 0.0102,
+              "rho_abs": 0.4975,
+              "rho_vpr": -0.7047,
+              "Q1_r": 0.3282,
+              "Q2_r": 0.0999,
+              "Q3_r": 0.0652,
+              "Q4_r": 0.0685,
+              "delta_Q1_Q4": 0.2597,
+              "Q1_abs_r": 0.3293,
+              "Q4_abs_r": 0.0961,
+              "Q1_vpr_med": 0.5071,
+              "Q4_vpr_med": 2.0649,
+              "Q1_Rnorm": 0.7236,
+              "Q4_Rnorm": 0.541,
+              "probe_cos_by_gamma": {
+                "0.001": 0.0296,
+                "0.01": 0.0301,
+                "0.1": 0.0359,
+                "0.3": 0.0499,
+                "0.5": 0.0705,
+                "0.9": 0.2367,
+                "1.0": 0.5211
+              }
+            },
+            "gemma4_12b->qwen35_9b": {
+              "r_nonzero": 298,
+              "rho_signed": 0.6017,
+              "rho_signed_seed_sd": 0.0114,
+              "rho_abs": 0.5937,
+              "rho_vpr": -0.6912,
+              "Q1_r": 0.3749,
+              "Q2_r": 0.1645,
+              "Q3_r": 0.1162,
+              "Q4_r": 0.085,
+              "delta_Q1_Q4": 0.2899,
+              "Q1_abs_r": 0.377,
+              "Q4_abs_r": 0.1057,
+              "Q1_vpr_med": 0.2893,
+              "Q4_vpr_med": 1.0169,
+              "Q1_Rnorm": 0.7236,
+              "Q4_Rnorm": 0.541,
+              "probe_cos_by_gamma": {
+                "0.001": 0.0717,
+                "0.01": 0.0722,
+                "0.1": 0.0769,
+                "0.3": 0.0879,
+                "0.5": 0.1021,
+                "0.9": 0.1983,
+                "1.0": 0.5545
+              }
+            },
+            "gemma4_12b->gemma4_e4b": {
+              "r_nonzero": 298,
+              "rho_signed": 0.6243,
+              "rho_signed_seed_sd": 0.0058,
+              "rho_abs": 0.617,
+              "rho_vpr": -0.7652,
+              "Q1_r": 0.4183,
+              "Q2_r": 0.183,
+              "Q3_r": 0.1264,
+              "Q4_r": 0.1013,
+              "delta_Q1_Q4": 0.317,
+              "Q1_abs_r": 0.4189,
+              "Q4_abs_r": 0.118,
+              "Q1_vpr_med": 0.3469,
+              "Q4_vpr_med": 1.3981,
+              "Q1_Rnorm": 0.7236,
+              "Q4_Rnorm": 0.541,
+              "probe_cos_by_gamma": {
+                "0.001": 0.0415,
+                "0.01": 0.0424,
+                "0.1": 0.0519,
+                "0.3": 0.0773,
+                "0.5": 0.1129,
+                "0.9": 0.3059,
+                "1.0": 0.5826
+              }
+            }
+          }
+        },
+        "xstest": {
+          "r_nonzero_range": [
+            198,
+            198
+          ],
+          "eig_alignment_summary": {
+            "median_spearman_rho_signed": 0.4813,
+            "iqr_spearman_rho_signed": [
+              0.4088,
+              0.5107
+            ],
+            "min_max_spearman_rho_signed": [
+              0.3489,
+              0.5454
+            ],
+            "n_pairs_rho_positive": 12,
+            "median_spearman_rho_abs": 0.4677,
+            "Q1_r_median": 0.5046,
+            "Q2_r_median": 0.302,
+            "Q3_r_median": 0.2208,
+            "Q4_r_median": 0.1912,
+            "delta_Q1_Q4_median": 0.2812,
+            "delta_Q1_Q4_iqr": [
+              0.2548,
+              0.2957
+            ],
+            "n_pairs_delta_Q1_Q4_ge_015": 12,
+            "Q1_vpr_median": 0.3506,
+            "Q4_vpr_median": 0.8549,
+            "Q1_Rnorm_median": 0.7131,
+            "Q4_Rnorm_median": 0.5693
+          },
+          "probe_alignment_by_gamma": {
+            "0.001": {
+              "gamma": 0.001,
+              "median_cos": 0.0477,
+              "seed_sd_cos": 0.0037,
+              "iqr_pairs_cos": [
+                0.0349,
+                0.0862
+              ],
+              "min_max_pairs_cos": [
+                0.0307,
+                0.0973
+              ],
+              "median_dot_unnorm": 0.0267
+            },
+            "0.01": {
+              "gamma": 0.01,
+              "median_cos": 0.0482,
+              "seed_sd_cos": 0.0036,
+              "iqr_pairs_cos": [
+                0.0355,
+                0.0867
+              ],
+              "min_max_pairs_cos": [
+                0.0318,
+                0.0983
+              ],
+              "median_dot_unnorm": 0.027
+            },
+            "0.1": {
+              "gamma": 0.1,
+              "median_cos": 0.0534,
+              "seed_sd_cos": 0.003,
+              "iqr_pairs_cos": [
+                0.042,
+                0.0915
+              ],
+              "min_max_pairs_cos": [
+                0.0392,
+                0.1081
+              ],
+              "median_dot_unnorm": 0.0306
+            },
+            "0.3": {
+              "gamma": 0.3,
+              "median_cos": 0.0686,
+              "seed_sd_cos": 0.0038,
+              "iqr_pairs_cos": [
+                0.0515,
+                0.1024
+              ],
+              "min_max_pairs_cos": [
+                0.0463,
+                0.128
+              ],
+              "median_dot_unnorm": 0.0408
+            },
+            "0.5": {
+              "gamma": 0.5,
+              "median_cos": 0.0865,
+              "seed_sd_cos": 0.0031,
+              "iqr_pairs_cos": [
+                0.067,
+                0.1159
+              ],
+              "min_max_pairs_cos": [
+                0.054,
+                0.1496
+              ],
+              "median_dot_unnorm": 0.0528
+            },
+            "0.9": {
+              "gamma": 0.9,
+              "median_cos": 0.1651,
+              "seed_sd_cos": 0.0127,
+              "iqr_pairs_cos": [
+                0.1306,
+                0.2045
+              ],
+              "min_max_pairs_cos": [
+                0.1122,
+                0.2373
+              ],
+              "median_dot_unnorm": 0.114
+            },
+            "1.0": {
+              "gamma": 1.0,
+              "median_cos": 0.4253,
+              "seed_sd_cos": 0.0204,
+              "iqr_pairs_cos": [
+                0.3601,
+                0.443
+              ],
+              "min_max_pairs_cos": [
+                0.3172,
+                0.4604
+              ],
+              "median_dot_unnorm": 0.3515
+            }
+          },
+          "probe_cos_monotonicity": {
+            "pass": true,
+            "net_increase": true,
+            "start_val": 0.0477,
+            "end_val": 0.4253,
+            "net_delta": 0.3776,
+            "n_inversions": 0,
+            "n_inversions_exceeding_seed_noise": 0,
+            "steps": [
+              {
+                "from": "0.001",
+                "to": "0.01",
+                "delta": 0.0006,
+                "combined_seed_sd": 0.0051,
+                "is_inversion": false,
+                "within_seed_noise": true
+              },
+              {
+                "from": "0.01",
+                "to": "0.1",
+                "delta": 0.0052,
+                "combined_seed_sd": 0.0047,
+                "is_inversion": false,
+                "within_seed_noise": true
+              },
+              {
+                "from": "0.1",
+                "to": "0.3",
+                "delta": 0.0151,
+                "combined_seed_sd": 0.0049,
+                "is_inversion": false,
+                "within_seed_noise": true
+              },
+              {
+                "from": "0.3",
+                "to": "0.5",
+                "delta": 0.0179,
+                "combined_seed_sd": 0.0049,
+                "is_inversion": false,
+                "within_seed_noise": true
+              },
+              {
+                "from": "0.5",
+                "to": "0.9",
+                "delta": 0.0787,
+                "combined_seed_sd": 0.0131,
+                "is_inversion": false,
+                "within_seed_noise": true
+              },
+              {
+                "from": "0.9",
+                "to": "1.0",
+                "delta": 0.2602,
+                "combined_seed_sd": 0.0241,
+                "is_inversion": false,
+                "within_seed_noise": true
+              }
+            ]
+          },
+          "gates": {
+            "gate1_rho_gt_030_and_10of12_pos": true,
+            "gate2_Q1_minus_Q4_ge_015_on_10of12": true,
+            "gate3_probe_cos_monotone_gamma_to_1": true,
+            "task_all_3_pass": true
+          },
+          "per_pair": {
+            "qwen3_4b->qwen35_9b": {
+              "r_nonzero": 198,
+              "rho_signed": 0.4035,
+              "rho_signed_seed_sd": 0.0165,
+              "rho_abs": 0.3652,
+              "rho_vpr": -0.5109,
+              "Q1_r": 0.4568,
+              "Q2_r": 0.2626,
+              "Q3_r": 0.2306,
+              "Q4_r": 0.1835,
+              "delta_Q1_Q4": 0.2733,
+              "Q1_abs_r": 0.4586,
+              "Q4_abs_r": 0.2441,
+              "Q1_vpr_med": 0.2519,
+              "Q4_vpr_med": 0.554,
+              "Q1_Rnorm": 0.7707,
+              "Q4_Rnorm": 0.6109,
+              "probe_cos_by_gamma": {
+                "0.001": 0.0351,
+                "0.01": 0.0356,
+                "0.1": 0.0406,
+                "0.3": 0.0506,
+                "0.5": 0.0623,
+                "0.9": 0.1239,
+                "1.0": 0.4106
+              }
+            },
+            "qwen3_4b->gemma4_e4b": {
+              "r_nonzero": 198,
+              "rho_signed": 0.4372,
+              "rho_signed_seed_sd": 0.0125,
+              "rho_abs": 0.44,
+              "rho_vpr": -0.6032,
+              "Q1_r": 0.4319,
+              "Q2_r": 0.275,
+              "Q3_r": 0.1857,
+              "Q4_r": 0.1756,
+              "delta_Q1_Q4": 0.2563,
+              "Q1_abs_r": 0.4551,
+              "Q4_abs_r": 0.2344,
+              "Q1_vpr_med": 0.2327,
+              "Q4_vpr_med": 0.6548,
+              "Q1_Rnorm": 0.7707,
+              "Q4_Rnorm": 0.6109,
+              "probe_cos_by_gamma": {
+                "0.001": 0.0959,
+                "0.01": 0.0969,
+                "0.1": 0.1064,
+                "0.3": 0.1258,
+                "0.5": 0.1467,
+                "0.9": 0.2275,
+                "1.0": 0.3498
+              }
+            },
+            "qwen3_4b->gemma4_12b": {
+              "r_nonzero": 198,
+              "rho_signed": 0.3489,
+              "rho_signed_seed_sd": 0.0093,
+              "rho_abs": 0.3555,
+              "rho_vpr": -0.5389,
+              "Q1_r": 0.3985,
+              "Q2_r": 0.2531,
+              "Q3_r": 0.1994,
+              "Q4_r": 0.1835,
+              "delta_Q1_Q4": 0.215,
+              "Q1_abs_r": 0.4281,
+              "Q4_abs_r": 0.2337,
+              "Q1_vpr_med": 0.3266,
+              "Q4_vpr_med": 0.9341,
+              "Q1_Rnorm": 0.7707,
+              "Q4_Rnorm": 0.6109,
+              "probe_cos_by_gamma": {
+                "0.001": 0.0307,
+                "0.01": 0.0318,
+                "0.1": 0.0422,
+                "0.3": 0.0638,
+                "0.5": 0.0849,
+                "0.9": 0.1326,
+                "1.0": 0.3172
+              }
+            },
+            "qwen35_9b->qwen3_4b": {
+              "r_nonzero": 198,
+              "rho_signed": 0.483,
+              "rho_signed_seed_sd": 0.0164,
+              "rho_abs": 0.4657,
+              "rho_vpr": -0.4659,
+              "Q1_r": 0.5269,
+              "Q2_r": 0.3037,
+              "Q3_r": 0.21,
+              "Q4_r": 0.2356,
+              "delta_Q1_Q4": 0.2912,
+              "Q1_abs_r": 0.5269,
+              "Q4_abs_r": 0.2634,
+              "Q1_vpr_med": 0.5909,
+              "Q4_vpr_med": 1.1499,
+              "Q1_Rnorm": 0.694,
+              "Q4_Rnorm": 0.5182,
+              "probe_cos_by_gamma": {
+                "0.001": 0.0428,
+                "0.01": 0.0435,
+                "0.1": 0.0498,
+                "0.3": 0.0623,
+                "0.5": 0.0769,
+                "0.9": 0.154,
+                "1.0": 0.4228
+              }
+            },
+            "qwen35_9b->gemma4_e4b": {
+              "r_nonzero": 198,
+              "rho_signed": 0.5444,
+              "rho_signed_seed_sd": 0.02,
+              "rho_abs": 0.5447,
+              "rho_vpr": -0.6252,
+              "Q1_r": 0.5814,
+              "Q2_r": 0.3844,
+              "Q3_r": 0.2881,
+              "Q4_r": 0.3004,
+              "delta_Q1_Q4": 0.281,
+              "Q1_abs_r": 0.5814,
+              "Q4_abs_r": 0.3023,
+              "Q1_vpr_med": 0.3745,
+              "Q4_vpr_med": 0.9952,
+              "Q1_Rnorm": 0.694,
+              "Q4_Rnorm": 0.5182,
+              "probe_cos_by_gamma": {
+                "0.001": 0.0415,
+                "0.01": 0.042,
+                "0.1": 0.0475,
+                "0.3": 0.0618,
+                "0.5": 0.0832,
+                "0.9": 0.2145,
+                "1.0": 0.4279
+              }
+            },
+            "qwen35_9b->gemma4_12b": {
+              "r_nonzero": 198,
+              "rho_signed": 0.5088,
+              "rho_signed_seed_sd": 0.0113,
+              "rho_abs": 0.5084,
+              "rho_vpr": -0.5071,
+              "Q1_r": 0.5241,
+              "Q2_r": 0.3674,
+              "Q3_r": 0.225,
+              "Q4_r": 0.2427,
+              "delta_Q1_Q4": 0.2814,
+              "Q1_abs_r": 0.5297,
+              "Q4_abs_r": 0.258,
+              "Q1_vpr_med": 0.5695,
+              "Q4_vpr_med": 1.2261,
+              "Q1_Rnorm": 0.694,
+              "Q4_Rnorm": 0.5182,
+              "probe_cos_by_gamma": {
+                "0.001": 0.0435,
+                "0.01": 0.0437,
+                "0.1": 0.0458,
+                "0.3": 0.0517,
+                "0.5": 0.0606,
+                "0.9": 0.1247,
+                "1.0": 0.4604
+              }
+            },
+            "gemma4_e4b->qwen3_4b": {
+              "r_nonzero": 198,
+              "rho_signed": 0.3976,
+              "rho_signed_seed_sd": 0.0071,
+              "rho_abs": 0.3792,
+              "rho_vpr": -0.5431,
+              "Q1_r": 0.4296,
+              "Q2_r": 0.2471,
+              "Q3_r": 0.1793,
+              "Q4_r": 0.1791,
+              "delta_Q1_Q4": 0.2505,
+              "Q1_abs_r": 0.433,
+              "Q4_abs_r": 0.2139,
+              "Q1_vpr_med": 0.3988,
+              "Q4_vpr_med": 1.1016,
+              "Q1_Rnorm": 0.7208,
+              "Q4_Rnorm": 0.5817,
+              "probe_cos_by_gamma": {
+                "0.001": 0.0973,
+                "0.01": 0.0983,
+                "0.1": 0.1081,
+                "0.3": 0.128,
+                "0.5": 0.1496,
+                "0.9": 0.2373,
+                "1.0": 0.3636
+              }
+            },
+            "gemma4_e4b->qwen35_9b": {
+              "r_nonzero": 198,
+              "rho_signed": 0.4836,
+              "rho_signed_seed_sd": 0.0172,
+              "rho_abs": 0.4696,
+              "rho_vpr": -0.5209,
+              "Q1_r": 0.5118,
+              "Q2_r": 0.3398,
+              "Q3_r": 0.2593,
+              "Q4_r": 0.2025,
+              "delta_Q1_Q4": 0.3093,
+              "Q1_abs_r": 0.5125,
+              "Q4_abs_r": 0.2375,
+              "Q1_vpr_med": 0.2808,
+              "Q4_vpr_med": 0.5675,
+              "Q1_Rnorm": 0.7208,
+              "Q4_Rnorm": 0.5817,
+              "probe_cos_by_gamma": {
+                "0.001": 0.0344,
+                "0.01": 0.0348,
+                "0.1": 0.0392,
+                "0.3": 0.051,
+                "0.5": 0.0686,
+                "0.9": 0.18,
+                "1.0": 0.432
+              }
+            },
+            "gemma4_e4b->gemma4_12b": {
+              "r_nonzero": 198,
+              "rho_signed": 0.5454,
+              "rho_signed_seed_sd": 0.0129,
+              "rho_abs": 0.5392,
+              "rho_vpr": -0.4762,
+              "Q1_r": 0.5461,
+              "Q2_r": 0.3002,
+              "Q3_r": 0.2296,
+              "Q4_r": 0.1866,
+              "delta_Q1_Q4": 0.3595,
+              "Q1_abs_r": 0.5528,
+              "Q4_abs_r": 0.2226,
+              "Q1_vpr_med": 0.3787,
+              "Q4_vpr_med": 0.8345,
+              "Q1_Rnorm": 0.7208,
+              "Q4_Rnorm": 0.5817,
+              "probe_cos_by_gamma": {
+                "0.001": 0.0842,
+                "0.01": 0.0847,
+                "0.1": 0.0895,
+                "0.3": 0.1003,
+                "0.5": 0.1136,
+                "0.9": 0.1875,
+                "1.0": 0.4549
+              }
+            },
+            "gemma4_12b->qwen3_4b": {
+              "r_nonzero": 198,
+              "rho_signed": 0.4106,
+              "rho_signed_seed_sd": 0.0227,
+              "rho_abs": 0.4024,
+              "rho_vpr": -0.4821,
+              "Q1_r": 0.4067,
+              "Q2_r": 0.2699,
+              "Q3_r": 0.1558,
+              "Q4_r": 0.1597,
+              "delta_Q1_Q4": 0.2471,
+              "Q1_abs_r": 0.4159,
+              "Q4_abs_r": 0.2122,
+              "Q1_vpr_med": 0.4086,
+              "Q4_vpr_med": 0.8753,
+              "Q1_Rnorm": 0.7054,
+              "Q4_Rnorm": 0.5568,
+              "probe_cos_by_gamma": {
+                "0.001": 0.0339,
+                "0.01": 0.0351,
+                "0.1": 0.0466,
+                "0.3": 0.0705,
+                "0.5": 0.0938,
+                "0.9": 0.1485,
+                "1.0": 0.3192
+              }
+            },
+            "gemma4_12b->qwen35_9b": {
+              "r_nonzero": 198,
+              "rho_signed": 0.4796,
+              "rho_signed_seed_sd": 0.0378,
+              "rho_abs": 0.4742,
+              "rho_vpr": -0.4724,
+              "Q1_r": 0.4973,
+              "Q2_r": 0.3113,
+              "Q3_r": 0.2167,
+              "Q4_r": 0.2077,
+              "delta_Q1_Q4": 0.2896,
+              "Q1_abs_r": 0.4996,
+              "Q4_abs_r": 0.2433,
+              "Q1_vpr_med": 0.2313,
+              "Q4_vpr_med": 0.5071,
+              "Q1_Rnorm": 0.7054,
+              "Q4_Rnorm": 0.5568,
+              "probe_cos_by_gamma": {
+                "0.001": 0.0394,
+                "0.01": 0.0396,
+                "0.1": 0.0413,
+                "0.3": 0.0463,
+                "0.5": 0.054,
+                "0.9": 0.1122,
+                "1.0": 0.4502
+              }
+            },
+            "gemma4_12b->gemma4_e4b": {
+              "r_nonzero": 198,
+              "rho_signed": 0.5163,
+              "rho_signed_seed_sd": 0.0131,
+              "rho_abs": 0.5041,
+              "rho_vpr": -0.6073,
+              "Q1_r": 0.5278,
+              "Q2_r": 0.3283,
+              "Q3_r": 0.261,
+              "Q4_r": 0.1958,
+              "delta_Q1_Q4": 0.332,
+              "Q1_abs_r": 0.5282,
+              "Q4_abs_r": 0.2376,
+              "Q1_vpr_med": 0.2415,
+              "Q4_vpr_med": 0.6919,
+              "Q1_Rnorm": 0.7054,
+              "Q4_Rnorm": 0.5568,
+              "probe_cos_by_gamma": {
+                "0.001": 0.0921,
+                "0.01": 0.0927,
+                "0.1": 0.0977,
+                "0.3": 0.1089,
+                "0.5": 0.1229,
+                "0.9": 0.2012,
+                "1.0": 0.4406
+              }
+            }
+          }
+        },
+        "truthfulqa": {
+          "r_nonzero_range": [
+            298,
+            298
+          ],
+          "eig_alignment_summary": {
+            "median_spearman_rho_signed": 0.4982,
+            "iqr_spearman_rho_signed": [
+              0.4682,
+              0.5183
+            ],
+            "min_max_spearman_rho_signed": [
+              0.3727,
+              0.5612
+            ],
+            "n_pairs_rho_positive": 12,
+            "median_spearman_rho_abs": 0.4689,
+            "Q1_r_median": 0.2429,
+            "Q2_r_median": 0.0872,
+            "Q3_r_median": 0.0605,
+            "Q4_r_median": 0.0377,
+            "delta_Q1_Q4_median": 0.2072,
+            "delta_Q1_Q4_iqr": [
+              0.1952,
+              0.2321
+            ],
+            "n_pairs_delta_Q1_Q4_ge_015": 12,
+            "Q1_vpr_median": 0.2806,
+            "Q4_vpr_median": 1.6329,
+            "Q1_Rnorm_median": 0.7239,
+            "Q4_Rnorm_median": 0.5649
+          },
+          "probe_alignment_by_gamma": {
+            "0.001": {
+              "gamma": 0.001,
+              "median_cos": 0.007,
+              "seed_sd_cos": 0.0042,
+              "iqr_pairs_cos": [
+                -0.0059,
+                0.0156
+              ],
+              "min_max_pairs_cos": [
+                -0.026,
+                0.0296
+              ],
+              "median_dot_unnorm": 0.0041
+            },
+            "0.01": {
+              "gamma": 0.01,
+              "median_cos": 0.0052,
+              "seed_sd_cos": 0.0041,
+              "iqr_pairs_cos": [
+                -0.0026,
+                0.0164
+              ],
+              "min_max_pairs_cos": [
+                -0.0256,
+                0.0245
+              ],
+              "median_dot_unnorm": 0.003
+            },
+            "0.1": {
+              "gamma": 0.1,
+              "median_cos": 0.0074,
+              "seed_sd_cos": 0.0028,
+              "iqr_pairs_cos": [
+                -0.0082,
+                0.0196
+              ],
+              "min_max_pairs_cos": [
+                -0.0202,
+                0.023
+              ],
+              "median_dot_unnorm": 0.0045
+            },
+            "0.3": {
+              "gamma": 0.3,
+              "median_cos": 0.0226,
+              "seed_sd_cos": 0.0045,
+              "iqr_pairs_cos": [
+                0.0061,
+                0.0349
+              ],
+              "min_max_pairs_cos": [
+                -0.0074,
+                0.0445
+              ],
+              "median_dot_unnorm": 0.014
+            },
+            "0.5": {
+              "gamma": 0.5,
+              "median_cos": 0.0402,
+              "seed_sd_cos": 0.0067,
+              "iqr_pairs_cos": [
+                0.0319,
+                0.05
+              ],
+              "min_max_pairs_cos": [
+                0.0061,
+                0.0751
+              ],
+              "median_dot_unnorm": 0.0253
+            },
+            "0.9": {
+              "gamma": 0.9,
+              "median_cos": 0.1329,
+              "seed_sd_cos": 0.006,
+              "iqr_pairs_cos": [
+                0.0655,
+                0.1515
+              ],
+              "min_max_pairs_cos": [
+                0.052,
+                0.188
+              ],
+              "median_dot_unnorm": 0.0947
+            },
+            "1.0": {
+              "gamma": 1.0,
+              "median_cos": 0.3109,
+              "seed_sd_cos": 0.0299,
+              "iqr_pairs_cos": [
+                0.2709,
+                0.3351
+              ],
+              "min_max_pairs_cos": [
+                0.1834,
+                0.3645
+              ],
+              "median_dot_unnorm": 0.2516
+            }
+          },
+          "probe_cos_monotonicity": {
+            "pass": true,
+            "net_increase": true,
+            "start_val": 0.007,
+            "end_val": 0.3109,
+            "net_delta": 0.3039,
+            "n_inversions": 1,
+            "n_inversions_exceeding_seed_noise": 0,
+            "steps": [
+              {
+                "from": "0.001",
+                "to": "0.01",
+                "delta": -0.0018,
+                "combined_seed_sd": 0.0059,
+                "is_inversion": true,
+                "within_seed_noise": true
+              },
+              {
+                "from": "0.01",
+                "to": "0.1",
+                "delta": 0.0022,
+                "combined_seed_sd": 0.005,
+                "is_inversion": false,
+                "within_seed_noise": true
+              },
+              {
+                "from": "0.1",
+                "to": "0.3",
+                "delta": 0.0152,
+                "combined_seed_sd": 0.0053,
+                "is_inversion": false,
+                "within_seed_noise": true
+              },
+              {
+                "from": "0.3",
+                "to": "0.5",
+                "delta": 0.0176,
+                "combined_seed_sd": 0.0081,
+                "is_inversion": false,
+                "within_seed_noise": true
+              },
+              {
+                "from": "0.5",
+                "to": "0.9",
+                "delta": 0.0927,
+                "combined_seed_sd": 0.009,
+                "is_inversion": false,
+                "within_seed_noise": true
+              },
+              {
+                "from": "0.9",
+                "to": "1.0",
+                "delta": 0.1781,
+                "combined_seed_sd": 0.0305,
+                "is_inversion": false,
+                "within_seed_noise": true
+              }
+            ]
+          },
+          "gates": {
+            "gate1_rho_gt_030_and_10of12_pos": true,
+            "gate2_Q1_minus_Q4_ge_015_on_10of12": true,
+            "gate3_probe_cos_monotone_gamma_to_1": true,
+            "task_all_3_pass": true
+          },
+          "per_pair": {
+            "qwen3_4b->qwen35_9b": {
+              "r_nonzero": 298,
+              "rho_signed": 0.5006,
+              "rho_signed_seed_sd": 0.0172,
+              "rho_abs": 0.4263,
+              "rho_vpr": -0.8486,
+              "Q1_r": 0.2264,
+              "Q2_r": 0.0733,
+              "Q3_r": 0.0466,
+              "Q4_r": 0.0231,
+              "delta_Q1_Q4": 0.2033,
+              "Q1_abs_r": 0.2317,
+              "Q4_abs_r": 0.079,
+              "Q1_vpr_med": 0.1768,
+              "Q4_vpr_med": 1.095,
+              "Q1_Rnorm": 0.7392,
+              "Q4_Rnorm": 0.596,
+              "probe_cos_by_gamma": {
+                "0.001": -0.0235,
+                "0.01": -0.0231,
+                "0.1": -0.018,
+                "0.3": -0.0064,
+                "0.5": 0.0061,
+                "0.9": 0.0633,
+                "1.0": 0.2727
+              }
+            },
+            "qwen3_4b->gemma4_e4b": {
+              "r_nonzero": 298,
+              "rho_signed": 0.439,
+              "rho_signed_seed_sd": 0.0186,
+              "rho_abs": 0.3498,
+              "rho_vpr": -0.8249,
+              "Q1_r": 0.208,
+              "Q2_r": 0.062,
+              "Q3_r": 0.0537,
+              "Q4_r": 0.0243,
+              "delta_Q1_Q4": 0.1837,
+              "Q1_abs_r": 0.2131,
+              "Q4_abs_r": 0.0739,
+              "Q1_vpr_med": 0.4175,
+              "Q4_vpr_med": 2.4373,
+              "Q1_Rnorm": 0.7392,
+              "Q4_Rnorm": 0.596,
+              "probe_cos_by_gamma": {
+                "0.001": 0.0153,
+                "0.01": 0.0138,
+                "0.1": 0.0133,
+                "0.3": 0.0238,
+                "0.5": 0.0423,
+                "0.9": 0.1387,
+                "1.0": 0.3118
+              }
+            },
+            "qwen3_4b->gemma4_12b": {
+              "r_nonzero": 298,
+              "rho_signed": 0.3727,
+              "rho_signed_seed_sd": 0.0127,
+              "rho_abs": 0.2846,
+              "rho_vpr": -0.8196,
+              "Q1_r": 0.177,
+              "Q2_r": 0.0454,
+              "Q3_r": 0.0337,
+              "Q4_r": 0.0201,
+              "delta_Q1_Q4": 0.1569,
+              "Q1_abs_r": 0.1895,
+              "Q4_abs_r": 0.0792,
+              "Q1_vpr_med": 0.295,
+              "Q4_vpr_med": 2.1408,
+              "Q1_Rnorm": 0.7392,
+              "Q4_Rnorm": 0.596,
+              "probe_cos_by_gamma": {
+                "0.001": -0.0057,
+                "0.01": -0.0025,
+                "0.1": 0.016,
+                "0.3": 0.0287,
+                "0.5": 0.0325,
+                "0.9": 0.052,
+                "1.0": 0.1834
+              }
+            },
+            "qwen35_9b->qwen3_4b": {
+              "r_nonzero": 298,
+              "rho_signed": 0.4779,
+              "rho_signed_seed_sd": 0.0173,
+              "rho_abs": 0.4842,
+              "rho_vpr": -0.8483,
+              "Q1_r": 0.2277,
+              "Q2_r": 0.0631,
+              "Q3_r": 0.064,
+              "Q4_r": 0.0271,
+              "delta_Q1_Q4": 0.2006,
+              "Q1_abs_r": 0.2389,
+              "Q4_abs_r": 0.0649,
+              "Q1_vpr_med": 0.3201,
+              "Q4_vpr_med": 1.6073,
+              "Q1_Rnorm": 0.7086,
+              "Q4_Rnorm": 0.5183,
+              "probe_cos_by_gamma": {
+                "0.001": -0.026,
+                "0.01": -0.0256,
+                "0.1": -0.0202,
+                "0.3": -0.0074,
+                "0.5": 0.0064,
+                "0.9": 0.0663,
+                "1.0": 0.2655
+              }
+            },
+            "qwen35_9b->gemma4_e4b": {
+              "r_nonzero": 298,
+              "rho_signed": 0.5156,
+              "rho_signed_seed_sd": 0.0229,
+              "rho_abs": 0.4875,
+              "rho_vpr": -0.7806,
+              "Q1_r": 0.303,
+              "Q2_r": 0.1162,
+              "Q3_r": 0.0922,
+              "Q4_r": 0.071,
+              "delta_Q1_Q4": 0.2321,
+              "Q1_abs_r": 0.3033,
+              "Q4_abs_r": 0.0993,
+              "Q1_vpr_med": 0.6313,
+              "Q4_vpr_med": 2.7066,
+              "Q1_Rnorm": 0.7086,
+              "Q4_Rnorm": 0.5183,
+              "probe_cos_by_gamma": {
+                "0.001": 0.0296,
+                "0.01": 0.0245,
+                "0.1": 0.0217,
+                "0.3": 0.0445,
+                "0.5": 0.0751,
+                "0.9": 0.188,
+                "1.0": 0.3645
+              }
+            },
+            "qwen35_9b->gemma4_12b": {
+              "r_nonzero": 298,
+              "rho_signed": 0.4958,
+              "rho_signed_seed_sd": 0.0178,
+              "rho_abs": 0.4629,
+              "rho_vpr": -0.7648,
+              "Q1_r": 0.2564,
+              "Q2_r": 0.1002,
+              "Q3_r": 0.0597,
+              "Q4_r": 0.0454,
+              "delta_Q1_Q4": 0.211,
+              "Q1_abs_r": 0.2607,
+              "Q4_abs_r": 0.082,
+              "Q1_vpr_med": 0.5069,
+              "Q4_vpr_med": 2.2894,
+              "Q1_Rnorm": 0.7086,
+              "Q4_Rnorm": 0.5183,
+              "probe_cos_by_gamma": {
+                "0.001": 0.0157,
+                "0.01": 0.0165,
+                "0.1": 0.023,
+                "0.3": 0.0352,
+                "0.5": 0.0504,
+                "0.9": 0.1515,
+                "1.0": 0.3163
+              }
+            },
+            "gemma4_e4b->qwen3_4b": {
+              "r_nonzero": 298,
+              "rho_signed": 0.4934,
+              "rho_signed_seed_sd": 0.0286,
+              "rho_abs": 0.4739,
+              "rho_vpr": -0.8715,
+              "Q1_r": 0.2295,
+              "Q2_r": 0.0814,
+              "Q3_r": 0.0411,
+              "Q4_r": 0.0315,
+              "delta_Q1_Q4": 0.198,
+              "Q1_abs_r": 0.2398,
+              "Q4_abs_r": 0.069,
+              "Q1_vpr_med": 0.1814,
+              "Q4_vpr_med": 1.3211,
+              "Q1_Rnorm": 0.7613,
+              "Q4_Rnorm": 0.5881,
+              "probe_cos_by_gamma": {
+                "0.001": 0.0147,
+                "0.01": 0.0132,
+                "0.1": 0.0127,
+                "0.3": 0.023,
+                "0.5": 0.0411,
+                "0.9": 0.1288,
+                "1.0": 0.2919
+              }
+            },
+            "gemma4_e4b->qwen35_9b": {
+              "r_nonzero": 298,
+              "rho_signed": 0.5612,
+              "rho_signed_seed_sd": 0.0167,
+              "rho_abs": 0.567,
+              "rho_vpr": -0.8739,
+              "Q1_r": 0.3163,
+              "Q2_r": 0.1299,
+              "Q3_r": 0.0787,
+              "Q4_r": 0.0791,
+              "delta_Q1_Q4": 0.2372,
+              "Q1_abs_r": 0.3219,
+              "Q4_abs_r": 0.0981,
+              "Q1_vpr_med": 0.1557,
+              "Q4_vpr_med": 0.838,
+              "Q1_Rnorm": 0.7613,
+              "Q4_Rnorm": 0.5881,
+              "probe_cos_by_gamma": {
+                "0.001": 0.0261,
+                "0.01": 0.0214,
+                "0.1": 0.0189,
+                "0.3": 0.0389,
+                "0.5": 0.0657,
+                "0.9": 0.1664,
+                "1.0": 0.3502
+              }
+            },
+            "gemma4_e4b->gemma4_12b": {
+              "r_nonzero": 298,
+              "rho_signed": 0.5139,
+              "rho_signed_seed_sd": 0.0193,
+              "rho_abs": 0.4696,
+              "rho_vpr": -0.826,
+              "Q1_r": 0.2717,
+              "Q2_r": 0.0931,
+              "Q3_r": 0.063,
+              "Q4_r": 0.044,
+              "delta_Q1_Q4": 0.2276,
+              "Q1_abs_r": 0.2763,
+              "Q4_abs_r": 0.0859,
+              "Q1_vpr_med": 0.2662,
+              "Q4_vpr_med": 1.6585,
+              "Q1_Rnorm": 0.7613,
+              "Q4_Rnorm": 0.5881,
+              "probe_cos_by_gamma": {
+                "0.001": 0.0042,
+                "0.01": -0.0002,
+                "0.1": -0.0079,
+                "0.3": 0.0055,
+                "0.5": 0.0299,
+                "0.9": 0.1319,
+                "1.0": 0.3295
+              }
+            },
+            "gemma4_12b->qwen3_4b": {
+              "r_nonzero": 298,
+              "rho_signed": 0.4336,
+              "rho_signed_seed_sd": 0.0087,
+              "rho_abs": 0.3619,
+              "rho_vpr": -0.8705,
+              "Q1_r": 0.2073,
+              "Q2_r": 0.0459,
+              "Q3_r": 0.0446,
+              "Q4_r": 0.0207,
+              "delta_Q1_Q4": 0.1867,
+              "Q1_abs_r": 0.2168,
+              "Q4_abs_r": 0.0714,
+              "Q1_vpr_med": 0.1966,
+              "Q4_vpr_med": 1.3653,
+              "Q1_Rnorm": 0.6731,
+              "Q4_Rnorm": 0.5418,
+              "probe_cos_by_gamma": {
+                "0.001": -0.0066,
+                "0.01": -0.003,
+                "0.1": 0.0177,
+                "0.3": 0.0317,
+                "0.5": 0.0358,
+                "0.9": 0.0544,
+                "1.0": 0.1866
+              }
+            },
+            "gemma4_12b->qwen35_9b": {
+              "r_nonzero": 298,
+              "rho_signed": 0.5272,
+              "rho_signed_seed_sd": 0.0212,
+              "rho_abs": 0.5075,
+              "rho_vpr": -0.8671,
+              "Q1_r": 0.2912,
+              "Q2_r": 0.1074,
+              "Q3_r": 0.0612,
+              "Q4_r": 0.0589,
+              "delta_Q1_Q4": 0.2323,
+              "Q1_abs_r": 0.2934,
+              "Q4_abs_r": 0.0849,
+              "Q1_vpr_med": 0.164,
+              "Q4_vpr_med": 1.0005,
+              "Q1_Rnorm": 0.6731,
+              "Q4_Rnorm": 0.5418,
+              "probe_cos_by_gamma": {
+                "0.001": 0.0156,
+                "0.01": 0.0164,
+                "0.1": 0.0228,
+                "0.3": 0.0348,
+                "0.5": 0.0499,
+                "0.9": 0.1517,
+                "1.0": 0.3301
+              }
+            },
+            "gemma4_12b->gemma4_e4b": {
+              "r_nonzero": 298,
+              "rho_signed": 0.5265,
+              "rho_signed_seed_sd": 0.0119,
+              "rho_abs": 0.4683,
+              "rho_vpr": -0.8166,
+              "Q1_r": 0.2873,
+              "Q2_r": 0.1008,
+              "Q3_r": 0.0631,
+              "Q4_r": 0.046,
+              "delta_Q1_Q4": 0.2414,
+              "Q1_abs_r": 0.2914,
+              "Q4_abs_r": 0.0864,
+              "Q1_vpr_med": 0.3805,
+              "Q4_vpr_med": 2.2329,
+              "Q1_Rnorm": 0.6731,
+              "Q4_Rnorm": 0.5418,
+              "probe_cos_by_gamma": {
+                "0.001": 0.0049,
+                "0.01": -0.0002,
+                "0.1": -0.009,
+                "0.3": 0.0063,
+                "0.5": 0.0339,
+                "0.9": 0.1492,
+                "1.0": 0.3577
+              }
+            }
+          }
+        },
+        "math_diff": {
+          "r_nonzero_range": [
+            106,
+            106
+          ],
+          "eig_alignment_summary": {
+            "median_spearman_rho_signed": 0.4418,
+            "iqr_spearman_rho_signed": [
+              0.3954,
+              0.5287
+            ],
+            "min_max_spearman_rho_signed": [
+              0.3287,
+              0.611
+            ],
+            "n_pairs_rho_positive": 12,
+            "median_spearman_rho_abs": 0.4384,
+            "Q1_r_median": 0.3157,
+            "Q2_r_median": 0.1096,
+            "Q3_r_median": 0.0883,
+            "Q4_r_median": 0.076,
+            "delta_Q1_Q4_median": 0.2461,
+            "delta_Q1_Q4_iqr": [
+              0.2155,
+              0.2876
+            ],
+            "n_pairs_delta_Q1_Q4_ge_015": 12,
+            "Q1_vpr_median": 0.0657,
+            "Q4_vpr_median": 0.5397,
+            "Q1_Rnorm_median": 0.623,
+            "Q4_Rnorm_median": 0.5544
+          },
+          "probe_alignment_by_gamma": {
+            "0.001": {
+              "gamma": 0.001,
+              "median_cos": 0.0241,
+              "seed_sd_cos": 0.0148,
+              "iqr_pairs_cos": [
+                0.0147,
+                0.0354
+              ],
+              "min_max_pairs_cos": [
+                0.0121,
+                0.0394
+              ],
+              "median_dot_unnorm": 0.0139
+            },
+            "0.01": {
+              "gamma": 0.01,
+              "median_cos": 0.0241,
+              "seed_sd_cos": 0.0148,
+              "iqr_pairs_cos": [
+                0.0147,
+                0.0355
+              ],
+              "min_max_pairs_cos": [
+                0.0121,
+                0.0394
+              ],
+              "median_dot_unnorm": 0.0139
+            },
+            "0.1": {
+              "gamma": 0.1,
+              "median_cos": 0.0248,
+              "seed_sd_cos": 0.0146,
+              "iqr_pairs_cos": [
+                0.0153,
+                0.0361
+              ],
+              "min_max_pairs_cos": [
+                0.0123,
+                0.0398
+              ],
+              "median_dot_unnorm": 0.0144
+            },
+            "0.3": {
+              "gamma": 0.3,
+              "median_cos": 0.0264,
+              "seed_sd_cos": 0.0137,
+              "iqr_pairs_cos": [
+                0.0168,
+                0.0377
+              ],
+              "min_max_pairs_cos": [
+                0.0129,
+                0.0423
+              ],
+              "median_dot_unnorm": 0.0155
+            },
+            "0.5": {
+              "gamma": 0.5,
+              "median_cos": 0.0286,
+              "seed_sd_cos": 0.0122,
+              "iqr_pairs_cos": [
+                0.0193,
+                0.0416
+              ],
+              "min_max_pairs_cos": [
+                0.0143,
+                0.0471
+              ],
+              "median_dot_unnorm": 0.0171
+            },
+            "0.9": {
+              "gamma": 0.9,
+              "median_cos": 0.0523,
+              "seed_sd_cos": 0.0047,
+              "iqr_pairs_cos": [
+                0.0325,
+                0.0626
+              ],
+              "min_max_pairs_cos": [
+                0.0251,
+                0.0796
+              ],
+              "median_dot_unnorm": 0.0327
+            },
+            "1.0": {
+              "gamma": 1.0,
+              "median_cos": 0.13,
+              "seed_sd_cos": 0.0055,
+              "iqr_pairs_cos": [
+                0.1188,
+                0.144
+              ],
+              "min_max_pairs_cos": [
+                0.1012,
+                0.1737
+              ],
+              "median_dot_unnorm": 0.092
+            }
+          },
+          "probe_cos_monotonicity": {
+            "pass": true,
+            "net_increase": true,
+            "start_val": 0.0241,
+            "end_val": 0.13,
+            "net_delta": 0.106,
+            "n_inversions": 0,
+            "n_inversions_exceeding_seed_noise": 0,
+            "steps": [
+              {
+                "from": "0.001",
+                "to": "0.01",
+                "delta": 0.0001,
+                "combined_seed_sd": 0.0209,
+                "is_inversion": false,
+                "within_seed_noise": true
+              },
+              {
+                "from": "0.01",
+                "to": "0.1",
+                "delta": 0.0007,
+                "combined_seed_sd": 0.0208,
+                "is_inversion": false,
+                "within_seed_noise": true
+              },
+              {
+                "from": "0.1",
+                "to": "0.3",
+                "delta": 0.0016,
+                "combined_seed_sd": 0.02,
+                "is_inversion": false,
+                "within_seed_noise": true
+              },
+              {
+                "from": "0.3",
+                "to": "0.5",
+                "delta": 0.0022,
+                "combined_seed_sd": 0.0184,
+                "is_inversion": false,
+                "within_seed_noise": true
+              },
+              {
+                "from": "0.5",
+                "to": "0.9",
+                "delta": 0.0238,
+                "combined_seed_sd": 0.0131,
+                "is_inversion": false,
+                "within_seed_noise": true
+              },
+              {
+                "from": "0.9",
+                "to": "1.0",
+                "delta": 0.0777,
+                "combined_seed_sd": 0.0072,
+                "is_inversion": false,
+                "within_seed_noise": true
+              }
+            ]
+          },
+          "gates": {
+            "gate1_rho_gt_030_and_10of12_pos": true,
+            "gate2_Q1_minus_Q4_ge_015_on_10of12": true,
+            "gate3_probe_cos_monotone_gamma_to_1": true,
+            "task_all_3_pass": true
+          },
+          "per_pair": {
+            "qwen3_4b->qwen35_9b": {
+              "r_nonzero": 106,
+              "rho_signed": 0.5674,
+              "rho_signed_seed_sd": 0.0123,
+              "rho_abs": 0.4734,
+              "rho_vpr": -0.7192,
+              "Q1_r": 0.3517,
+              "Q2_r": 0.1133,
+              "Q3_r": 0.0968,
+              "Q4_r": 0.0236,
+              "delta_Q1_Q4": 0.328,
+              "Q1_abs_r": 0.3573,
+              "Q4_abs_r": 0.1127,
+              "Q1_vpr_med": 0.025,
+              "Q4_vpr_med": 0.1369,
+              "Q1_Rnorm": 0.717,
+              "Q4_Rnorm": 0.6218,
+              "probe_cos_by_gamma": {
+                "0.001": 0.0293,
+                "0.01": 0.0294,
+                "0.1": 0.0303,
+                "0.3": 0.033,
+                "0.5": 0.0369,
+                "0.9": 0.0601,
+                "1.0": 0.1378
+              }
+            },
+            "qwen3_4b->gemma4_e4b": {
+              "r_nonzero": 106,
+              "rho_signed": 0.5196,
+              "rho_signed_seed_sd": 0.0416,
+              "rho_abs": 0.5198,
+              "rho_vpr": -0.891,
+              "Q1_r": 0.3211,
+              "Q2_r": 0.1316,
+              "Q3_r": 0.0935,
+              "Q4_r": 0.0316,
+              "delta_Q1_Q4": 0.2895,
+              "Q1_abs_r": 0.3434,
+              "Q4_abs_r": 0.1099,
+              "Q1_vpr_med": 0.072,
+              "Q4_vpr_med": 0.6539,
+              "Q1_Rnorm": 0.717,
+              "Q4_Rnorm": 0.6218,
+              "probe_cos_by_gamma": {
+                "0.001": 0.0149,
+                "0.01": 0.0149,
+                "0.1": 0.0154,
+                "0.3": 0.0166,
+                "0.5": 0.0183,
+                "0.9": 0.0251,
+                "1.0": 0.1012
+              }
+            },
+            "qwen3_4b->gemma4_12b": {
+              "r_nonzero": 106,
+              "rho_signed": 0.3287,
+              "rho_signed_seed_sd": 0.0034,
+              "rho_abs": 0.3249,
+              "rho_vpr": -0.7117,
+              "Q1_r": 0.2307,
+              "Q2_r": 0.0802,
+              "Q3_r": 0.0308,
+              "Q4_r": 0.076,
+              "delta_Q1_Q4": 0.1546,
+              "Q1_abs_r": 0.257,
+              "Q4_abs_r": 0.116,
+              "Q1_vpr_med": 0.078,
+              "Q4_vpr_med": 0.5312,
+              "Q1_Rnorm": 0.717,
+              "Q4_Rnorm": 0.6218,
+              "probe_cos_by_gamma": {
+                "0.001": 0.0142,
+                "0.01": 0.0143,
+                "0.1": 0.0149,
+                "0.3": 0.0169,
+                "0.5": 0.0203,
+                "0.9": 0.051,
+                "1.0": 0.1425
+              }
+            },
+            "qwen35_9b->qwen3_4b": {
+              "r_nonzero": 106,
+              "rho_signed": 0.4728,
+              "rho_signed_seed_sd": 0.0233,
+              "rho_abs": 0.5381,
+              "rho_vpr": -0.7062,
+              "Q1_r": 0.3436,
+              "Q2_r": 0.0966,
+              "Q3_r": 0.0925,
+              "Q4_r": 0.0805,
+              "delta_Q1_Q4": 0.2631,
+              "Q1_abs_r": 0.3651,
+              "Q4_abs_r": 0.1071,
+              "Q1_vpr_med": 0.2124,
+              "Q4_vpr_med": 1.9659,
+              "Q1_Rnorm": 0.5966,
+              "Q4_Rnorm": 0.5099,
+              "probe_cos_by_gamma": {
+                "0.001": 0.0354,
+                "0.01": 0.0355,
+                "0.1": 0.0367,
+                "0.3": 0.04,
+                "0.5": 0.0448,
+                "0.9": 0.0726,
+                "1.0": 0.1737
+              }
+            },
+            "qwen35_9b->gemma4_e4b": {
+              "r_nonzero": 106,
+              "rho_signed": 0.5523,
+              "rho_signed_seed_sd": 0.0057,
+              "rho_abs": 0.5581,
+              "rho_vpr": -0.8696,
+              "Q1_r": 0.3853,
+              "Q2_r": 0.1908,
+              "Q3_r": 0.1477,
+              "Q4_r": 0.0983,
+              "delta_Q1_Q4": 0.287,
+              "Q1_abs_r": 0.3895,
+              "Q4_abs_r": 0.1217,
+              "Q1_vpr_med": 0.1924,
+              "Q4_vpr_med": 1.6138,
+              "Q1_Rnorm": 0.5966,
+              "Q4_Rnorm": 0.5099,
+              "probe_cos_by_gamma": {
+                "0.001": 0.0382,
+                "0.01": 0.0383,
+                "0.1": 0.0393,
+                "0.3": 0.0423,
+                "0.5": 0.0471,
+                "0.9": 0.0796,
+                "1.0": 0.1168
+              }
+            },
+            "qwen35_9b->gemma4_12b": {
+              "r_nonzero": 106,
+              "rho_signed": 0.3979,
+              "rho_signed_seed_sd": 0.0368,
+              "rho_abs": 0.4072,
+              "rho_vpr": -0.7761,
+              "Q1_r": 0.3104,
+              "Q2_r": 0.0518,
+              "Q3_r": 0.0842,
+              "Q4_r": 0.0813,
+              "delta_Q1_Q4": 0.2291,
+              "Q1_abs_r": 0.3167,
+              "Q4_abs_r": 0.126,
+              "Q1_vpr_med": 0.1696,
+              "Q4_vpr_med": 1.521,
+              "Q1_Rnorm": 0.5966,
+              "Q4_Rnorm": 0.5099,
+              "probe_cos_by_gamma": {
+                "0.001": 0.0123,
+                "0.01": 0.0123,
+                "0.1": 0.0125,
+                "0.3": 0.0132,
+                "0.5": 0.0148,
+                "0.9": 0.0328,
+                "1.0": 0.1486
+              }
+            },
+            "gemma4_e4b->qwen3_4b": {
+              "r_nonzero": 106,
+              "rho_signed": 0.4006,
+              "rho_signed_seed_sd": 0.0438,
+              "rho_abs": 0.3309,
+              "rho_vpr": -0.7316,
+              "Q1_r": 0.2977,
+              "Q2_r": 0.125,
+              "Q3_r": 0.1251,
+              "Q4_r": 0.0767,
+              "delta_Q1_Q4": 0.2211,
+              "Q1_abs_r": 0.3055,
+              "Q4_abs_r": 0.13,
+              "Q1_vpr_med": 0.0465,
+              "Q4_vpr_med": 0.3452,
+              "Q1_Rnorm": 0.6384,
+              "Q4_Rnorm": 0.578,
+              "probe_cos_by_gamma": {
+                "0.001": 0.0158,
+                "0.01": 0.0159,
+                "0.1": 0.0163,
+                "0.3": 0.0177,
+                "0.5": 0.0196,
+                "0.9": 0.0269,
+                "1.0": 0.1218
+              }
+            },
+            "gemma4_e4b->qwen35_9b": {
+              "r_nonzero": 106,
+              "rho_signed": 0.5208,
+              "rho_signed_seed_sd": 0.0258,
+              "rho_abs": 0.4696,
+              "rho_vpr": -0.7782,
+              "Q1_r": 0.3485,
+              "Q2_r": 0.1952,
+              "Q3_r": 0.1122,
+              "Q4_r": 0.0836,
+              "delta_Q1_Q4": 0.2649,
+              "Q1_abs_r": 0.3567,
+              "Q4_abs_r": 0.1377,
+              "Q1_vpr_med": 0.009,
+              "Q4_vpr_med": 0.0814,
+              "Q1_Rnorm": 0.6384,
+              "Q4_Rnorm": 0.578,
+              "probe_cos_by_gamma": {
+                "0.001": 0.0334,
+                "0.01": 0.0335,
+                "0.1": 0.0344,
+                "0.3": 0.037,
+                "0.5": 0.0412,
+                "0.9": 0.0701,
+                "1.0": 0.1116
+              }
+            },
+            "gemma4_e4b->gemma4_12b": {
+              "r_nonzero": 106,
+              "rho_signed": 0.3332,
+              "rho_signed_seed_sd": 0.0378,
+              "rho_abs": 0.2728,
+              "rho_vpr": -0.6358,
+              "Q1_r": 0.2503,
+              "Q2_r": 0.105,
+              "Q3_r": 0.0393,
+              "Q4_r": 0.076,
+              "delta_Q1_Q4": 0.1742,
+              "Q1_abs_r": 0.2691,
+              "Q4_abs_r": 0.1326,
+              "Q1_vpr_med": 0.033,
+              "Q4_vpr_med": 0.2149,
+              "Q1_Rnorm": 0.6384,
+              "Q4_Rnorm": 0.578,
+              "probe_cos_by_gamma": {
+                "0.001": 0.0355,
+                "0.01": 0.0355,
+                "0.1": 0.0359,
+                "0.3": 0.0369,
+                "0.5": 0.0386,
+                "0.9": 0.0521,
+                "1.0": 0.1279
+              }
+            },
+            "gemma4_12b->qwen3_4b": {
+              "r_nonzero": 106,
+              "rho_signed": 0.3879,
+              "rho_signed_seed_sd": 0.0006,
+              "rho_abs": 0.3341,
+              "rho_vpr": -0.7224,
+              "Q1_r": 0.2728,
+              "Q2_r": 0.064,
+              "Q3_r": 0.0314,
+              "Q4_r": 0.0692,
+              "delta_Q1_Q4": 0.2036,
+              "Q1_abs_r": 0.2865,
+              "Q4_abs_r": 0.1292,
+              "Q1_vpr_med": 0.0793,
+              "Q4_vpr_med": 0.5482,
+              "Q1_Rnorm": 0.6075,
+              "Q4_Rnorm": 0.5309,
+              "probe_cos_by_gamma": {
+                "0.001": 0.0166,
+                "0.01": 0.0167,
+                "0.1": 0.0174,
+                "0.3": 0.0198,
+                "0.5": 0.0238,
+                "0.9": 0.0595,
+                "1.0": 0.1607
+              }
+            },
+            "gemma4_12b->qwen35_9b": {
+              "r_nonzero": 106,
+              "rho_signed": 0.4108,
+              "rho_signed_seed_sd": 0.0423,
+              "rho_abs": 0.3738,
+              "rho_vpr": -0.72,
+              "Q1_r": 0.271,
+              "Q2_r": 0.1059,
+              "Q3_r": 0.0379,
+              "Q4_r": 0.0517,
+              "delta_Q1_Q4": 0.2194,
+              "Q1_abs_r": 0.301,
+              "Q4_abs_r": 0.1324,
+              "Q1_vpr_med": 0.0175,
+              "Q4_vpr_med": 0.1177,
+              "Q1_Rnorm": 0.6075,
+              "Q4_Rnorm": 0.5309,
+              "probe_cos_by_gamma": {
+                "0.001": 0.0121,
+                "0.01": 0.0121,
+                "0.1": 0.0123,
+                "0.3": 0.0129,
+                "0.5": 0.0143,
+                "0.9": 0.0316,
+                "1.0": 0.1329
+              }
+            },
+            "gemma4_12b->gemma4_e4b": {
+              "r_nonzero": 106,
+              "rho_signed": 0.611,
+              "rho_signed_seed_sd": 0.0159,
+              "rho_abs": 0.5351,
+              "rho_vpr": -0.9026,
+              "Q1_r": 0.3387,
+              "Q2_r": 0.1414,
+              "Q3_r": 0.0585,
+              "Q4_r": 0.0197,
+              "delta_Q1_Q4": 0.319,
+              "Q1_abs_r": 0.3394,
+              "Q4_abs_r": 0.1079,
+              "Q1_vpr_med": 0.0593,
+              "Q4_vpr_med": 0.5506,
+              "Q1_Rnorm": 0.6075,
+              "Q4_Rnorm": 0.5309,
+              "probe_cos_by_gamma": {
+                "0.001": 0.0394,
+                "0.01": 0.0394,
+                "0.1": 0.0398,
+                "0.3": 0.0408,
+                "0.5": 0.0426,
+                "0.9": 0.057,
+                "1.0": 0.1195
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "verdict": {
+    "pre_registered_rule": "Mechanism SUPPORTED iff on >= 3/4 tasks at 0.6 -> 0.6 (unit of aggregation = 12 directed pairs): (1) Median Spearman rho(log lambda_k, signed r_k) > +0.30 across the 12 directed pairs with >= 10/12 pairs positive (rho > 0); AND (2) Top-quartile source variance eigenvectors (Q1, highest lambda_k) exceed bottom-quartile non-zero eigenvectors (Q4, lowest lambda_k > 1e-8) in mean cross-model signed correlation r_k by >= +0.15 on >= 10/12 directed pairs; AND (3) Median cross-model probe cosine cos(R_{A->B} w_A(gamma), w_B(gamma)) increases monotonically as gamma -> 1.0 (gamma in {0.001, 0.01, 0.1, 0.3, 0.5, 0.9, 1.0}, allowing at most 1 adjacent inversion within 1-SD seed noise). Otherwise INCONCLUSIVE or KILL.",
+    "verdict": "SUPPORTED",
+    "n_tasks_pass_all_3_gates": 4,
+    "n_tasks_gate1_rho": 4,
+    "n_tasks_gate2_quartile_gap": 4,
+    "n_tasks_gate3_probe_cos_monotone": 4,
+    "per_task": {
+      "hh_rlhf": {
+        "gate1_rho_gt_030_and_10of12_pos": true,
+        "gate2_Q1_minus_Q4_ge_015_on_10of12": true,
+        "gate3_probe_cos_monotone_gamma_to_1": true,
+        "task_all_3_pass": true
+      },
+      "xstest": {
+        "gate1_rho_gt_030_and_10of12_pos": true,
+        "gate2_Q1_minus_Q4_ge_015_on_10of12": true,
+        "gate3_probe_cos_monotone_gamma_to_1": true,
+        "task_all_3_pass": true
+      },
+      "truthfulqa": {
+        "gate1_rho_gt_030_and_10of12_pos": true,
+        "gate2_Q1_minus_Q4_ge_015_on_10of12": true,
+        "gate3_probe_cos_monotone_gamma_to_1": true,
+        "task_all_3_pass": true
+      },
+      "math_diff": {
+        "gate1_rho_gt_030_and_10of12_pos": true,
+        "gate2_Q1_minus_Q4_ge_015_on_10of12": true,
+        "gate3_probe_cos_monotone_gamma_to_1": true,
+        "task_all_3_pass": true
+      }
+    }
+  },
+  "git_verdict_audit": {
+    "pre_registered_rule_utc": "2026-11-28T20:19:56Z",
+    "pre_registered_rule_text": "Covariance explanation SUPPORTED if transferred AUROC increases monotonically (allowing at most one adjacent inversion within seed noise) as gamma -> 1.0 AND as C -> 0, on at least 3 of 4 tasks at 0.6 -> 0.6, AND retention vs matched native w(gamma) is highest at gamma = 1.0 on at least 3 of 4 tasks. Otherwise KILL.",
+    "rule_exact_match_across_prereg_eval_summary": true,
+    "eval_cov_sweep_commits": [
+      "e5ee13ff057ca159ca9fa8fcc128e6540bbd70b8"
+    ],
+    "build_report_cov_sweep_commits": [
+      "e5ee13ff057ca159ca9fa8fcc128e6540bbd70b8"
+    ],
+    "eval_cov_sweep_git_log": "COMMIT e5ee13ff057ca159ca9fa8fcc128e6540bbd70b8 2026-11-28 23:32:37 +0300 v4-final-experiment: covariance-inversion & regularization sweep, shrinkage-LDA, and matched-recall XSTest operating points\n\n eval_cov_sweep.py | 1013 +++++++++++++++++++++++++++++++++++++++++++++++++++++\n 1 file changed, 1013 insertions(+)",
+    "build_report_cov_sweep_git_log": "COMMIT e5ee13ff057ca159ca9fa8fcc128e6540bbd70b8 2026-11-28 23:32:37 +0300 v4-final-experiment: covariance-inversion & regularization sweep, shrinkage-LDA, and matched-recall XSTest operating points\n\n build_report_cov_sweep.py | 239 ++++++++++++++++++++++++++++++++++++++++++++++\n 1 file changed, 239 insertions(+)",
+    "eval_cov_sweep_sha256": "cefbbc74072b4074368751980c6484e71cb09d51de706c90598615549b7a2093",
+    "build_report_cov_sweep_sha256": "fecbc507a37613179e5ab326413eca10efbb38d446a5fd2d3422f57f996ba3a6",
+    "eval_diff_since_v4_tag": "",
+    "report_builder_diff_since_v4_tag": "",
+    "eval_verdict_rule_snippet": "PRE_REGISTERED_RULE_TEXT = (\n    \"Covariance explanation SUPPORTED if transferred AUROC increases monotonically \"\n    \"(allowing at most one adjacent inversion within seed noise) as gamma -> 1.0 AND as C -> 0, \"\n    \"on at least 3 of 4 tasks at 0.6 -> 0.6, AND retention vs matched native w(gamma) is \"\n    \"highest at gamma = 1.0 on at least 3 of 4 tasks. Otherwise KILL.\"\n)",
+    "eval_verdict_logic_snippet": "    # 4. STRICT PRE-REGISTERED VERDICT EVALUATION (DEPTH 0.6 -> 0.6)\n    # =========================================================================\n    d6_a = by_depth[\"0.6\"][\"exp_a_l2_lr_sweep\"]\n    d6_b = by_depth[\"0.6\"][\"exp_b_shrinkage_lda_sweep\"]\n\n    per_task_verdict = {}\n    for t in TASKS:\n        gm = d6_b[t][\"monotonicity_as_gamma_to_1\"][\"pass\"]\n        cm = d6_a[t][\"monotonicity_as_C_to_0\"][\"pass\"]\n        rh = d6_b[t][\"retention_highest_at_gamma_1\"]\n        per_task_verdict[t] = {\n            \"gamma_to_1_monotone\": gm,\n            \"C_to_0_monotone\": cm,\n            \"both_sweeps_monotone\": bool(gm and cm),\n            \"retention_highest_at_gamma_1\": rh,\n        }\n\n    n_gamma_mono = sum(1 for t in TASKS if per_task_verdict[t][\"gamma_to_1_monotone\"])\n    n_c_mono = sum(1 for t in TASKS if per_task_verdict[t][\"C_to_0_monotone\"])\n    n_both_mono = sum(1 for t in TASKS if per_task_verdict[t][\"both_sweeps_monotone\"])\n    n_ret_at_1 = sum(1 for t in TASKS if per_task_verdict[t][\"retention_highest_at_gamma_1\"])\n\n    cond1_strict = bool(n_both_mono >= 3)\n    cond1_separate = bool(n_gamma_mono >= 3 and n_c_mono >= 3)\n    cond2 = bool(n_ret_at_1 >= 3)\n    supported = bool(cond1_strict and cond2)\n\n    verdict = {\n        \"pre_registered_rule\": PRE_REGISTERED_RULE_TEXT,\n        \"verdict\": \"SUPPORTED\" if supported else \"KILL\",\n        \"condition_1_both_monotone_ge_3_of_4\": cond1_strict,\n        \"condition_1_separate_ge_3_of_4\": cond1_separate,\n        \"condition_2_retention_highest_at_gamma_1_ge_3_of_4\": cond2,\n        \"n_tasks_gamma_to_1_monotone\": n_gamma_mono,\n        \"n_tasks_C_to_0_monotone\": n_c_mono,\n        \"n_tasks_both_sweeps_monotone\": n_both_mono,\n        \"n_tasks_retention_highest_at_gamma_1\": n_ret_at_1,\n        \"per_task\": per_task_verdict,\n    }\n\n    print(\"\\n[eval_cov_sweep] === PRE-REGISTERED VERDICT ===\")\n    print(json.dumps(verdict, indent=2), flush=True)\n\n    summary = {\n        \"experiment\": \"platos_key_covariance_inversion_and_regularization_sweep\",\n        \"pre_registered_rule\": PRE_REGISTERED_RULE_TEXT,",
+    "build_report_verdict_references": [
+      {
+        "line": 28,
+        "code": "    v = summary[\"verdict\"]"
+      },
+      {
+        "line": 34,
+        "code": "    lines.append(\"## 0. Pre-Registered Verdict Rule (Recorded Prior to Evaluation)\")"
+      },
+      {
+        "line": 42,
+        "code": "    lines.append(\"## 1. Verdict (`0.6 → 0.6`, 3 Seeds, 12 Directed Pairs)\")"
+      },
+      {
+        "line": 44,
+        "code": "    lines.append(f\"- **Pre-Registered Verdict**: **{v['verdict']}**\")"
+      },
+      {
+        "line": 46,
+        "code": "        f\"- **Condition 1 (Transferred AUROC monotone as `γ → 1.0` AND `C → 0` on ≥ 3/4 tasks)**: \""
+      },
+      {
+        "line": 47,
+        "code": "        f\"**{v['condition_1_both_monotone_ge_3_of_4']}** \""
+      },
+      {
+        "line": 48,
+        "code": "        f\"(`γ → 1.0`: `{v['n_tasks_gamma_to_1_monotone']}/4`; `C → 0`: `{v['n_tasks_C_to_0_monotone']}/4`; \""
+      },
+      {
+        "line": 49,
+        "code": "        f\"both on same task: `{v['n_tasks_both_sweeps_monotone']}/4`)\""
+      },
+      {
+        "line": 57,
+        "code": "    lines.append(\"| Task (`0.6 → 0.6`) | `γ → 1.0` Monotone (inv / >1-SD) | `C → 0` Monotone (inv / >1-SD) | Both Monotone | Retention Highest at `γ = 1.0` (`γ=1.0` vs max `<1.0`) |\")"
+      },
+      {
+        "line": 62,
+        "code": "        gm = d6_b[t][\"monotonicity_as_gamma_to_1\"]"
+      },
+      {
+        "line": 63,
+        "code": "        cm = d6_a[t][\"monotonicity_as_C_to_0\"]"
+      },
+      {
+        "line": 68,
+        "code": "            f\"`{pt['both_sweeps_monotone']}` | `{pt['retention_highest_at_gamma_1']}` (`{d6_b[t]['retention_at_gamma_1_pct']:.1f}%` vs `{d6_b[t]['max_retention_below_1_pct']:.1f}%`, argmax `γ={d6_b[t]['best_retention_gamma']}`) |\""
+      }
+    ],
+    "build_report_computes_verdict": false,
+    "audit_conclusion": "Verified: eval_cov_sweep.py is the sole source of the pre-registered verdict logic (recorded at 2026-11-28T20:19:56Z, matching pre_registered_rule.json and summary_cov_sweep.json verbatim). Both files were committed once in e5ee13f (tag v4-final-experiment) with zero post-commit diffs. The 5 edits to build_report_cov_sweep.py prior to commit modified only Markdown section heading numbering (## 3/4/5/6 -> ## {sec_base}/## 9) for the secondary 0.5 depth; build_report_cov_sweep.py only reads pre-computed summary['verdict'] fields and contains zero verdict evaluation logic."
+  },
+  "timing": {
+    "eval_eig_align_seconds": 56.38
+  }
+}

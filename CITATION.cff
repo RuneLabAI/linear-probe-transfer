@@ -1,0 +1,34 @@
+cff-version: 1.2.0
+message: "If you use this software, verified metrics, or audited hard-negative dataset, please cite our paper."
+type: software
+title: "Train Once, Transfer Where? Better Alignment Does Not Mean Better Probe Transfer"
+authors:
+  - family-names: "Alpman"
+    given-names: "Engin Deniz"
+    email: "engin@runelab.ai"
+    affiliation: "RuneLab.ai & Institute for Data Science and Artificial Intelligence, Boğaziçi University, Istanbul, Türkiye"
+  - family-names: "Altun"
+    given-names: "Hüseyin Oktay"
+    affiliation: "Institute for Data Science and Artificial Intelligence, Boğaziçi University, Istanbul, Türkiye"
+date-released: "2026-11-30"
+url: "https://runelab.ai/research/linear-probe-transfer"
+repository-code: "https://github.com/RuneLabAI/linear-probe-transfer"
+license: MIT
+keywords:
+  - cross-model probe transfer
+  - linear probes
+  - representational alignment
+  - Orthogonal Procrustes
+  - mean-shift probes
+  - LLM safety monitoring
+  - prompt injection detection
+preferred-citation:
+  type: article
+  title: "Train Once, Transfer Where? Better Alignment Does Not Mean Better Probe Transfer"
+  authors:
+    - family-names: "Alpman"
+      given-names: "Engin Deniz"
+    - family-names: "Altun"
+      given-names: "Hüseyin Oktay"
+  year: 2026
+  url: "https://runelab.ai/research/linear-probe-transfer"

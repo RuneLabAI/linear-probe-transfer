@@ -1,0 +1,10 @@
+{
+  "id": "04_split_half_decomposition",
+  "study": "Three-Way Split-Half Decomposition (Original 12)",
+  "stage": "v4.2",
+  "script": "scripts/eval_split_half.py",
+  "result_json": "results/summary_split_half.json",
+  "format": "verbatim",
+  "rule": "Classification per task at 0.6 -> 0.6 applied to model-mismatch ratio m(gamma) = rho*(gamma) / rho*_span(gamma) (with 95% bootstrap CIs over qualifying (pair, seed) entries; stability gate cos_within > 3/sqrt(d), UNSTABLE if <50% qualify): NOISE-DOMINATED if m(gamma) 95% CI includes 1.0 at BOTH gamma=0.3 and gamma=0.5; GENUINE MISMATCH PRESENT if m(gamma) 95% CI excludes 1.0 (strictly below 1.0) at gamma=0.3 OR gamma=0.5; SHRINKAGE REMOVES MISMATCH if GENUINE MISMATCH PRESENT AND m(1.0) exceeds m(0.3) with non-overlapping 95% CIs; otherwise INCONCLUSIVE.",
+  "outcome": "Shrinkage reduced mismatch on hh-rlhf and TruthfulQA; persistent mismatch on XSTest and low-power MATH-500."
+}

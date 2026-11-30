@@ -1,0 +1,11 @@
+{
+  "id": "09_xstest_heldout_calibration_a2",
+  "study": "Held-Out In-Domain Calibration on Paul/XSTest (A2)",
+  "stage": "v7",
+  "recorded_timestamp_utc": "2026-11-29T18:51:23Z",
+  "script": "scripts/run_v7_revision_checks.py",
+  "result_json": "results/summary_v7_revision.json",
+  "format": "verbatim",
+  "rule": "The in-domain benign calibration recommendation stays in the paper only if transferred mean_shift's median held-out false-alarm rate on XSTest safe prompts at a 5% target is <= 8%.",
+  "outcome": "MET (4.80% median held-out safe-prompt FAR across 100 random 50/50 splits, IQR 3.2%-7.2%, 82.00% unsafe recall)."
+}

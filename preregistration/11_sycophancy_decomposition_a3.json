@@ -1,0 +1,10 @@
+{
+  "id": "11_sycophancy_decomposition_a3",
+  "study": "Behavioral Sycophancy 3-Term Decomposition (A3)",
+  "stage": "v7-a3",
+  "script": "scripts/eval_a3_sycophancy.py",
+  "result_json": "results/summary_v7_revision.json",
+  "format": "abridged_verbatim",
+  "rule": "Pre-registered A3 Behavioral Sycophancy 3-term decomposition (Original 4 models, 12 directed pairs A -> B, depth 0.6, mean_shift and l2_lr, All-300 test prompts and counter-bias subset): total gap (d) - (c) = [(d) - (a)] predictability difference + [(a) - (b)] cross-model label shift + [(b) - (c)] probe-direction transfer loss, reported with 1,000-resample pair-cluster 95% bootstrap CIs alongside pairwise label agreement and Cohen's kappa. Tiered parity check vs summary_fixes_1_2.json: <=0.005 pass, 0.005-0.02 pass with appendix note, >0.02 abort.",
+  "outcome": "Parity passed in the 0.005-0.02 appendix-note tier (max |Delta| = 0.0142); on Shared Counter-Bias, mean_shift had 98.3% label shift / 1.7% direction loss vs. 50.6% / 49.4% for l2_lr; on All-300, mean_shift had 31.2% / 68.8% vs. 63.9% / 36.1% for l2_lr."
+}

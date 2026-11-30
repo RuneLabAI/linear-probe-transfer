@@ -1,0 +1,10 @@
+{
+  "id": "08_four_family_lofo",
+  "study": "Four-Family Out-of-Family Replication and LOFO Multi-Source",
+  "stage": "v5",
+  "script": "scripts/eval_four_family.py",
+  "result_json": "results/summary_four_family.json",
+  "format": "verbatim",
+  "rule": "Part A Covariance-Inversion: SUPPORTED iff on the 18 brand-new out-of-family pairs at 0.6 -> 0.6, transferred AUROC increases monotonically (<= 1 adjacent 1-SD inversion) as gamma -> 1.0 AND as C -> 0 on >= 3/4 tasks, AND matched retention vs native w(gamma) is highest at gamma = 1.0 (mean_shift) on >= 3/4 tasks; otherwise KILL. Part A Eigenvector Alignment: SUPPORTED iff on the 18 brand-new out-of-family pairs at 0.6 -> 0.6 on >= 3/4 tasks: (a) median Spearman rho(log lambda_k, signed r_k) > +0.30 with >= 15/18 pairs positive, (b) Delta(Q1 - Q4) >= +0.15 on >= 15/18 pairs, and (c) median cos(R w_A(gamma), w_B(gamma)) monotone as gamma -> 1.0 (<= 1 adjacent 1-SD inversion); otherwise INCONCLUSIVE or KILL. Part B LOFO-MeanShift-FamBal vs median single-source out-of-family mean_shift at 0.6 -> 0.6 across all 6 targets. Ceiling guard: if median(AUROC_native - AUROC_single_med) < 0.01, task is marked AT CEILING (counts only toward no-loss and alignment, not gap_closed). Otherwise SUPPORTED iff ALL FOUR hold: (1) median gap_closed >= 25% on all non-ceiling tasks (>= 2 tasks); (2) no task loses > 0.005 AUROC on 4/4 tasks; (3) LOFO-MeanShift-FamBal beats single-source median on >= 5/6 targets for each non-ceiling task; (4) median cos(w_multi,B, w_native,B) > median single-source cos(R w_A(1.0), w_native,B) on 4/4 tasks. Otherwise KILL / MARGINAL.",
+  "outcome": "Part A strict monotonicity NOT_MET (2/4 both monotone, 4/4 peak retention at gamma = 1.0); Part A eigenvector alignment MET (4/4 tasks, 18/18 pairs); Part B LOFO MET all four criteria (38.3%-45.7% gap closed on non-ceiling tasks; 5/6-6/6 targets; 4/4 cosine gains)."
+}

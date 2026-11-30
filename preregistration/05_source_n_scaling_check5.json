@@ -1,0 +1,11 @@
+{
+  "id": "05_source_n_scaling_check5",
+  "study": "Source-Training-Size Gap Test (Check #5)",
+  "stage": "v6.1",
+  "recorded_timestamp_utc": "2026-11-29T16:19:33Z",
+  "script": "scripts/run_paper2_final_local_checks.py",
+  "result_json": "results/summary_paper2_combined_and_check5.json",
+  "format": "verbatim",
+  "rule": "Prediction: the median AUROC gap (mean_shift - l2_lr(C*)) decreases as source training size grows from 50 to 100 to 200 to all available, on >= 3/4 mechanism tasks. Criterion met iff the gap at the largest n is smaller than at n = 50 on >= 3/4 tasks, with pair-cluster 95% CIs on the difference excluding zero.",
+  "outcome": "NOT_MET (0/4 tasks; Paul/XSTest gap widened by +0.0413, 95% CI [+0.0181, +0.0618])."
+}

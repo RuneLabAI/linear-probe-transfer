@@ -1,0 +1,10 @@
+{
+  "id": "06_map_family_n600",
+  "study": "Map-Family Test at N=600 (Whitened Rotation & Nonlinear Maps)",
+  "stage": "v6",
+  "script": "scripts/eval_map_family_cpu.py",
+  "result_json": "results/summary_map_family.json",
+  "format": "verbatim",
+  "rule": "Rule A -- Whitened-rotation prediction (tests the covariance-inversion mechanism): SUPPORTED iff M0 beats M1 (at the CV-selected eps) by >= 0.01 median mean_shift AUROC on >= 3/4 tasks, with pair-cluster 95% bootstrap CIs excluding zero. REVERSED iff M1 beats M0 by >= 0.01 on >= 3/4 tasks with CIs excluding zero. Otherwise INCONCLUSIVE. Rule B -- Nonlinear maps at N = 600: HELPS iff M3 beats M0 by >= 0.01 median mean_shift AUROC on >= 3/4 tasks, with pair-cluster CIs excluding zero, and no task loses more than 0.005. Otherwise NOT HELPFUL AT N = 600. M2, M4, M5 are secondary and cannot change the verdict.",
+  "outcome": "Rule A MET on 4/4 tasks (both depths 0.6 and 0.5); Rule B NOT_MET (0/4 tasks; worst delta = -0.0371)."
+}

@@ -1,0 +1,10 @@
+{
+  "id": "02_cov_inversion_sweep",
+  "study": "Covariance-Inversion Sweep (Original 12)",
+  "stage": "v4",
+  "script": "scripts/eval_cov_sweep.py",
+  "result_json": "results/summary_cov_sweep.json",
+  "format": "verbatim",
+  "rule": "Covariance explanation SUPPORTED if transferred AUROC increases monotonically (allowing at most one adjacent inversion within seed noise) as gamma -> 1.0 AND as C -> 0, on at least 3 of 4 tasks at 0.6 -> 0.6, AND retention vs matched native w(gamma) is highest at gamma = 1.0 on at least 3 of 4 tasks. Otherwise KILL.",
+  "outcome": "MET (4/4 monotone gamma -> 1.0, 3/4 monotone C -> 0, 4/4 peak retention at gamma = 1.0)."
+}
