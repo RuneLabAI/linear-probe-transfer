@@ -1,0 +1,13 @@
+{
+  "id": "16_v9b_score_distill_item_bootstrap",
+  "study": "1D Score Distillation & Paired Test-Item Bootstrap (v9b)",
+  "stage": "v9b",
+  "internal_prereg_commit": "c2260c0",
+  "script": "scripts/eval_v9b.py",
+  "result_json": "results/v9b_score_distill.json",
+  "item_bootstrap_json": "results/v9b_item_bootstrap.json",
+  "raw_rule_file": "preregistration/pre_registered_v9b_rules.json",
+  "format": "verbatim",
+  "rule": "Folded Orthogonal Procrustes BEATS 1D Score Distillation on a given anchor bank (SQuAD, Mixed, or In-Domain) iff Procrustes outperforms 1D Score Distillation in All-30 pair-median mean_shift AUROC on the 4-task core mean (with BOTH pair-cluster AND two-way source x target 95% CIs > 0), or ties within +/-0.005 while preserving a single shared task-agnostic rotation; conversely, 1D Score Distillation BEATS Procrustes iff it exceeds Procrustes by >= +0.01 on >= 3/5 tasks with both pair-cluster and two-way 95% CIs > 0 and no task loses > 0.005. Report exact 1,000-resample paired test-item 95% CIs and combined pair x item 95% CIs honestly in Table 23 and Limitations (4), flagging any margin whose item or pair x item CI crosses zero.",
+  "outcome": "Parity passed (max |Delta| = 0.00205 <= 0.005); Procrustes beat 1D score distillation on SQuAD (+0.034 4T ms, two-way [+0.014, +0.044]) and 4-Domain Mixed (+0.013 4T ms, two-way [+0.007, +0.022]) and tied on In-Domain mean_shift (+0.003, two-way [-0.007, +0.007]; l2_lr -0.007 4T, deepset 0.972 vs. 0.956); 1,000-resample item and pair x item CIs excluded zero on core ms-lr (XS/TQA/MATH), Mixed deepset, In-Domain XS/TQA/deepset, and 4/4 LOFO 6-target joint CIs, while flagging MATH-500 (n=108) In-Domain gains ([-0.003, +0.037]) crossing zero."
+}

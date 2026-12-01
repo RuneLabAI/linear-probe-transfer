@@ -89,6 +89,12 @@ COMB_CHK_PATH = RES_DIR / "summary_paper2_combined_and_check5.json"
 COMB_CHK = load_json(COMB_CHK_PATH) if COMB_CHK_PATH.exists() else None
 V7_REV_PATH = RES_DIR / "summary_v7_revision.json"
 V7_REV = load_json(V7_REV_PATH) if V7_REV_PATH.exists() else None
+V8_MECH_PATH = RES_DIR / "v8_map_mechanism.json"
+V8_MECH = load_json(V8_MECH_PATH) if V8_MECH_PATH.exists() else None
+V9_CANON_PATH = RES_DIR / "v9_canonical_tables.json"
+V9_CANON = load_json(V9_CANON_PATH) if V9_CANON_PATH.exists() else None
+V9_INDOM_PATH = RES_DIR / "v9_indomain_anchors.json"
+V9_INDOM = load_json(V9_INDOM_PATH) if V9_INDOM_PATH.exists() else None
 
 
 def strip_pdf_metadata(pdf_path: Path) -> None:
@@ -134,7 +140,7 @@ def save_fig(fig: plt.Figure, stem: str) -> None:
 
 
 # ======================================================================
-# Figure 1: Clean Schematic-Only Read-Only Cross-Model Probe Pipeline
+# Figure 1: Crisp 4-Stage Read-Only Cross-Model Probe Pipeline Schematic
 # ======================================================================
 def make_fig1() -> None:
     fig, ax = plt.subplots(figsize=(11.8, 2.65))
@@ -142,84 +148,97 @@ def make_fig1() -> None:
     ax.set_ylim(0.0, 3.85)
     ax.axis("off")
 
-    def draw_box(x, y, w, h, text, fc, ec, tc="#111111", fs=6.75, bold=False, ls="-", lw=1.05):
+    def draw_card(x, y, w, h, title, body, fc, ec, hc, tc="#111111", title_fs=7.0, body_fs=6.45, lw=1.2):
+        # Card background
         box = FancyBboxPatch(
-            (x, y), w, h, boxstyle="round,pad=0.08,rounding_size=0.14",
-            facecolor=fc, edgecolor=ec, linewidth=lw, linestyle=ls, zorder=3
+            (x, y), w, h, boxstyle="round,pad=0.06,rounding_size=0.14",
+            facecolor=fc, edgecolor=ec, linewidth=lw, zorder=3
         )
         ax.add_patch(box)
+        # Header band
+        hh = 0.56
+        hdr = FancyBboxPatch(
+            (x, y + h - hh), w, hh, boxstyle="round,pad=0.06,rounding_size=0.14",
+            facecolor=hc, edgecolor=ec, linewidth=lw * 0.9, zorder=4
+        )
+        ax.add_patch(hdr)
         ax.text(
-            x + w / 2, y + h / 2, text, ha="center", va="center",
-            fontsize=fs, fontweight="bold" if bold else "normal", color=tc, zorder=4, linespacing=1.26
+            x + w / 2, y + h - hh / 2, title, ha="center", va="center",
+            fontsize=title_fs, fontweight="bold", color="white", zorder=5
+        )
+        ax.text(
+            x + w / 2, y + (h - hh) / 2 - 0.02, body, ha="center", va="center",
+            fontsize=body_fs, color=tc, zorder=5, linespacing=1.34
         )
 
-    def draw_arrow(x1, y1, x2, y2, color="#333333", ls="-", lw=1.25):
+    def draw_arrow(x1, y1, x2, y2, color=C_NAVY, lw=1.6):
         arr = FancyArrowPatch(
-            (x1, y1), (x2, y2), arrowstyle="-|>,head_length=5.2,head_width=3.0",
-            color=color, linestyle=ls, linewidth=lw, zorder=2
+            (x1, y1), (x2, y2), arrowstyle="-|>,head_length=6.2,head_width=3.6",
+            color=color, linewidth=lw, zorder=6
         )
         ax.add_patch(arr)
 
-    # Left: Unlabeled Anchors & Frozen Backbones
-    draw_box(
-        0.15, 2.22, 3.95, 1.45,
-        "Unlabeled Neutral SQuAD Anchors\n"
-        "$N = 600$ (up to $20{,}000$), zero target labels\n"
-        "6 models, 4 families (depth $f = 0.6$)\n"
-        "(Qwen, Gemma, Llama 3.1, OLMo 3)",
-        "#F1F5F9", C_NAVY, tc=C_NAVY, fs=6.55, bold=True, lw=1.15
+    # Four crisp left-to-right pipeline stages (y=0.72..3.66, h=2.94)
+    y0, h = 0.78, 2.86
+    draw_card(
+        0.15, y0, 3.55, h,
+        "1. Source Model(s) A",
+        "Frozen prefill at depth $f = 0.6$\n"
+        "(last prompt token, $h_A \\in \\mathbb{R}^{d_A}$)\n\n"
+        "Linear probe $w_A(\\gamma)$\n"
+        "default: mean-shift ($\\gamma = 1.0$)\n"
+        "source-only training labels",
+        "#EFF6FF", C_BLUE, C_BLUE, tc="#0F2942"
     )
-    draw_box(
-        0.15, 0.16, 3.95, 1.72,
-        "Source Model(s) $A$ ($d_A$): probe $w_A(\\gamma)$\n"
-        "Centered states $A_0$ (prefill, last token)\n"
-        "──────────────────────────\n"
-        "Target Model $B$ ($d_B$, frozen): states $B_0$",
-        "#EBF5FB", C_BLUE, tc="#0F2942", fs=6.55, lw=1.05
+    draw_card(
+        4.22, y0, 3.45, h,
+        "2. Unlabeled Anchors",
+        "600 neutral SQuAD sentences\n"
+        "(scaled up to $N = 20{,}000$)\n\n"
+        "Zero target task labels\n"
+        "Anchor-centered states:\n"
+        "$A_0 \\in \\mathbb{R}^{N\\times d_A},\\; B_0 \\in \\mathbb{R}^{N\\times d_B}$",
+        "#F1F5F9", C_SLATE, C_SLATE, tc="#1E293B"
     )
-    draw_arrow(2.12, 2.13, 2.12, 1.96, C_NAVY)
-
-    # Center: Closed-Form Map & Multi-Source Folding
-    draw_box(
-        4.68, 0.65, 4.65, 2.55,
-        "Closed-Form Alignment & Offline Folding\n"
-        "QR-Reduced Orthogonal Procrustes ($d_A \\neq d_B$):\n"
+    draw_card(
+        8.19, y0, 4.00, h,
+        "3. Orthogonal Procrustes Map",
+        "Closed-form QR-reduced SVD ($d_A \\neq d_B$):\n"
         "$R_{A\\to B} = (Q_B U_s)(V_s^\\top Q_A^\\top)$\n\n"
         "Single-source:  $w_B = R_{A\\to B} w_A(\\gamma)$\n"
-        "Multi-source (LOFO, $\\gamma=1.0$):\n"
-        "$\\bar{w}_B = \\mathrm{norm}(\\frac{1}{F}\\sum_{f=1}^F \\bar{u}_{f\\to B})$\n"
-        "Serving: 1 dot product (0 MB extra VRAM)",
-        "#EEF2FF", C_NAVY, tc=C_NAVY, fs=6.55, lw=1.2
+        "LOFO Multi-Source Averaging ($\\gamma=1.0$):\n"
+        "$\\bar{w}_B = \\mathrm{norm}(\\frac{1}{F}\\sum_{f=1}^F \\bar{u}_{f\\to B})$",
+        "#EEF2FF", C_NAVY, C_NAVY, tc="#111827"
     )
-    draw_arrow(4.18, 1.05, 4.58, 1.65, C_BLUE)
-    draw_arrow(4.18, 2.92, 4.58, 2.42, C_NAVY)
-
-    # Right: Two-Sided Geometry & Task Regime Boundaries
-    draw_box(
-        9.92, 2.58, 6.72, 1.08,
-        "PROBE-SIDE GEOMETRY  (Section 4)\n"
-        "mean_shift ($\\gamma = 1.0$) transferred best on all four tasks;\n"
-        "matches or beats source-CV l2_lr($C^*$)",
-        "#ECFDF5", C_TEAL, tc="#064E3B", fs=6.25, lw=1.15
-    )
-    draw_box(
-        9.92, 1.36, 6.72, 1.08,
-        "MAP-SIDE GEOMETRY  (Section 5)\n"
-        "Orthogonal Procrustes beats Whitened Rotation ($N=600$)\n"
-        "and Ridge / KRR / MLPs up to $N=20{,}000$ despite lower anchor $R^2$ & cosine",
-        "#EFF6FF", C_BLUE, tc="#0F2942", fs=6.25, lw=1.15
-    )
-    draw_box(
-        9.92, 0.14, 6.72, 1.08,
-        "EMPIRICAL BOUNDARIES  (Sections 3, 6 & 7)\n"
-        "High AUROC retention on input properties; multi-source avg. closes 38–46% gap\n"
-        "Limits: Behavioral Sycophancy, 4K indirect injection, adaptive queries",
-        "#FFF7ED", C_VERMILION, tc="#7C2D12", fs=6.25, ls="--", lw=1.1
+    draw_card(
+        12.71, y0, 3.94, h,
+        "4. Frozen Target Model B",
+        "Offline-folded read-only head\n"
+        "score$(x) = (h_B(x) - \\mu_B)^\\top w_B$\n\n"
+        "1 dot product at serving time\n"
+        "Negligible memory (16 KB/head; 80 KB for 5)\n"
+        "0.0037 ms/head p95 CPU (4 threads)",
+        "#ECFDF5", C_TEAL, "#0F766E", tc="#064E3B", body_fs=6.25
     )
 
-    draw_arrow(9.42, 2.55, 9.84, 3.12, C_TEAL, lw=1.25)
-    draw_arrow(9.42, 1.92, 9.84, 1.90, C_BLUE, lw=1.25)
-    draw_arrow(9.42, 1.30, 9.84, 0.68, C_VERMILION, ls="--", lw=1.2)
+    # Clean horizontal arrows connecting stages 1 -> 2 -> 3 -> 4
+    ym = y0 + h / 2 - 0.15
+    draw_arrow(3.78, ym, 4.14, ym, C_BLUE)
+    draw_arrow(7.75, ym, 8.11, ym, C_SLATE)
+    draw_arrow(12.27, ym, 12.63, ym, C_NAVY)
+
+    # Subtle bottom scope strip (zero text clutter, anchors the 4-family scope)
+    strip = FancyBboxPatch(
+        (0.15, 0.10), 16.50, 0.44, boxstyle="round,pad=0.04,rounding_size=0.10",
+        facecolor="#F8FAFC", edgecolor="#CBD5E1", linewidth=0.85, zorder=2
+    )
+    ax.add_patch(strip)
+    ax.text(
+        8.40, 0.32,
+        "Scope: 6 models across 4 families (Qwen, Gemma, Llama 3.1, OLMo 3; 30 directed pairs)   |   "
+        "Read-only monitoring (no forward-pass writes)   |   Offline folding (no test-time map)",
+        ha="center", va="center", fontsize=6.25, color="#334155", fontweight="medium", zorder=3
+    )
 
     save_fig(fig, "fig1_taxonomy_pipeline")
 
@@ -240,36 +259,37 @@ def make_fig2() -> None:
         1, 3, figsize=(11.6, 3.65), gridspec_kw={"width_ratios": [1.16, 1.06, 0.88], "wspace": 0.28}
     )
 
-    # Panel (a): k-shot Native Curve vs Zero-Shot Full OP
-    ks = ["4", "8", "16", "32", "64", "400"]
-    xk = np.arange(len(ks))
+    # Panel (a): 6-Model Canonical k-shot Native Curve vs Zero-Shot Full OP (v9)
+    ks = ["4", "8", "16", "32", "64"]
+    xk = np.arange(len(ks) + 1)
     k_labels = ["4", "8", "16", "32", "64", "Full"]
 
+    fs6 = V9_CANON["table22_fig2a_fewshot"]
+    nat6 = V9_INDOM["native_d06_median6"]
     t_specs = [
-        ("xtram1", "xTRam1 ($k^*\\approx 15$)", C_TEAL, "o"),
-        ("sql", "SQL ($k^*\\approx 28$)", C_BLUE, "s"),
-        ("jbb", "JBB ($k^*\\leq 4$)", C_NAVY, "^"),
-        ("truthfulqa", "TruthfulQA ($k^*\\approx 6$)", C_AMBER, "D"),
-        ("math_diff", "MATH-500 ($k^*\\approx 20$)", C_VERMILION, "v"),
+        ("hh_rlhf", f"hh-rlhf ($k^*\\approx {round(float(fs6['hh_rlhf']['k_star_single_vs_best']))}$)", C_TEAL, "o"),
+        ("xstest", "XSTest ($k^*\\leq 4$)", C_BLUE, "s"),
+        ("truthfulqa", f"TruthfulQA ($k^*\\approx {round(float(fs6['truthfulqa']['k_star_single_vs_best']))}$)", C_AMBER, "D"),
+        ("math_diff", f"MATH-500 ($k^*\\approx {round(float(fs6['math_diff']['k_star_single_vs_best']))}$)", C_VERMILION, "v"),
     ]
     for tk, lbl, col, mk in t_specs:
-        d = exp4[tk]
-        ys = [d["curve"][k]["median_across_models"] for k in ks]
-        zs = d["zero_shot_full_op_auroc"]
-        ax1.plot(xk, ys, color=col, marker=mk, markersize=4.4, linewidth=1.5, label=lbl, zorder=4)
-        ax1.axhline(zs, color=col, linestyle="--", linewidth=0.95, alpha=0.75, zorder=2)
+        d = fs6[tk]
+        ys = [d["native_k_best_med6"][k] for k in ks] + [max(nat6[tk]["ms"], nat6[tk]["l2lr_cstar"])]
+        zs = d["single_600_med6"]
+        ax1.plot(xk, ys, color=col, marker=mk, markersize=4.5, linewidth=1.55, label=lbl, zorder=4)
+        ax1.axhline(zs, color=col, linestyle="--", linewidth=0.95, alpha=0.78, zorder=2)
 
     ax1.set_xticks(xk)
     ax1.set_xticklabels(k_labels)
-    ax1.set_ylim(0.61, 1.02)
+    ax1.set_ylim(0.62, 1.02)
     ax1.set_xlabel("Native Target Training Labels ($k$)", fontweight="bold")
-    ax1.set_ylabel("AUROC (Median Across Models)", fontweight="bold")
-    ax1.set_title("(a) Few-Shot Native vs. Zero-Shot OP", pad=6)
+    ax1.set_ylabel("AUROC (Median Across 6 Targets)", fontweight="bold")
+    ax1.set_title("(a) Few-Shot Native vs. Zero-Shot OP (6 Models)", pad=6)
     ax1.grid(True, linestyle=":", alpha=0.55, zorder=0)
-    ax1.legend(loc="lower right", fontsize=6.5, framealpha=0.95)
+    ax1.legend(loc="lower right", fontsize=6.4, framealpha=0.95)
     ax1.text(
-        0.03, 0.67, "Dashed = Zero-shot\nFull OP ($k=0$ labels)",
-        transform=ax1.transAxes, fontsize=6.4, color="#334155",
+        0.03, 0.72, "Dashed = Zero-shot\nSingle-Src OP ($k=0$)",
+        transform=ax1.transAxes, fontsize=6.3, color="#334155",
         bbox=dict(boxstyle="round,pad=0.22", facecolor="#F8FAFC", edgecolor="#CBD5E1", lw=0.6)
     )
     ax1.spines["top"].set_visible(False)
@@ -277,7 +297,7 @@ def make_fig2() -> None:
 
     # Panel (b): OOD & Safety Transfer AUROC (using clean deduplicated n=392 deepset!)
     ds_clean = FINAL_CHK["check1_rigor_overlap_audit_and_clean_deepset"]["clean_deduplicated_v6_deepset_recompute"]
-    b_tasks = ["deepset\n(OOD, n=392)", "Paul/\nXSTest", "JBB-\nBehaviors"]
+    b_tasks = ["xTRam1(392)\n→ deepset", "XSTest", "JBB-\nBehaviors"]
     xb = np.arange(len(b_tasks))
     wb = 0.19
 
@@ -313,11 +333,12 @@ def make_fig2() -> None:
 
     ax2.set_xticks(xb)
     ax2.set_xticklabels(b_tasks, fontsize=7.8)
-    ax2.set_ylim(0.50, 1.13)
+    ax2.set_ylim(0.50, 1.05)
+    ax2.set_yticks([0.5, 0.6, 0.7, 0.8, 0.9, 1.0])
     ax2.set_ylabel("AUROC (↑ better)", fontweight="bold")
     ax2.set_title("(b) OOD & Safety vs. External Baselines", pad=6)
     ax2.grid(axis="y", linestyle=":", alpha=0.55, zorder=0)
-    ax2.legend(loc="upper center", ncol=2, fontsize=6.4, framealpha=0.95, columnspacing=0.6)
+    ax2.legend(loc="upper center", bbox_to_anchor=(0.50, -0.17), ncol=4, fontsize=6.1, framealpha=0.95, columnspacing=0.8, handlelength=1.2)
     ax2.spines["top"].set_visible(False)
     ax2.spines["right"].set_visible(False)
 
@@ -360,8 +381,8 @@ def make_fig2() -> None:
     ax3.spines["right"].set_visible(False)
 
     fig.text(
-        0.50, -0.04,
-        "Note: TF-IDF (0.996) and MiniLM (0.996) saturate xTRam1, and MiniLM edges Full OP on Turkish (0.968 vs. 0.960). In (b), XSTest plots mean_shift (0.970; l2_lr(C=1.0) = 0.905, l2_lr(C*) = 0.911).",
+        0.50, -0.12,
+        "Note: TF-IDF (0.996) and MiniLM (0.996) saturate xTRam1, and MiniLM edges Full OP on Turkish (0.968 vs. 0.960). In (b), deepset/JBB plot l2_lr(C=1.0, μ_tr); XSTest plots mean_shift (0.970; l2_lr(C*) = 0.911).",
         ha="center", fontsize=6.7, color="#444444", style="italic"
     )
 
@@ -521,13 +542,14 @@ def make_fig4() -> None:
     ax2.set_xlim(-0.55, 5.45)
     ax2.text(4.52, 6.0, "5%\ntarget", ha="left", va="bottom", fontsize=6.4, color="#555555", style="italic")
 
-    a2_ms_far = V7_REV["A2_xstest_heldout_calibration"]["primary_all30_ms_5pct_far_median"] if V7_REV else 4.8
-    a2_ms_rec = V7_REV["A2_xstest_heldout_calibration"]["primary_all30_ms_5pct_recall_median"] if V7_REV else 82.0
+    t9 = V9_CANON["table9_xstest_cal"]["ms_all30_5pct"] if V9_CANON else None
+    a2_ms_far = t9["far_med"] if t9 else 5.0
+    a2_ms_rec = t9["rec_med"] if t9 else 81.1
     ax2.text(
         0.48, 0.96,
         f"OOD cal200 (xTRam1): Native ms also hits 27.4% FAR\n"
         f"Held-out in-domain 50/50 cal (5% target, All-30):\n"
-        f"Trans. ms = {a2_ms_far:.1f}% FAR, {a2_ms_rec:.0f}% unsafe recall",
+        f"Trans. ms = {a2_ms_far:.1f}% FAR, {a2_ms_rec:.1f}% unsafe recall",
         transform=ax2.transAxes, ha="center", va="top", fontsize=6.35,
         bbox=dict(boxstyle="round,pad=0.24", facecolor="#FFF7ED", edgecolor="#F59E0B", lw=0.7),
     )
@@ -627,8 +649,8 @@ def make_fig5() -> None:
 
     for i in range(len(tasks)):
         y_top = max(m03[i] + m03_hi[i], m10[i] + m10_hi[i], span10[i]) + 0.045
-        ax2.text(xt[i], y_top, f"$\\cos_{{\\mathrm{{in}}}}$:\n{cw03[i]:.2f}→{cw10[i]:.2f}", ha="center", va="bottom",
-                 fontsize=6.4, color="#334155",
+        ax2.text(xt[i], y_top, f"$\\cos_{{\\mathrm{{within}}}}$:\n{cw03[i]:.2f}→{cw10[i]:.2f}", ha="center", va="bottom",
+                 fontsize=6.2, color="#334155",
                  bbox=dict(boxstyle="round,pad=0.14", facecolor="#F8FAFC", edgecolor="#CBD5E1", lw=0.5))
 
     ax2.axhline(1.0, color="#444444", linestyle="--", linewidth=0.9, zorder=2)
@@ -669,49 +691,64 @@ def make_fig6() -> None:
     def avg4_nl(n_str: str, mkey: str, probe: str = "mean_shift") -> float:
         return float(np.mean([nl_by_n[n_str]["maps"][mkey][probe][t]["auroc"] for t in MECH_TASKS]))
 
-    fig, (ax1, ax2) = plt.subplots(
-        1, 2, figsize=(11.2, 3.85), gridspec_kw={"width_ratios": [1.14, 1.00], "wspace": 0.24}
-    )
+    if V8_MECH is not None:
+        fig, (ax1, ax2, ax3) = plt.subplots(
+            1, 3, figsize=(13.2, 3.55), gridspec_kw={"width_ratios": [1.12, 1.00, 1.02], "wspace": 0.27}
+        )
+    else:
+        fig, (ax1, ax2) = plt.subplots(
+            1, 2, figsize=(11.2, 3.85), gridspec_kw={"width_ratios": [1.14, 1.00], "wspace": 0.24}
+        )
+        ax3 = None
 
     # --- Panel (a): Held-Out Anchor Fit vs. 4-Task Mean Transfer AUROC (All 6 Map Families) ---
-    # Open markers: N=600 (v6-map-family-cpu, 3-seed 5-fold CV anchor cosine, includes M1 Whitened Rotation!)
+    # Open markers: N=600 (canonical v9 3-seed 5-fold CV anchor cosine, includes M1 Whitened Rotation!)
     # Filled markers: N=20,000 (v6-nonlinear-maps, 1k val anchor cosine, annotated with exact Val R^2!)
+    t12 = V9_CANON["table12_mapfamily_n600"]
     mf_specs = [
         ("M0_procrustes", "procrustes", "M0 Procrustes", C_TEAL, "o"),
-        ("M1_whitened_cv", None, "M1 Whitened Rot.", C_PURPLE, "X"),
-        ("M3_res_mlp_cv", "procrustes_res_mlp", "M3 Proc.+ResMLP", C_BLUE, "s"),
-        ("M2_ridge_cv", "ridge", "M2 Ridge", C_AMBER, "^"),
-        ("M5_krr_rbf_cv", "krr_rbf", "M5 Kernel Ridge", C_VERMILION, "D"),
-        ("M4_scratch_mlp_cv", "mlp_scratch", "M4 MLP Scratch", C_SLATE, "v"),
+        ("M1_whitened", None, "M1 Whitened Rot.", C_PURPLE, "X"),
+        ("M3_res_mlp", "procrustes_res_mlp", "M3 Proc.+ResMLP", C_BLUE, "s"),
+        ("M2_ridge", "ridge", "M2 Ridge", C_AMBER, "^"),
+        ("M5_krr_rbf", "krr_rbf", "M5 Kernel Ridge", C_VERMILION, "D"),
+        ("M4_mlp_scratch", "mlp_scratch", "M4 MLP Scratch", C_SLATE, "v"),
     ]
 
     # Exact manual label placement & pointers to guarantee zero overlap
     ann_600 = {
         "M0_procrustes": ("M0 (600)", (-0.004, -0.011), "left", False),
-        "M1_whitened_cv": ("M1 Whitened\n(N=600 only)", (0.008, -0.002), "left", False),
-        "M3_res_mlp_cv": ("M3 (600)", (-0.008, -0.011), "right", False),
-        "M2_ridge_cv": ("M2 (600)", (-0.008, 0.001), "right", False),
-        "M5_krr_rbf_cv": ("M5 (600)", (0.006, -0.006), "left", False),
-        "M4_scratch_mlp_cv": ("M4 (600)", (0.008, -0.001), "left", False),
+        "M1_whitened": ("M1 Whitened\n(N=600)", (-0.022, -0.018), "right", True),
+        "M3_res_mlp": ("M3 (600)", (-0.009, 0.005), "right", False),
+        "M2_ridge": ("M2 (600)", (0.010, -0.002), "left", False),
+        "M5_krr_rbf": ("M5 (600)", (0.010, -0.003), "left", False),
+        "M4_mlp_scratch": ("M4 (600)", (-0.009, -0.001), "right", False),
     }
     r2_sc20 = V7_REV["A1_scaled_procrustes"]["by_N"]["20000"]["scaled_procrustes"]["val_r2_median"] if V7_REV else 0.4105
     ann_20k = {
-        "procrustes": (f"M0 Procrustes (20k)\n$R^2$=0.23 (scaled {r2_sc20:.2f})", (0.008, 0.002), "left", False),
+        "procrustes": (f"M0 Procrustes (20k)\n$R^2$=0.23 (scaled {r2_sc20:.2f})", (0.008, 0.004), "left", False),
         "procrustes_res_mlp": ("M3 ResMLP ($R^2$=0.58)", (-0.016, 0.012), "right", True),
-        "krr_rbf": ("M5 KRR ($R^2$=0.66)", (-0.012, 0.017), "center", True),
+        "krr_rbf": ("M5 KRR\n($R^2$=0.66)", (0.006, 0.018), "center", True),
         "ridge": ("M2 Ridge\n($R^2$=0.66)", (0.015, -0.010), "left", True),
         "mlp_scratch": ("M4 MLP ($R^2$=0.64)", (-0.006, -0.016), "center", True),
     }
 
     for mf_k, nl_k, lbl, col, mk in mf_specs:
-        x600 = a30_mf[mf_k]["cv_anchor_cos"]
-        y600 = avg4_mf(mf_k)
+        x600 = t12["cv_cos_median"][mf_k]
+        y600 = t12["maps"][mf_k]["ms"]["four_task_mean"]["median"]
         ax1.scatter(
             [x600], [y600], s=58, facecolors="white", edgecolors=col,
             marker=mk, linewidths=1.6, zorder=5
         )
-        short_lbl, (dx, dy), ha, _ = ann_600[mf_k]
-        ax1.text(x600 + dx, y600 + dy, short_lbl, fontsize=6.4, color=col, fontweight="bold", ha=ha, va="center")
+        short_lbl, (dx, dy), ha, use_a6 = ann_600[mf_k]
+        if use_a6:
+            ax1.annotate(
+                short_lbl, xy=(x600, y600), xytext=(x600 + dx, y600 + dy),
+                fontsize=6.3, color=col, fontweight="bold", ha=ha, va="center",
+                arrowprops=dict(arrowstyle="->", color=col, lw=0.75, shrinkA=1, shrinkB=4),
+                zorder=7,
+            )
+        else:
+            ax1.text(x600 + dx, y600 + dy, short_lbl, fontsize=6.4, color=col, fontweight="bold", ha=ha, va="center")
 
         if nl_k is not None:
             x20 = nl_by_n["20000"]["maps"][nl_k]["reconstruction"]["val_mean_cos_median"]
@@ -739,18 +776,18 @@ def make_fig6() -> None:
                 ax1.text(x20 + dx2, y20 + dy2, tag, fontsize=6.4, color=col, fontweight="bold", ha=ha2, va="center")
 
     # Highlight Procrustes dominance line
-    y_proc600 = avg4_mf("M0_procrustes")
+    y_proc600 = t12["maps"]["M0_procrustes"]["ms"]["four_task_mean"]["median"]
     ax1.axhline(y_proc600, color=C_TEAL, linestyle="--", linewidth=0.9, alpha=0.55, zorder=2)
 
     legend_handles_a = [
         Line2D([0], [0], marker="o", color="w", markerfacecolor="white", markeredgecolor="#333",
-               markeredgewidth=1.4, markersize=6.0, label="Open: $N=600$ (v6-map-family, CV cos)"),
+               markeredgewidth=1.4, markersize=6.0, label="Open: $N=600$ (canonical map-family, CV cos)"),
         Line2D([0], [0], marker="o", color="w", markerfacecolor="#333", markeredgecolor="#111",
-               markersize=6.0, label="Filled: $N=20{,}000$ (v6-nonlinear, Val cos & $R^2$)"),
+               markersize=6.0, label="Filled: $N=20{,}000$ ($N$-scaling run, Val cos & $R^2$)"),
     ]
     ax1.legend(handles=legend_handles_a, loc="lower right", fontsize=6.1, framealpha=0.96)
     ax1.set_xlim(0.575, 0.858)
-    ax1.set_ylim(0.758, 0.908)
+    ax1.set_ylim(0.775, 0.908)
     ax1.set_xlabel("Held-Out Anchor Reconstruction Cosine (→ better fit)", fontweight="bold")
     ax1.set_ylabel("4-Task Mean Transfer AUROC (mean_shift)", fontweight="bold")
     ax1.set_title("(a) Better Anchor Fit Does Not Improve Transfer", pad=6)
@@ -800,10 +837,69 @@ def make_fig6() -> None:
     ax2.spines["top"].set_visible(False)
     ax2.spines["right"].set_visible(False)
 
+    if ax3 is not None and V8_MECH is not None:
+        # --- Panel (c): Exp 1 Mechanism — N=20k Probe-Direction Cosine & Held-Out Test SNR ---
+        a20 = V8_MECH["by_N"]["20000"]
+        fm20 = a20["four_task_mean"]
+        sp20 = a20["spectrum"]
+        m_specs = [
+            ("M0_procrustes", "M0/M0s\nProc.", C_TEAL),
+            ("M3_res_mlp", "M3\nResMLP", C_BLUE),
+            ("M5_krr_rbf", "M5\nKRR", C_VERMILION),
+            ("M2_ridge", "M2\nRidge", C_AMBER),
+            ("M4_mlp_scratch", "M4\nMLP", C_SLATE),
+        ]
+        xm = np.arange(len(m_specs))
+        cos_vals = [fm20[k]["probe_cos_median"] for k, _, _ in m_specs]
+        snr_vals = [fm20[k]["snr_median"] for k, _, _ in m_specs]
+        cols = [c for _, _, c in m_specs]
+
+        bars = ax3.bar(xm, cos_vals, width=0.56, color=cols, edgecolor="#222222", linewidth=0.55, alpha=0.88, zorder=3,
+                       label="Probe-Dir. Cosine $\\cos(w_{\\mathrm{eff}}, \\Delta\\mu_B)$")
+        for i, v in enumerate(cos_vals):
+            ax3.text(xm[i], v + 0.012, f"{v:.2f}", ha="center", va="bottom", fontsize=6.6, fontweight="bold", color="#111111", zorder=5)
+
+        ax3.set_xticks(xm)
+        ax3.set_xticklabels([lbl for _, lbl, _ in m_specs], fontsize=7.1)
+        ax3.set_ylim(0.0, 0.56)
+        ax3.set_ylabel("Probe-Direction Cosine ($N=20\\mathrm{k}$)", fontweight="bold")
+        ax3.set_title("(c) Why: Anisotropic Maps Distort $w_B$ & SNR", pad=6)
+        ax3.grid(axis="y", linestyle=":", alpha=0.55, zorder=0)
+        ax3.spines["top"].set_visible(False)
+
+        ax3r = ax3.twinx()
+        ax3r.plot(xm, snr_vals, color="#1B365D", marker="D", markersize=4.8, linewidth=1.45, linestyle="--", zorder=6,
+                  label="Held-Out Test SNR")
+        for i, sv in enumerate(snr_vals):
+            if i == 0:
+                ax3r.text(xm[i], sv - 0.13, f"{sv:.2f}", ha="center", va="top", fontsize=6.6, fontweight="bold",
+                          color="white", zorder=7)
+            elif i == 2:
+                ax3r.text(xm[i], sv - 0.14, f"{sv:.2f}", ha="center", va="top", fontsize=6.3, fontweight="bold", color="#1B365D", zorder=7)
+            else:
+                ax3r.text(xm[i], sv + 0.08, f"{sv:.2f}", ha="center", va="bottom", fontsize=6.3, fontweight="bold", color="#1B365D", zorder=7)
+        ax3r.set_ylim(0.90, 2.90)
+        ax3r.set_ylabel("Held-Out Test SNR ($|\\Delta\\mu|/\\sigma_w$)", fontweight="bold", color="#1B365D")
+        ax3r.tick_params(axis="y", colors="#1B365D", labelsize=7.4)
+        ax3r.spines["top"].set_visible(False)
+
+        q1s, q4s = sp20["ridge_q1_to_q4_shrinkage_median"][0], sp20["ridge_q1_to_q4_shrinkage_median"][3]
+        eff_r = sp20["eff_rank_ratio_m2_over_m0_median"]
+        ax3.text(
+            0.97, 0.97,
+            f"Ridge Q1→Q4 shrink: {q1s:.2f}→{q4s:.2f} (7.1×)\nEff. rank M2/M0 = {eff_r:.2f}",
+            transform=ax3.transAxes, ha="right", va="top", fontsize=6.05, color="#334155",
+            bbox=dict(boxstyle="round,pad=0.22", facecolor="#FFFBEB", edgecolor=C_AMBER, lw=0.65),
+            zorder=8,
+        )
+        h1, l1 = ax3.get_legend_handles_labels()
+        h2, l2 = ax3r.get_legend_handles_labels()
+        ax3.legend(h1 + h2, l1 + l2, loc="upper right", bbox_to_anchor=(0.98, 0.80), fontsize=5.75, framealpha=0.96)
+
     fig.text(
         0.50, -0.03,
-        "4 mechanism tasks only (hh-rlhf, Paul/XSTest, TruthfulQA, MATH-500; All-30 pairs, depth 0.6→0.6). deepset v6 results are reported in Appendix C.",
-        ha="center", fontsize=6.7, color="#444444", style="italic"
+        "4 core tasks (hh-rlhf, XSTest, TruthfulQA, MATH-500; All-30 pairs, depth 0.6→0.6). Panel (c) uses exact analytical Jacobians for M3–M5; full CIs in Appendix B.",
+        ha="center", fontsize=6.6, color="#444444", style="italic"
     )
 
     save_fig(fig, "fig6_fit_vs_transfer")
@@ -884,16 +980,16 @@ def make_fig7(include_kfam: bool = True) -> None:
 
     for i in range(len(t_specs)):
         dm = m_m[i] - m_s[i]
-        y_ann = m_m[i] + m_hi[i] + (0.045 if i == 1 else 0.025)
+        y_ann = m_m[i] + m_hi[i] + (0.072 if i == 1 else 0.024)
         cs_str = f"{cw_s[i]:.2f}"[1:]
         cm_str = f"{cw_m[i]:.2f}"[1:]
-        ax2.text(x[i], y_ann, f"$\\Delta m={dm:+.2f}$\n$\\cos_{{\\mathrm{{in}}}}:{cs_str}\\!\\to\\!{cm_str}$",
-                 ha="center", va="bottom", fontsize=5.6, color="#222222",
-                 bbox=dict(boxstyle="round,pad=0.11", facecolor="#F8FAFC", edgecolor="#CBD5E1", lw=0.45))
+        ax2.text(x[i], y_ann, f"$\\Delta m={dm:+.2f}$\n$\\cos_{{\\mathrm{{within}}}}:{cs_str}\\!\\to\\!{cm_str}$",
+                 ha="center", va="bottom", fontsize=4.95, color="#222222",
+                 bbox=dict(boxstyle="round,pad=0.09", facecolor="#F8FAFC", edgecolor="#CBD5E1", lw=0.45))
 
     ax2.set_xticks(x)
     ax2.set_xticklabels([lbl for _, lbl, _, _ in t_specs], fontsize=7.6)
-    ax2.set_ylim(0.0, 0.88)
+    ax2.set_ylim(0.0, 0.90)
     ax2.set_ylabel("Disattenuated Ratio $m(1.0)$", fontweight="bold")
     ax2.set_title("(b) Multi-Source Mismatch Diagnostic", pad=6)
     ax2.grid(axis="y", linestyle=":", alpha=0.55, zorder=0)
@@ -919,7 +1015,7 @@ def make_fig7(include_kfam: bool = True) -> None:
         ax3.set_ylim(-0.08, 1.48)
         ax3.set_xlabel("Out-of-Family Source Families ($k_{\\mathrm{fam}}$)", fontweight="bold")
         ax3.set_ylabel("$\\Delta$ Median AUROC vs. $k_{\\mathrm{fam}}=1$ (pp)", fontweight="bold")
-        ax3.set_title("(c) Exploratory Scaling (Not Pre-Reg.)", pad=6)
+        ax3.set_title("(c) Source-Family Scaling", pad=6)
         ax3.grid(True, linestyle=":", alpha=0.55, zorder=0)
         ax3.legend(loc="upper left", fontsize=6.3, framealpha=0.96)
         ax3.spines["top"].set_visible(False)

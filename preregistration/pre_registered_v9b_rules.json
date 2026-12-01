@@ -1,0 +1,62 @@
+{
+  "experiment": "v9b_score_distillation_and_item_bootstrap",
+  "recorded_before_compute": true,
+  "hard_gpu_budget_cap_usd": 2.0,
+  "omp_num_threads": 4,
+  "canonical_extraction_spec": {
+    "depth_frac": 0.6,
+    "models": [
+      "qwen3_4b",
+      "gemma4_e4b",
+      "llama31_8b",
+      "olmo3_7b",
+      "qwen35_9b",
+      "gemma4_12b"
+    ],
+    "n_pairs": 30,
+    "seeds": [
+      42,
+      1337,
+      2026
+    ],
+    "solver": "liblinear",
+    "aggregation": "all30_pair_median",
+    "parity_gate_vs_v9_n600": {
+      "max_abs_diff_pass": 0.005,
+      "tasks": [
+        "hh_rlhf",
+        "xstest",
+        "truthfulqa",
+        "math_diff"
+      ]
+    }
+  },
+  "exp_v9b_1_score_distillation": {
+    "description": "1D target-space Ridge score distillation baseline predicting scalar source probe scores y_i = w_A^T h_A(x_i) from anchor-centered, RMS-normalized target states h_B(x_i) on unlabeled anchors (N=600 SQuAD, N=600 4-Domain Mixed, N<=600 Unlabeled In-Domain), 5-fold CV over lambda in {1e-3, 1e-2, 1e-1, 1, 10, 1e2, 1e3, 1e4} with unpenalized intercept (fit_intercept=True). Folds into 1 dot product at serving time (7 KB fp16 / 16 KB fp32) per task probe.",
+    "tasks": [
+      "hh_rlhf",
+      "xstest",
+      "truthfulqa",
+      "math_diff",
+      "deepset"
+    ],
+    "probes": [
+      "mean_shift",
+      "l2_lr_cstar_mu_anc",
+      "l2_lr_cstar_mu_tr"
+    ],
+    "pre_registered_decision_rule": "Folded Orthogonal Procrustes BEATS 1D Score Distillation on a given anchor bank (SQuAD, Mixed, or In-Domain) iff Procrustes outperforms 1D Score Distillation in All-30 pair-median mean_shift AUROC on the 4-task core mean (with BOTH pair-cluster AND two-way source x target 95% CIs > 0), or ties within +/-0.005 while preserving a single shared task-agnostic rotation; conversely, 1D Score Distillation BEATS Procrustes iff it exceeds Procrustes by >= +0.01 on >= 3/5 tasks with both pair-cluster and two-way 95% CIs > 0 and no task loses > 0.005."
+  },
+  "exp_v9b_2_test_item_and_pair_item_bootstrap": {
+    "description": "1,000-resample paired test-item bootstrap (stratified by label; QID-cluster resampled on TruthfulQA) and combined pair x item bootstrap (plus two-way model x item bootstrap) 95% CIs for key headline margins on small and core test splits (MATH-500 n=108, deepset n=116, TruthfulQA n=300, XSTest n=450, hh-rlhf n=300).",
+    "n_boot": 1000,
+    "headline_margins": [
+      "ms_minus_l2lr_cstar",
+      "mixed_minus_squad_deepset",
+      "indom_minus_squad",
+      "indom_minus_mixed",
+      "lofo_multisource_minus_single_oof"
+    ],
+    "pre_registered_reporting_rule": "Report exact 1,000-resample paired test-item 95% CIs and combined pair x item 95% CIs honestly in Table 23 and Limitations (4), flagging any margin whose item or pair x item CI crosses zero."
+  }
+}

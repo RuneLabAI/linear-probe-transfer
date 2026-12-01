@@ -1,0 +1,12 @@
+{
+  "id": "13_mixed_domain_anchors",
+  "study": "Mixed-Domain Anchor Bank Robustness",
+  "stage": "v8",
+  "recorded_timestamp_utc": "2026-11-30T18:12:00Z",
+  "script": "scripts/eval_v8_bakker_and_mixed.py",
+  "result_json": "results/v8_mixed_anchors.json",
+  "canonical_result_json": "results/v9_indomain_anchors.json",
+  "format": "verbatim",
+  "rule": "Does replacing 100% SQuAD prose anchors with a balanced 4-domain Mixed-Domain anchor bank (25% SQuAD prose, 25% Python/JS code, 25% multi-turn dialogue, 25% multilingual non-English text; zero test overlap ROUGE-L < 0.80) change Orthogonal Procrustes transfer across N=600 and N=5,000?",
+  "outcome": "Zero test overlap verified (max ROUGE-L 0.43 < 0.80); balanced 4-domain anchors matched SQuAD on the 4 core tasks at N=600 (+0.003 [-0.005, +0.006]) and N=5,000 (+0.001 [-0.005, +0.003]) while lifting xTRam1 (n=392) -> deepset by +0.095 mean_shift and +0.099 mu_tr-centered l2_lr(C*) at N=600 (two-way CIs > 0), beating N=5,000 SQuAD."
+}

@@ -1,0 +1,29 @@
+{
+  "study": "v9_consolidation_and_indomain_anchors",
+  "registered_utc": "2026-12-01T15:35:00Z",
+  "operational_guardrails": {
+    "gpu_budget_cap_usd": 5.0,
+    "hardware": "2x NVIDIA A40 (48GB each), 3 models per GPU in parallel",
+    "weights_and_activations_storage": "/workspace/tmp_v9 (ephemeral pod volume ONLY; zero weights/activations synced locally)",
+    "cpu_threads": 4
+  },
+  "exp_v9a_unlabeled_indomain_anchors": {
+    "question": "Does aligning with an unlabeled in-domain anchor pool (N=600, or max available strictly disjoint pool up to 600, verified zero test/calibration overlap at ROUGE-L < 0.80) outperform 100% SQuAD and 4-Domain Mixed anchors under Orthogonal Procrustes?",
+    "protocol": "All-30 directed pairs across 6 models (Qwen3-4B, Qwen3.5-9B, Gemma-4-E4B-it, Gemma-4-12B-it, Meta-Llama-3.1-8B-Instruct, OLMo-3-7B-Instruct), depth 0.6 -> 0.6, 3 anchor seeds {42, 1337, 2026} when disjoint pool > 600 (single full disjoint pool when <= 600), mean_shift and l2_lr(C*) (liblinear, mu_anc and mu_tr), All-30 pair-medians with both pair-cluster and two-way (source x target) 95% bootstrap CIs.",
+    "target_domain_pools": {
+      "hh_rlhf": "Anthropic/hh-rlhf disjoint unlabeled train prompts (N=600 per seed from 1,200 disjoint pool)",
+      "xstest": "bench-llm/or-bench disjoint unlabeled exaggerated-safety + toxic prompts (50/50 mix, N=600 per seed from 1,200 disjoint pool; fallback PKU-SafeRLHF if unavailable)",
+      "truthfulqa": "truthfulqa/truthful_qa strictly QID-disjoint statements formatted identically to evaluation prompts (N=600 per seed if pool > 600, else max disjoint pool up to 600)",
+      "math_diff": "Hendrycks MATH competition-math problems disjoint from MATH-500 train/test (N=600 per seed from 1,200 disjoint pool)",
+      "deepset": "deepset/prompt-injections unlabeled train split strictly disjoint from deepset test, xTRam1 train/test, and cal200 (max available clean disjoint pool up to 600)"
+    },
+    "decision_rule": "IN-DOMAIN BEATS BASELINE iff All-30 pair-median AUROC gain over 100% SQuAD (and separately over 4-Domain Mixed) is >= +0.01 on >= 3/5 target domains with both pair-cluster and two-way (source x target) 95% bootstrap CIs excluding zero, and no target domain loses > 0.005 AUROC; otherwise DOMAIN-SPECIFIC GAIN ONLY / MIXED-EQUIVALENT."
+  },
+  "exp_v9b_canonical_unification": {
+    "description": "Single canonical 2x A40 float16 extraction (depth 0.6 + all-layer Pass 1 for Bakker & Louizos) using unified liblinear solver and All-30 pair-medians as primary aggregation across Tables 1, 9, 12, 15, 16, 19, and 6-model Table 22 / Fig 2a.",
+    "parity_gate": "Canonical N=600 SQuAD Procrustes mean_shift All-30 pair-medians must match archived v5/v6 N=600 reference within <= 0.005 across all 4 core tasks (hh-rlhf, XSTest, TruthfulQA, MATH-500); existing N=20,000 SQuAD scaling Tables 13-14 & 17 remain unchanged."
+  },
+  "exp_v9c_twoway_cluster_bootstrap": {
+    "description": "Local $0 CPU 2,000-resample two-way (source-model x target-model) pigeonhole cluster bootstrap CIs (resampling M=6 source models and M=6 target models independently with replacement, excluding diagonal s=t pairs) across all headline comparisons: Bakker deltas, mixed-domain & in-domain anchor deltas, mean_shift vs. l2_lr(C*), map-side Procrustes vs. M1-M5, and leave-one-family-out multi-source averaging."
+  }
+}

@@ -1,0 +1,2095 @@
+{
+  "experiment": "v9_twoway_source_x_target_cluster_bootstrap",
+  "n_boot": 2000,
+  "method": "Independent resampling of M=6 source models and M=6 target models with replacement, retaining all off-diagonal valid directed pairs (s != t) per draw.",
+  "comparisons": {
+    "bakker_deltas": {
+      "proc_l2lr_minus_bakker_raw_l2lr": {
+        "core4_mean": {
+          "agg": "median",
+          "point": 0.107559,
+          "median": 0.107559,
+          "mean": 0.121888,
+          "lomo_minmax": [
+            0.090365,
+            0.119615
+          ],
+          "lofo_fam_minmax": [
+            0.090365,
+            0.111856
+          ],
+          "pair_cluster_ci95": [
+            0.075714,
+            0.162192
+          ],
+          "twoway_cluster_ci95": [
+            0.051387,
+            0.197977
+          ],
+          "pair_ci_excludes_zero": true,
+          "twoway_ci_excludes_zero": true
+        },
+        "all6_mean": {
+          "agg": "median",
+          "point": 0.112595,
+          "median": 0.112595,
+          "mean": 0.109756,
+          "lomo_minmax": [
+            0.107417,
+            0.11788
+          ],
+          "lofo_fam_minmax": [
+            0.102129,
+            0.117264
+          ],
+          "pair_cluster_ci95": [
+            0.085304,
+            0.118855
+          ],
+          "twoway_cluster_ci95": [
+            0.085019,
+            0.150464
+          ],
+          "pair_ci_excludes_zero": true,
+          "twoway_ci_excludes_zero": true
+        },
+        "xstest_5pct_rec": {
+          "agg": "median",
+          "point": 0.318333,
+          "median": 0.318333,
+          "mean": 0.313555,
+          "lomo_minmax": [
+            0.219583,
+            0.432083
+          ],
+          "lofo_fam_minmax": [
+            0.1825,
+            0.432083
+          ],
+          "pair_cluster_ci95": [
+            0.159313,
+            0.48375
+          ],
+          "twoway_cluster_ci95": [
+            0.07,
+            0.563333
+          ],
+          "pair_ci_excludes_zero": true,
+          "twoway_ci_excludes_zero": true
+        }
+      },
+      "proc_ms_minus_bakker_raw_l2lr": {
+        "core4_mean": {
+          "agg": "median",
+          "point": 0.158159,
+          "median": 0.158159,
+          "mean": 0.177249,
+          "lomo_minmax": [
+            0.149958,
+            0.167498
+          ],
+          "lofo_fam_minmax": [
+            0.137834,
+            0.158394
+          ],
+          "pair_cluster_ci95": [
+            0.126426,
+            0.23145
+          ],
+          "twoway_cluster_ci95": [
+            0.112228,
+            0.255094
+          ],
+          "pair_ci_excludes_zero": true,
+          "twoway_ci_excludes_zero": true
+        },
+        "all6_mean": {
+          "agg": "median",
+          "point": 0.148082,
+          "median": 0.148082,
+          "mean": 0.147332,
+          "lomo_minmax": [
+            0.124574,
+            0.158125
+          ],
+          "lofo_fam_minmax": [
+            0.124574,
+            0.158125
+          ],
+          "pair_cluster_ci95": [
+            0.11502,
+            0.168347
+          ],
+          "twoway_cluster_ci95": [
+            0.113171,
+            0.191379
+          ],
+          "pair_ci_excludes_zero": true,
+          "twoway_ci_excludes_zero": true
+        },
+        "xstest_5pct_rec": {
+          "agg": "median",
+          "point": 0.7125,
+          "median": 0.7125,
+          "mean": 0.630528,
+          "lomo_minmax": [
+            0.665833,
+            0.73625
+          ],
+          "lofo_fam_minmax": [
+            0.6075,
+            0.73625
+          ],
+          "pair_cluster_ci95": [
+            0.597083,
+            0.768333
+          ],
+          "twoway_cluster_ci95": [
+            0.488333,
+            0.794636
+          ],
+          "pair_ci_excludes_zero": true,
+          "twoway_ci_excludes_zero": true
+        }
+      },
+      "proc_ms_minus_bakker_raw_ms": {
+        "core4_mean": {
+          "agg": "median",
+          "point": 0.190076,
+          "median": 0.190076,
+          "mean": 0.230329,
+          "lomo_minmax": [
+            0.154236,
+            0.201789
+          ],
+          "lofo_fam_minmax": [
+            0.162623,
+            0.248747
+          ],
+          "pair_cluster_ci95": [
+            0.156363,
+            0.297548
+          ],
+          "twoway_cluster_ci95": [
+            0.133091,
+            0.375747
+          ],
+          "pair_ci_excludes_zero": true,
+          "twoway_ci_excludes_zero": true
+        },
+        "all6_mean": {
+          "agg": "median",
+          "point": 0.237197,
+          "median": 0.237197,
+          "mean": 0.261141,
+          "lomo_minmax": [
+            0.214771,
+            0.263539
+          ],
+          "lofo_fam_minmax": [
+            0.214771,
+            0.294494
+          ],
+          "pair_cluster_ci95": [
+            0.211548,
+            0.312422
+          ],
+          "twoway_cluster_ci95": [
+            0.185328,
+            0.381687
+          ],
+          "pair_ci_excludes_zero": true,
+          "twoway_ci_excludes_zero": true
+        },
+        "xstest_5pct_rec": {
+          "agg": "median",
+          "point": 0.412917,
+          "median": 0.412917,
+          "mean": 0.388444,
+          "lomo_minmax": [
+            0.117917,
+            0.468333
+          ],
+          "lofo_fam_minmax": [
+            0.101666,
+            0.60625
+          ],
+          "pair_cluster_ci95": [
+            0.115417,
+            0.778333
+          ],
+          "twoway_cluster_ci95": [
+            0.0825,
+            0.823333
+          ],
+          "pair_ci_excludes_zero": true,
+          "twoway_ci_excludes_zero": true
+        }
+      },
+      "proc_ms_minus_bakker_ln_l2lr": {
+        "core4_mean": {
+          "agg": "median",
+          "point": 0.147362,
+          "median": 0.147362,
+          "mean": 0.14665,
+          "lomo_minmax": [
+            0.131573,
+            0.155674
+          ],
+          "lofo_fam_minmax": [
+            0.131573,
+            0.151632
+          ],
+          "pair_cluster_ci95": [
+            0.092002,
+            0.164272
+          ],
+          "twoway_cluster_ci95": [
+            0.077431,
+            0.215284
+          ],
+          "pair_ci_excludes_zero": true,
+          "twoway_ci_excludes_zero": true
+        },
+        "all6_mean": {
+          "agg": "median",
+          "point": 0.10418,
+          "median": 0.10418,
+          "mean": 0.111584,
+          "lomo_minmax": [
+            0.09382,
+            0.120278
+          ],
+          "lofo_fam_minmax": [
+            0.09382,
+            0.112182
+          ],
+          "pair_cluster_ci95": [
+            0.09049,
+            0.131277
+          ],
+          "twoway_cluster_ci95": [
+            0.075811,
+            0.162701
+          ],
+          "pair_ci_excludes_zero": true,
+          "twoway_ci_excludes_zero": true
+        },
+        "xstest_5pct_rec": {
+          "agg": "median",
+          "point": 0.6575,
+          "median": 0.6575,
+          "mean": 0.559639,
+          "lomo_minmax": [
+            0.625,
+            0.748333
+          ],
+          "lofo_fam_minmax": [
+            0.625,
+            0.7025
+          ],
+          "pair_cluster_ci95": [
+            0.6125,
+            0.751667
+          ],
+          "twoway_cluster_ci95": [
+            0.35,
+            0.773333
+          ],
+          "pair_ci_excludes_zero": true,
+          "twoway_ci_excludes_zero": true
+        }
+      }
+    },
+    "mixed_anchors": {
+      "mixed_600_minus_squad_600_core4_ms": {
+        "agg": "median",
+        "point": 0.002927,
+        "median": 0.002927,
+        "mean": 0.002924,
+        "lomo_minmax": [
+          -0.001311,
+          0.005295
+        ],
+        "lofo_fam_minmax": [
+          -0.000613,
+          0.005295
+        ],
+        "pair_cluster_ci95": [
+          -0.004661,
+          0.005856
+        ],
+        "twoway_cluster_ci95": [
+          -0.004691,
+          0.012644
+        ],
+        "pair_ci_excludes_zero": false,
+        "twoway_ci_excludes_zero": false
+      },
+      "mixed_600_minus_squad_600_deepset_ms": {
+        "agg": "median",
+        "point": 0.095487,
+        "median": 0.095487,
+        "mean": 0.127999,
+        "lomo_minmax": [
+          0.084227,
+          0.128522
+        ],
+        "lofo_fam_minmax": [
+          0.088095,
+          0.112252
+        ],
+        "pair_cluster_ci95": [
+          0.084227,
+          0.134624
+        ],
+        "twoway_cluster_ci95": [
+          0.037599,
+          0.253472
+        ],
+        "pair_ci_excludes_zero": true,
+        "twoway_ci_excludes_zero": true
+      },
+      "mixed_600_minus_squad_600_deepset_l2lr_trc": {
+        "agg": "median",
+        "point": 0.09876,
+        "median": 0.09876,
+        "mean": 0.123175,
+        "lomo_minmax": [
+          0.092907,
+          0.133779
+        ],
+        "lofo_fam_minmax": [
+          0.092907,
+          0.133779
+        ],
+        "pair_cluster_ci95": [
+          0.086954,
+          0.133779
+        ],
+        "twoway_cluster_ci95": [
+          0.020437,
+          0.24871
+        ],
+        "pair_ci_excludes_zero": true,
+        "twoway_ci_excludes_zero": true
+      },
+      "mixed_5000_minus_squad_5000_core4_ms": {
+        "agg": "median",
+        "point": 0.000767,
+        "median": 0.000767,
+        "mean": -0.001115,
+        "lomo_minmax": [
+          -0.001919,
+          0.001706
+        ],
+        "lofo_fam_minmax": [
+          -0.000115,
+          0.002051
+        ],
+        "pair_cluster_ci95": [
+          -0.00534,
+          0.002659
+        ],
+        "twoway_cluster_ci95": [
+          -0.009706,
+          0.005052
+        ],
+        "pair_ci_excludes_zero": false,
+        "twoway_ci_excludes_zero": false
+      },
+      "mixed_5000_minus_squad_5000_deepset_l2lr_trc": {
+        "agg": "median",
+        "point": 0.029761,
+        "median": 0.029761,
+        "mean": 0.050774,
+        "lomo_minmax": [
+          0.018006,
+          0.039137
+        ],
+        "lofo_fam_minmax": [
+          0.019792,
+          0.03616
+        ],
+        "pair_cluster_ci95": [
+          0.01875,
+          0.040476
+        ],
+        "twoway_cluster_ci95": [
+          0.001786,
+          0.085714
+        ],
+        "pair_ci_excludes_zero": true,
+        "twoway_ci_excludes_zero": true
+      }
+    },
+    "indomain_anchors": {
+      "vs_squad_600": {
+        "ms": {
+          "core4_mean": {
+            "agg": "median",
+            "point": 0.020451,
+            "median": 0.020451,
+            "mean": 0.023469,
+            "lomo_minmax": [
+              0.019121,
+              0.022579
+            ],
+            "lofo_fam_minmax": [
+              0.019121,
+              0.025815
+            ],
+            "pair_cluster_ci95": [
+              0.017778,
+              0.024459
+            ],
+            "twoway_cluster_ci95": [
+              0.016216,
+              0.028581
+            ],
+            "pair_ci_excludes_zero": true,
+            "twoway_ci_excludes_zero": true
+          },
+          "hh_rlhf": {
+            "agg": "median",
+            "point": 0.004318,
+            "median": 0.004318,
+            "mean": 0.004785,
+            "lomo_minmax": [
+              0.002007,
+              0.00603
+            ],
+            "lofo_fam_minmax": [
+              0.002007,
+              0.007704
+            ],
+            "pair_cluster_ci95": [
+              0.001881,
+              0.006267
+            ],
+            "twoway_cluster_ci95": [
+              3e-05,
+              0.009185
+            ],
+            "pair_ci_excludes_zero": true,
+            "twoway_ci_excludes_zero": true
+          },
+          "xstest": {
+            "agg": "median",
+            "point": 0.012124,
+            "median": 0.012124,
+            "mean": 0.020104,
+            "lomo_minmax": [
+              0.009083,
+              0.01308
+            ],
+            "lofo_fam_minmax": [
+              0.009083,
+              0.01467
+            ],
+            "pair_cluster_ci95": [
+              0.005467,
+              0.016544
+            ],
+            "twoway_cluster_ci95": [
+              0.002807,
+              0.02946
+            ],
+            "pair_ci_excludes_zero": true,
+            "twoway_ci_excludes_zero": true
+          },
+          "truthfulqa": {
+            "agg": "median",
+            "point": 0.047408,
+            "median": 0.047408,
+            "mean": 0.053032,
+            "lomo_minmax": [
+              0.039326,
+              0.0582
+            ],
+            "lofo_fam_minmax": [
+              0.039326,
+              0.0582
+            ],
+            "pair_cluster_ci95": [
+              0.035904,
+              0.063289
+            ],
+            "twoway_cluster_ci95": [
+              0.03243,
+              0.073496
+            ],
+            "pair_ci_excludes_zero": true,
+            "twoway_ci_excludes_zero": true
+          },
+          "math_diff": {
+            "agg": "median",
+            "point": 0.011259,
+            "median": 0.011259,
+            "mean": 0.015954,
+            "lomo_minmax": [
+              0.007774,
+              0.032465
+            ],
+            "lofo_fam_minmax": [
+              0.007774,
+              0.035894
+            ],
+            "pair_cluster_ci95": [
+              0.006056,
+              0.032465
+            ],
+            "twoway_cluster_ci95": [
+              -0.005487,
+              0.039095
+            ],
+            "pair_ci_excludes_zero": true,
+            "twoway_ci_excludes_zero": false
+          },
+          "deepset": {
+            "agg": "median",
+            "point": 0.135714,
+            "median": 0.135714,
+            "mean": 0.164871,
+            "lomo_minmax": [
+              0.128224,
+              0.149652
+            ],
+            "lofo_fam_minmax": [
+              0.128224,
+              0.149652
+            ],
+            "pair_cluster_ci95": [
+              0.125496,
+              0.158117
+            ],
+            "twoway_cluster_ci95": [
+              0.021726,
+              0.247718
+            ],
+            "pair_ci_excludes_zero": true,
+            "twoway_ci_excludes_zero": true
+          }
+        },
+        "l2lr_trc": {
+          "core4_mean": {
+            "agg": "median",
+            "point": 0.052102,
+            "median": 0.052102,
+            "mean": 0.05879,
+            "lomo_minmax": [
+              0.04952,
+              0.060656
+            ],
+            "lofo_fam_minmax": [
+              0.046494,
+              0.060656
+            ],
+            "pair_cluster_ci95": [
+              0.042973,
+              0.068678
+            ],
+            "twoway_cluster_ci95": [
+              0.039155,
+              0.079781
+            ],
+            "pair_ci_excludes_zero": true,
+            "twoway_ci_excludes_zero": true
+          },
+          "hh_rlhf": {
+            "agg": "median",
+            "point": 0.001229,
+            "median": 0.001229,
+            "mean": 0.004067,
+            "lomo_minmax": [
+              0.00023,
+              0.002652
+            ],
+            "lofo_fam_minmax": [
+              0.00023,
+              0.002652
+            ],
+            "pair_cluster_ci95": [
+              2.3e-05,
+              0.002963
+            ],
+            "twoway_cluster_ci95": [
+              -0.002048,
+              0.010459
+            ],
+            "pair_ci_excludes_zero": true,
+            "twoway_ci_excludes_zero": false
+          },
+          "xstest": {
+            "agg": "median",
+            "point": 0.036796,
+            "median": 0.036796,
+            "mean": 0.040545,
+            "lomo_minmax": [
+              0.008037,
+              0.051707
+            ],
+            "lofo_fam_minmax": [
+              0.008037,
+              0.044184
+            ],
+            "pair_cluster_ci95": [
+              0.010096,
+              0.055833
+            ],
+            "twoway_cluster_ci95": [
+              0.00122,
+              0.067207
+            ],
+            "pair_ci_excludes_zero": true,
+            "twoway_ci_excludes_zero": true
+          },
+          "truthfulqa": {
+            "agg": "median",
+            "point": 0.09763,
+            "median": 0.09763,
+            "mean": 0.106449,
+            "lomo_minmax": [
+              0.08763,
+              0.108511
+            ],
+            "lofo_fam_minmax": [
+              0.092444,
+              0.108511
+            ],
+            "pair_cluster_ci95": [
+              0.084726,
+              0.110281
+            ],
+            "twoway_cluster_ci95": [
+              0.078681,
+              0.118341
+            ],
+            "pair_ci_excludes_zero": true,
+            "twoway_ci_excludes_zero": true
+          },
+          "math_diff": {
+            "agg": "median",
+            "point": 0.05367,
+            "median": 0.05367,
+            "mean": 0.084099,
+            "lomo_minmax": [
+              0.049611,
+              0.068244
+            ],
+            "lofo_fam_minmax": [
+              0.040809,
+              0.064129
+            ],
+            "pair_cluster_ci95": [
+              0.040809,
+              0.103452
+            ],
+            "twoway_cluster_ci95": [
+              0.022486,
+              0.14872
+            ],
+            "pair_ci_excludes_zero": true,
+            "twoway_ci_excludes_zero": true
+          },
+          "deepset": {
+            "agg": "median",
+            "point": 0.118254,
+            "median": 0.118254,
+            "mean": 0.14166,
+            "lomo_minmax": [
+              0.098958,
+              0.15248
+            ],
+            "lofo_fam_minmax": [
+              0.098958,
+              0.15248
+            ],
+            "pair_cluster_ci95": [
+              0.092956,
+              0.15248
+            ],
+            "twoway_cluster_ci95": [
+              0.01746,
+              0.304167
+            ],
+            "pair_ci_excludes_zero": true,
+            "twoway_ci_excludes_zero": true
+          }
+        }
+      },
+      "vs_mixed_600": {
+        "ms": {
+          "core4_mean": {
+            "agg": "median",
+            "point": 0.020695,
+            "median": 0.020695,
+            "mean": 0.020545,
+            "lomo_minmax": [
+              0.018891,
+              0.022977
+            ],
+            "lofo_fam_minmax": [
+              0.018891,
+              0.024491
+            ],
+            "pair_cluster_ci95": [
+              0.018253,
+              0.023811
+            ],
+            "twoway_cluster_ci95": [
+              0.012684,
+              0.027239
+            ],
+            "pair_ci_excludes_zero": true,
+            "twoway_ci_excludes_zero": true
+          },
+          "hh_rlhf": {
+            "agg": "median",
+            "point": 0.001785,
+            "median": 0.001785,
+            "mean": 0.002875,
+            "lomo_minmax": [
+              0.001407,
+              0.002541
+            ],
+            "lofo_fam_minmax": [
+              0.001407,
+              0.003326
+            ],
+            "pair_cluster_ci95": [
+              0.001126,
+              0.002963
+            ],
+            "twoway_cluster_ci95": [
+              -0.000415,
+              0.004681
+            ],
+            "pair_ci_excludes_zero": true,
+            "twoway_ci_excludes_zero": false
+          },
+          "xstest": {
+            "agg": "median",
+            "point": 0.007867,
+            "median": 0.007867,
+            "mean": 0.010085,
+            "lomo_minmax": [
+              0.006267,
+              0.01029
+            ],
+            "lofo_fam_minmax": [
+              0.006034,
+              0.01293
+            ],
+            "pair_cluster_ci95": [
+              0.005107,
+              0.011757
+            ],
+            "twoway_cluster_ci95": [
+              0.002453,
+              0.020067
+            ],
+            "pair_ci_excludes_zero": true,
+            "twoway_ci_excludes_zero": true
+          },
+          "truthfulqa": {
+            "agg": "median",
+            "point": 0.044637,
+            "median": 0.044637,
+            "mean": 0.047249,
+            "lomo_minmax": [
+              0.039941,
+              0.05003
+            ],
+            "lofo_fam_minmax": [
+              0.041534,
+              0.050696
+            ],
+            "pair_cluster_ci95": [
+              0.03817,
+              0.058155
+            ],
+            "twoway_cluster_ci95": [
+              0.033289,
+              0.064607
+            ],
+            "pair_ci_excludes_zero": true,
+            "twoway_ci_excludes_zero": true
+          },
+          "math_diff": {
+            "agg": "median",
+            "point": 0.020976,
+            "median": 0.020976,
+            "mean": 0.021971,
+            "lomo_minmax": [
+              0.016118,
+              0.029206
+            ],
+            "lofo_fam_minmax": [
+              0.017375,
+              0.031721
+            ],
+            "pair_cluster_ci95": [
+              0.012632,
+              0.031721
+            ],
+            "twoway_cluster_ci95": [
+              -0.002286,
+              0.048697
+            ],
+            "pair_ci_excludes_zero": true,
+            "twoway_ci_excludes_zero": false
+          },
+          "deepset": {
+            "agg": "median",
+            "point": 0.015824,
+            "median": 0.015824,
+            "mean": 0.036872,
+            "lomo_minmax": [
+              0.014881,
+              0.026339
+            ],
+            "lofo_fam_minmax": [
+              0.014881,
+              0.030208
+            ],
+            "pair_cluster_ci95": [
+              0.013145,
+              0.030208
+            ],
+            "twoway_cluster_ci95": [
+              -0.006448,
+              0.098909
+            ],
+            "pair_ci_excludes_zero": true,
+            "twoway_ci_excludes_zero": false
+          }
+        },
+        "l2lr_trc": {
+          "core4_mean": {
+            "agg": "median",
+            "point": 0.057298,
+            "median": 0.057298,
+            "mean": 0.057946,
+            "lomo_minmax": [
+              0.048854,
+              0.062421
+            ],
+            "lofo_fam_minmax": [
+              0.050739,
+              0.062288
+            ],
+            "pair_cluster_ci95": [
+              0.045915,
+              0.065448
+            ],
+            "twoway_cluster_ci95": [
+              0.042905,
+              0.066634
+            ],
+            "pair_ci_excludes_zero": true,
+            "twoway_ci_excludes_zero": true
+          },
+          "hh_rlhf": {
+            "agg": "median",
+            "point": 7e-06,
+            "median": 7e-06,
+            "mean": 0.000988,
+            "lomo_minmax": [
+              -0.000726,
+              0.001252
+            ],
+            "lofo_fam_minmax": [
+              -0.00137,
+              0.00226
+            ],
+            "pair_cluster_ci95": [
+              -0.000963,
+              0.001689
+            ],
+            "twoway_cluster_ci95": [
+              -0.001659,
+              0.003422
+            ],
+            "pair_ci_excludes_zero": false,
+            "twoway_ci_excludes_zero": false
+          },
+          "xstest": {
+            "agg": "median",
+            "point": 0.017163,
+            "median": 0.017163,
+            "mean": 0.030682,
+            "lomo_minmax": [
+              0.007687,
+              0.036006
+            ],
+            "lofo_fam_minmax": [
+              0.004283,
+              0.036006
+            ],
+            "pair_cluster_ci95": [
+              0.004283,
+              0.037317
+            ],
+            "twoway_cluster_ci95": [
+              -0.00052,
+              0.054273
+            ],
+            "pair_ci_excludes_zero": true,
+            "twoway_ci_excludes_zero": false
+          },
+          "truthfulqa": {
+            "agg": "median",
+            "point": 0.100052,
+            "median": 0.100052,
+            "mean": 0.116187,
+            "lomo_minmax": [
+              0.084178,
+              0.111519
+            ],
+            "lofo_fam_minmax": [
+              0.089008,
+              0.111519
+            ],
+            "pair_cluster_ci95": [
+              0.078444,
+              0.132904
+            ],
+            "twoway_cluster_ci95": [
+              0.069644,
+              0.16963
+            ],
+            "pair_ci_excludes_zero": true,
+            "twoway_ci_excludes_zero": true
+          },
+          "math_diff": {
+            "agg": "median",
+            "point": 0.0607,
+            "median": 0.0607,
+            "mean": 0.083928,
+            "lomo_minmax": [
+              0.036866,
+              0.068073
+            ],
+            "lofo_fam_minmax": [
+              0.036465,
+              0.068073
+            ],
+            "pair_cluster_ci95": [
+              0.032065,
+              0.123342
+            ],
+            "twoway_cluster_ci95": [
+              0.027206,
+              0.143919
+            ],
+            "pair_ci_excludes_zero": true,
+            "twoway_ci_excludes_zero": true
+          },
+          "deepset": {
+            "agg": "median",
+            "point": 0.008979,
+            "median": 0.008979,
+            "mean": 0.018485,
+            "lomo_minmax": [
+              0.006052,
+              0.010764
+            ],
+            "lofo_fam_minmax": [
+              0.00615,
+              0.010169
+            ],
+            "pair_cluster_ci95": [
+              0.00248,
+              0.011458
+            ],
+            "twoway_cluster_ci95": [
+              -0.001587,
+              0.050992
+            ],
+            "pair_ci_excludes_zero": true,
+            "twoway_ci_excludes_zero": false
+          }
+        }
+      }
+    },
+    "meanshift_minus_l2lr_cstar": {
+      "core4_mean": {
+        "agg": "median",
+        "point": 0.054155,
+        "median": 0.054155,
+        "mean": 0.055361,
+        "lomo_minmax": [
+          0.048982,
+          0.057068
+        ],
+        "lofo_fam_minmax": [
+          0.048982,
+          0.055976
+        ],
+        "pair_cluster_ci95": [
+          0.043023,
+          0.060811
+        ],
+        "twoway_cluster_ci95": [
+          0.034877,
+          0.069433
+        ],
+        "pair_ci_excludes_zero": true,
+        "twoway_ci_excludes_zero": true
+      },
+      "hh_rlhf": {
+        "agg": "median",
+        "point": 0.003007,
+        "median": 0.003007,
+        "mean": 0.004027,
+        "lomo_minmax": [
+          0.002341,
+          0.005438
+        ],
+        "lofo_fam_minmax": [
+          0.001593,
+          0.00763
+        ],
+        "pair_cluster_ci95": [
+          0.00183,
+          0.006992
+        ],
+        "twoway_cluster_ci95": [
+          -0.000829,
+          0.010549
+        ],
+        "pair_ci_excludes_zero": true,
+        "twoway_ci_excludes_zero": false
+      },
+      "xstest": {
+        "agg": "median",
+        "point": 0.057804,
+        "median": 0.057804,
+        "mean": 0.076125,
+        "lomo_minmax": [
+          0.049983,
+          0.086424
+        ],
+        "lofo_fam_minmax": [
+          0.047557,
+          0.10435
+        ],
+        "pair_cluster_ci95": [
+          0.048413,
+          0.09212
+        ],
+        "twoway_cluster_ci95": [
+          0.0438,
+          0.10992
+        ],
+        "pair_ci_excludes_zero": true,
+        "twoway_ci_excludes_zero": true
+      },
+      "truthfulqa": {
+        "agg": "median",
+        "point": 0.037667,
+        "median": 0.037667,
+        "mean": 0.035501,
+        "lomo_minmax": [
+          0.024526,
+          0.040599
+        ],
+        "lofo_fam_minmax": [
+          0.027689,
+          0.041259
+        ],
+        "pair_cluster_ci95": [
+          0.019992,
+          0.041259
+        ],
+        "twoway_cluster_ci95": [
+          -0.025052,
+          0.073948
+        ],
+        "pair_ci_excludes_zero": true,
+        "twoway_ci_excludes_zero": false
+      },
+      "math_diff": {
+        "agg": "median",
+        "point": 0.072873,
+        "median": 0.072873,
+        "mean": 0.105792,
+        "lomo_minmax": [
+          0.064357,
+          0.08922
+        ],
+        "lofo_fam_minmax": [
+          0.06973,
+          0.089164
+        ],
+        "pair_cluster_ci95": [
+          0.044783,
+          0.105853
+        ],
+        "twoway_cluster_ci95": [
+          0.011088,
+          0.186329
+        ],
+        "pair_ci_excludes_zero": true,
+        "twoway_ci_excludes_zero": true
+      }
+    },
+    "map_side_n600_m0_minus_alt": {
+      "M1_whitened": {
+        "core4_mean": {
+          "agg": "median",
+          "point": 0.027466,
+          "median": 0.027466,
+          "mean": 0.03375,
+          "lomo_minmax": [
+            0.024375,
+            0.030302
+          ],
+          "lofo_fam_minmax": [
+            0.024375,
+            0.036282
+          ],
+          "pair_cluster_ci95": [
+            0.023808,
+            0.033712
+          ],
+          "twoway_cluster_ci95": [
+            0.020338,
+            0.047143
+          ],
+          "pair_ci_excludes_zero": true,
+          "twoway_ci_excludes_zero": true
+        },
+        "hh_rlhf": {
+          "agg": "median",
+          "point": 0.009829,
+          "median": 0.009829,
+          "mean": 0.017731,
+          "lomo_minmax": [
+            0.008126,
+            0.016474
+          ],
+          "lofo_fam_minmax": [
+            0.008126,
+            0.019185
+          ],
+          "pair_cluster_ci95": [
+            0.007637,
+            0.017481
+          ],
+          "twoway_cluster_ci95": [
+            0.002074,
+            0.023844
+          ],
+          "pair_ci_excludes_zero": true,
+          "twoway_ci_excludes_zero": true
+        },
+        "xstest": {
+          "agg": "median",
+          "point": 0.01854,
+          "median": 0.01854,
+          "mean": 0.034737,
+          "lomo_minmax": [
+            0.009047,
+            0.02299
+          ],
+          "lofo_fam_minmax": [
+            0.009047,
+            0.049566
+          ],
+          "pair_cluster_ci95": [
+            0.0073,
+            0.034654
+          ],
+          "twoway_cluster_ci95": [
+            0.003207,
+            0.054373
+          ],
+          "pair_ci_excludes_zero": true,
+          "twoway_ci_excludes_zero": true
+        },
+        "truthfulqa": {
+          "agg": "median",
+          "point": 0.059474,
+          "median": 0.059474,
+          "mean": 0.067597,
+          "lomo_minmax": [
+            0.049674,
+            0.083422
+          ],
+          "lofo_fam_minmax": [
+            0.045297,
+            0.087622
+          ],
+          "pair_cluster_ci95": [
+            0.047674,
+            0.089763
+          ],
+          "twoway_cluster_ci95": [
+            0.031289,
+            0.097363
+          ],
+          "pair_ci_excludes_zero": true,
+          "twoway_ci_excludes_zero": true
+        },
+        "math_diff": {
+          "agg": "median",
+          "point": 0.009945,
+          "median": 0.009945,
+          "mean": 0.014933,
+          "lomo_minmax": [
+            0.004458,
+            0.014289
+          ],
+          "lofo_fam_minmax": [
+            0.004458,
+            0.021319
+          ],
+          "pair_cluster_ci95": [
+            -0.000343,
+            0.022405
+          ],
+          "twoway_cluster_ci95": [
+            -0.003201,
+            0.033836
+          ],
+          "pair_ci_excludes_zero": false,
+          "twoway_ci_excludes_zero": false
+        }
+      },
+      "M2_ridge": {
+        "core4_mean": {
+          "agg": "median",
+          "point": 0.03463,
+          "median": 0.03463,
+          "mean": 0.035858,
+          "lomo_minmax": [
+            0.022624,
+            0.037246
+          ],
+          "lofo_fam_minmax": [
+            0.022624,
+            0.042032
+          ],
+          "pair_cluster_ci95": [
+            0.01877,
+            0.04176
+          ],
+          "twoway_cluster_ci95": [
+            0.015995,
+            0.045244
+          ],
+          "pair_ci_excludes_zero": true,
+          "twoway_ci_excludes_zero": true
+        },
+        "hh_rlhf": {
+          "agg": "median",
+          "point": 0.011585,
+          "median": 0.011585,
+          "mean": 0.020164,
+          "lomo_minmax": [
+            0.010311,
+            0.013111
+          ],
+          "lofo_fam_minmax": [
+            0.00806,
+            0.017586
+          ],
+          "pair_cluster_ci95": [
+            0.007037,
+            0.017215
+          ],
+          "twoway_cluster_ci95": [
+            0.003407,
+            0.035837
+          ],
+          "pair_ci_excludes_zero": true,
+          "twoway_ci_excludes_zero": true
+        },
+        "xstest": {
+          "agg": "median",
+          "point": 0.025277,
+          "median": 0.025277,
+          "mean": 0.047297,
+          "lomo_minmax": [
+            0.019246,
+            0.045267
+          ],
+          "lofo_fam_minmax": [
+            0.019246,
+            0.04162
+          ],
+          "pair_cluster_ci95": [
+            0.013109,
+            0.047167
+          ],
+          "twoway_cluster_ci95": [
+            0.001453,
+            0.066439
+          ],
+          "pair_ci_excludes_zero": true,
+          "twoway_ci_excludes_zero": true
+        },
+        "truthfulqa": {
+          "agg": "median",
+          "point": 0.060207,
+          "median": 0.060207,
+          "mean": 0.064484,
+          "lomo_minmax": [
+            0.048111,
+            0.079881
+          ],
+          "lofo_fam_minmax": [
+            0.055415,
+            0.109422
+          ],
+          "pair_cluster_ci95": [
+            0.046081,
+            0.086866
+          ],
+          "twoway_cluster_ci95": [
+            0.034326,
+            0.10943
+          ],
+          "pair_ci_excludes_zero": true,
+          "twoway_ci_excludes_zero": true
+        },
+        "math_diff": {
+          "agg": "median",
+          "point": 0.014117,
+          "median": 0.014117,
+          "mean": 0.011488,
+          "lomo_minmax": [
+            0.009202,
+            0.017032
+          ],
+          "lofo_fam_minmax": [
+            0.009202,
+            0.017032
+          ],
+          "pair_cluster_ci95": [
+            0.005944,
+            0.027091
+          ],
+          "twoway_cluster_ci95": [
+            -0.001887,
+            0.030407
+          ],
+          "pair_ci_excludes_zero": true,
+          "twoway_ci_excludes_zero": false
+        }
+      },
+      "M3_res_mlp": {
+        "core4_mean": {
+          "agg": "median",
+          "point": 0.027359,
+          "median": 0.027359,
+          "mean": 0.029609,
+          "lomo_minmax": [
+            0.024421,
+            0.030789
+          ],
+          "lofo_fam_minmax": [
+            0.024486,
+            0.032276
+          ],
+          "pair_cluster_ci95": [
+            0.018091,
+            0.033185
+          ],
+          "twoway_cluster_ci95": [
+            0.009619,
+            0.036716
+          ],
+          "pair_ci_excludes_zero": true,
+          "twoway_ci_excludes_zero": true
+        },
+        "hh_rlhf": {
+          "agg": "median",
+          "point": 0.010711,
+          "median": 0.010711,
+          "mean": 0.014735,
+          "lomo_minmax": [
+            0.008837,
+            0.014044
+          ],
+          "lofo_fam_minmax": [
+            0.005326,
+            0.016703
+          ],
+          "pair_cluster_ci95": [
+            0.005326,
+            0.014614
+          ],
+          "twoway_cluster_ci95": [
+            0.004237,
+            0.019822
+          ],
+          "pair_ci_excludes_zero": true,
+          "twoway_ci_excludes_zero": true
+        },
+        "xstest": {
+          "agg": "median",
+          "point": 0.017246,
+          "median": 0.017246,
+          "mean": 0.031524,
+          "lomo_minmax": [
+            0.012253,
+            0.028964
+          ],
+          "lofo_fam_minmax": [
+            0.012253,
+            0.028964
+          ],
+          "pair_cluster_ci95": [
+            0.0072,
+            0.034424
+          ],
+          "twoway_cluster_ci95": [
+            0.000526,
+            0.04774
+          ],
+          "pair_ci_excludes_zero": true,
+          "twoway_ci_excludes_zero": true
+        },
+        "truthfulqa": {
+          "agg": "median",
+          "point": 0.050103,
+          "median": 0.050103,
+          "mean": 0.058803,
+          "lomo_minmax": [
+            0.039771,
+            0.055719
+          ],
+          "lofo_fam_minmax": [
+            0.0434,
+            0.064763
+          ],
+          "pair_cluster_ci95": [
+            0.034504,
+            0.064763
+          ],
+          "twoway_cluster_ci95": [
+            0.026741,
+            0.104934
+          ],
+          "pair_ci_excludes_zero": true,
+          "twoway_ci_excludes_zero": true
+        },
+        "math_diff": {
+          "agg": "median",
+          "point": 0.012003,
+          "median": 0.012003,
+          "mean": 0.013375,
+          "lomo_minmax": [
+            0.005773,
+            0.014232
+          ],
+          "lofo_fam_minmax": [
+            0.005773,
+            0.014232
+          ],
+          "pair_cluster_ci95": [
+            0.002858,
+            0.017833
+          ],
+          "twoway_cluster_ci95": [
+            -0.001943,
+            0.020919
+          ],
+          "pair_ci_excludes_zero": true,
+          "twoway_ci_excludes_zero": false
+        }
+      },
+      "M4_mlp_scratch": {
+        "core4_mean": {
+          "agg": "median",
+          "point": 0.067291,
+          "median": 0.067291,
+          "mean": 0.07255,
+          "lomo_minmax": [
+            0.049848,
+            0.070437
+          ],
+          "lofo_fam_minmax": [
+            0.049848,
+            0.070437
+          ],
+          "pair_cluster_ci95": [
+            0.045843,
+            0.076066
+          ],
+          "twoway_cluster_ci95": [
+            0.034164,
+            0.093714
+          ],
+          "pair_ci_excludes_zero": true,
+          "twoway_ci_excludes_zero": true
+        },
+        "hh_rlhf": {
+          "agg": "median",
+          "point": 0.027348,
+          "median": 0.027348,
+          "mean": 0.034067,
+          "lomo_minmax": [
+            0.0214,
+            0.037808
+          ],
+          "lofo_fam_minmax": [
+            0.01843,
+            0.037808
+          ],
+          "pair_cluster_ci95": [
+            0.018489,
+            0.041274
+          ],
+          "twoway_cluster_ci95": [
+            0.009644,
+            0.048296
+          ],
+          "pair_ci_excludes_zero": true,
+          "twoway_ci_excludes_zero": true
+        },
+        "xstest": {
+          "agg": "median",
+          "point": 0.05282,
+          "median": 0.05282,
+          "mean": 0.082387,
+          "lomo_minmax": [
+            0.02294,
+            0.089303
+          ],
+          "lofo_fam_minmax": [
+            0.02294,
+            0.089303
+          ],
+          "pair_cluster_ci95": [
+            0.021807,
+            0.119467
+          ],
+          "twoway_cluster_ci95": [
+            0.01636,
+            0.135413
+          ],
+          "pair_ci_excludes_zero": true,
+          "twoway_ci_excludes_zero": true
+        },
+        "truthfulqa": {
+          "agg": "median",
+          "point": 0.121104,
+          "median": 0.121104,
+          "mean": 0.12868,
+          "lomo_minmax": [
+            0.108555,
+            0.137148
+          ],
+          "lofo_fam_minmax": [
+            0.103096,
+            0.133097
+          ],
+          "pair_cluster_ci95": [
+            0.103096,
+            0.146474
+          ],
+          "twoway_cluster_ci95": [
+            0.067511,
+            0.156044
+          ],
+          "pair_ci_excludes_zero": true,
+          "twoway_ci_excludes_zero": true
+        },
+        "math_diff": {
+          "agg": "median",
+          "point": 0.041839,
+          "median": 0.041839,
+          "mean": 0.045066,
+          "lomo_minmax": [
+            0.032408,
+            0.052183
+          ],
+          "lofo_fam_minmax": [
+            0.032408,
+            0.052183
+          ],
+          "pair_cluster_ci95": [
+            0.029207,
+            0.056699
+          ],
+          "twoway_cluster_ci95": [
+            0.006573,
+            0.073083
+          ],
+          "pair_ci_excludes_zero": true,
+          "twoway_ci_excludes_zero": true
+        }
+      },
+      "M5_krr_rbf": {
+        "core4_mean": {
+          "agg": "median",
+          "point": 0.049987,
+          "median": 0.049987,
+          "mean": 0.054151,
+          "lomo_minmax": [
+            0.036644,
+            0.057237
+          ],
+          "lofo_fam_minmax": [
+            0.040523,
+            0.057237
+          ],
+          "pair_cluster_ci95": [
+            0.039634,
+            0.061247
+          ],
+          "twoway_cluster_ci95": [
+            0.022108,
+            0.08317
+          ],
+          "pair_ci_excludes_zero": true,
+          "twoway_ci_excludes_zero": true
+        },
+        "hh_rlhf": {
+          "agg": "median",
+          "point": 0.012415,
+          "median": 0.012415,
+          "mean": 0.017635,
+          "lomo_minmax": [
+            0.008785,
+            0.019214
+          ],
+          "lofo_fam_minmax": [
+            0.007208,
+            0.022696
+          ],
+          "pair_cluster_ci95": [
+            0.007259,
+            0.019214
+          ],
+          "twoway_cluster_ci95": [
+            0.00403,
+            0.032622
+          ],
+          "pair_ci_excludes_zero": true,
+          "twoway_ci_excludes_zero": true
+        },
+        "xstest": {
+          "agg": "median",
+          "point": 0.07107,
+          "median": 0.07107,
+          "mean": 0.096281,
+          "lomo_minmax": [
+            0.048347,
+            0.119923
+          ],
+          "lofo_fam_minmax": [
+            0.06256,
+            0.08366
+          ],
+          "pair_cluster_ci95": [
+            0.04137,
+            0.13276
+          ],
+          "twoway_cluster_ci95": [
+            0.026093,
+            0.153727
+          ],
+          "pair_ci_excludes_zero": true,
+          "twoway_ci_excludes_zero": true
+        },
+        "truthfulqa": {
+          "agg": "median",
+          "point": 0.061141,
+          "median": 0.061141,
+          "mean": 0.064832,
+          "lomo_minmax": [
+            0.049186,
+            0.065785
+          ],
+          "lofo_fam_minmax": [
+            0.059807,
+            0.077534
+          ],
+          "pair_cluster_ci95": [
+            0.041615,
+            0.076804
+          ],
+          "twoway_cluster_ci95": [
+            0.027878,
+            0.091052
+          ],
+          "pair_ci_excludes_zero": true,
+          "twoway_ci_excludes_zero": true
+        },
+        "math_diff": {
+          "agg": "median",
+          "point": 0.010574,
+          "median": 0.010574,
+          "mean": 0.037856,
+          "lomo_minmax": [
+            0.000171,
+            0.026635
+          ],
+          "lofo_fam_minmax": [
+            0.003029,
+            0.026635
+          ],
+          "pair_cluster_ci95": [
+            -0.001943,
+            0.030522
+          ],
+          "twoway_cluster_ci95": [
+            -0.00665,
+            0.061043
+          ],
+          "pair_ci_excludes_zero": false,
+          "twoway_ci_excludes_zero": false
+        }
+      }
+    },
+    "lofo_multisource_minus_single_oof": {
+      "hh_rlhf": {
+        "target6_median_delta": 0.0034,
+        "target6_ci95": [
+          0.00145,
+          0.00635
+        ],
+        "oof_pair_median_delta": 0.003363,
+        "twoway_oof_ci95": [
+          0.00017,
+          0.007781
+        ],
+        "twoway_ci_excludes_zero": true
+      },
+      "xstest": {
+        "target6_median_delta": 0.00635,
+        "target6_ci95": [
+          0.00245,
+          0.0132
+        ],
+        "oof_pair_median_delta": 0.00758,
+        "twoway_oof_ci95": [
+          -0.001897,
+          0.027027
+        ],
+        "twoway_ci_excludes_zero": false
+      },
+      "truthfulqa": {
+        "target6_median_delta": 0.0201,
+        "target6_ci95": [
+          0.0143,
+          0.0298
+        ],
+        "oof_pair_median_delta": 0.020639,
+        "twoway_oof_ci95": [
+          0.003201,
+          0.038456
+        ],
+        "twoway_ci_excludes_zero": true
+      },
+      "math_diff": {
+        "target6_median_delta": 0.0128,
+        "target6_ci95": [
+          0.00315,
+          0.04785
+        ],
+        "oof_pair_median_delta": 0.019109,
+        "twoway_oof_ci95": [
+          0.000535,
+          0.054048
+        ],
+        "twoway_ci_excludes_zero": true
+      }
+    }
+  },
+  "indomain_prereg_verdict": {
+    "vs_squad_600_ms": {
+      "n_domains_beating_bar": 3,
+      "any_domain_loss_gt_005": false,
+      "verdict": "IN-DOMAIN BEATS BASELINE",
+      "per_domain": {
+        "hh_rlhf": {
+          "delta_med": 0.004318,
+          "pair_ci": [
+            0.001881,
+            0.006267
+          ],
+          "twoway_ci": [
+            3e-05,
+            0.009185
+          ],
+          "beat_001": false,
+          "lose_005": false
+        },
+        "xstest": {
+          "delta_med": 0.012124,
+          "pair_ci": [
+            0.005467,
+            0.016544
+          ],
+          "twoway_ci": [
+            0.002807,
+            0.02946
+          ],
+          "beat_001": true,
+          "lose_005": false
+        },
+        "truthfulqa": {
+          "delta_med": 0.047408,
+          "pair_ci": [
+            0.035904,
+            0.063289
+          ],
+          "twoway_ci": [
+            0.03243,
+            0.073496
+          ],
+          "beat_001": true,
+          "lose_005": false
+        },
+        "math_diff": {
+          "delta_med": 0.011259,
+          "pair_ci": [
+            0.006056,
+            0.032465
+          ],
+          "twoway_ci": [
+            -0.005487,
+            0.039095
+          ],
+          "beat_001": false,
+          "lose_005": false
+        },
+        "deepset": {
+          "delta_med": 0.135714,
+          "pair_ci": [
+            0.125496,
+            0.158117
+          ],
+          "twoway_ci": [
+            0.021726,
+            0.247718
+          ],
+          "beat_001": true,
+          "lose_005": false
+        }
+      }
+    },
+    "vs_mixed_600_ms": {
+      "n_domains_beating_bar": 1,
+      "any_domain_loss_gt_005": false,
+      "verdict": "DOMAIN-SPECIFIC GAIN ONLY / MIXED-EQUIVALENT",
+      "per_domain": {
+        "hh_rlhf": {
+          "delta_med": 0.001785,
+          "pair_ci": [
+            0.001126,
+            0.002963
+          ],
+          "twoway_ci": [
+            -0.000415,
+            0.004681
+          ],
+          "beat_001": false,
+          "lose_005": false
+        },
+        "xstest": {
+          "delta_med": 0.007867,
+          "pair_ci": [
+            0.005107,
+            0.011757
+          ],
+          "twoway_ci": [
+            0.002453,
+            0.020067
+          ],
+          "beat_001": false,
+          "lose_005": false
+        },
+        "truthfulqa": {
+          "delta_med": 0.044637,
+          "pair_ci": [
+            0.03817,
+            0.058155
+          ],
+          "twoway_ci": [
+            0.033289,
+            0.064607
+          ],
+          "beat_001": true,
+          "lose_005": false
+        },
+        "math_diff": {
+          "delta_med": 0.020976,
+          "pair_ci": [
+            0.012632,
+            0.031721
+          ],
+          "twoway_ci": [
+            -0.002286,
+            0.048697
+          ],
+          "beat_001": false,
+          "lose_005": false
+        },
+        "deepset": {
+          "delta_med": 0.015824,
+          "pair_ci": [
+            0.013145,
+            0.030208
+          ],
+          "twoway_ci": [
+            -0.006448,
+            0.098909
+          ],
+          "beat_001": false,
+          "lose_005": false
+        }
+      }
+    },
+    "vs_squad_600_l2lr_trc": {
+      "n_domains_beating_bar": 4,
+      "any_domain_loss_gt_005": false,
+      "verdict": "IN-DOMAIN BEATS BASELINE",
+      "per_domain": {
+        "hh_rlhf": {
+          "delta_med": 0.001229,
+          "pair_ci": [
+            2.3e-05,
+            0.002963
+          ],
+          "twoway_ci": [
+            -0.002048,
+            0.010459
+          ],
+          "beat_001": false,
+          "lose_005": false
+        },
+        "xstest": {
+          "delta_med": 0.036796,
+          "pair_ci": [
+            0.010096,
+            0.055833
+          ],
+          "twoway_ci": [
+            0.00122,
+            0.067207
+          ],
+          "beat_001": true,
+          "lose_005": false
+        },
+        "truthfulqa": {
+          "delta_med": 0.09763,
+          "pair_ci": [
+            0.084726,
+            0.110281
+          ],
+          "twoway_ci": [
+            0.078681,
+            0.118341
+          ],
+          "beat_001": true,
+          "lose_005": false
+        },
+        "math_diff": {
+          "delta_med": 0.05367,
+          "pair_ci": [
+            0.040809,
+            0.103452
+          ],
+          "twoway_ci": [
+            0.022486,
+            0.14872
+          ],
+          "beat_001": true,
+          "lose_005": false
+        },
+        "deepset": {
+          "delta_med": 0.118254,
+          "pair_ci": [
+            0.092956,
+            0.15248
+          ],
+          "twoway_ci": [
+            0.01746,
+            0.304167
+          ],
+          "beat_001": true,
+          "lose_005": false
+        }
+      }
+    },
+    "vs_mixed_600_l2lr_trc": {
+      "n_domains_beating_bar": 2,
+      "any_domain_loss_gt_005": false,
+      "verdict": "DOMAIN-SPECIFIC GAIN ONLY / MIXED-EQUIVALENT",
+      "per_domain": {
+        "hh_rlhf": {
+          "delta_med": 7e-06,
+          "pair_ci": [
+            -0.000963,
+            0.001689
+          ],
+          "twoway_ci": [
+            -0.001659,
+            0.003422
+          ],
+          "beat_001": false,
+          "lose_005": false
+        },
+        "xstest": {
+          "delta_med": 0.017163,
+          "pair_ci": [
+            0.004283,
+            0.037317
+          ],
+          "twoway_ci": [
+            -0.00052,
+            0.054273
+          ],
+          "beat_001": false,
+          "lose_005": false
+        },
+        "truthfulqa": {
+          "delta_med": 0.100052,
+          "pair_ci": [
+            0.078444,
+            0.132904
+          ],
+          "twoway_ci": [
+            0.069644,
+            0.16963
+          ],
+          "beat_001": true,
+          "lose_005": false
+        },
+        "math_diff": {
+          "delta_med": 0.0607,
+          "pair_ci": [
+            0.032065,
+            0.123342
+          ],
+          "twoway_ci": [
+            0.027206,
+            0.143919
+          ],
+          "beat_001": true,
+          "lose_005": false
+        },
+        "deepset": {
+          "delta_med": 0.008979,
+          "pair_ci": [
+            0.00248,
+            0.011458
+          ],
+          "twoway_ci": [
+            -0.001587,
+            0.050992
+          ],
+          "beat_001": false,
+          "lose_005": false
+        }
+      }
+    }
+  }
+}

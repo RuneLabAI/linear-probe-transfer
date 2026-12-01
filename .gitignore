@@ -6,23 +6,38 @@ __pycache__/
 venv/
 .pytest_cache/
 
-# Secrets & local environment
+# Secrets, tokens & local environment
 .env
 .env.*
 *.pem
 *.key
+pod_session*.json
 
-# Large activation & model caches
+# Logs & LaTeX build junk
+*.log
+*.aux
+*.bbl
+*.blg
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.toc
+*.out
+main_anon.*
+
+# Large activation, dataset & model caches
 *.npz
 *.npy
 *.pt
 *.pth
 *.bin
 *.safetensors
+*.json.gz
 activations/
 activations_v6/
+work_*/
 
-# Generated figure/table build outputs
+# Generated figure/table build outputs (README PNGs live in assets/)
 figures/
 tables_v2/
 out_*/

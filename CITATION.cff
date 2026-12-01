@@ -9,11 +9,16 @@ authors:
     affiliation: "RuneLab.ai & Institute for Data Science and Artificial Intelligence, Boğaziçi University, Istanbul, Türkiye"
   - family-names: "Altun"
     given-names: "Hüseyin Oktay"
+    email: "oktay.altun@bogazici.edu.tr"
     affiliation: "Institute for Data Science and Artificial Intelligence, Boğaziçi University, Istanbul, Türkiye"
-date-released: "2026-11-30"
+date-released: "2026-12-01"
 url: "https://runelab.ai/research/linear-probe-transfer"
 repository-code: "https://github.com/RuneLabAI/linear-probe-transfer"
 license: MIT
+identifiers:
+  - type: other
+    value: "arXiv:2611.41870"
+    description: "arXiv preprint (v2, December 2026)"
 keywords:
   - cross-model probe transfer
   - linear probes
@@ -31,4 +36,8 @@ preferred-citation:
     - family-names: "Altun"
       given-names: "Hüseyin Oktay"
   year: 2026
-  url: "https://runelab.ai/research/linear-probe-transfer"
+  month: 12
+  identifiers:
+    - type: other
+      value: "arXiv:2611.41870"
+  url: "https://arxiv.org/abs/2611.41870"

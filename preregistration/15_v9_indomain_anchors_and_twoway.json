@@ -1,0 +1,14 @@
+{
+  "id": "15_v9_indomain_anchors_and_twoway",
+  "study": "Unlabeled In-Domain Anchors & Canonical Two-Way Consolidation (v9)",
+  "stage": "v9",
+  "recorded_timestamp_utc": "2026-12-01T15:35:00Z",
+  "internal_prereg_commit": "4169438",
+  "script": "scripts/eval_v9_canonical_and_indomain.py",
+  "result_json": "results/v9_indomain_anchors.json",
+  "twoway_result_json": "results/v9_twoway_bootstrap.json",
+  "raw_rule_file": "preregistration/pre_registered_v9_rules.json",
+  "format": "verbatim",
+  "rule": "IN-DOMAIN BEATS BASELINE iff All-30 pair-median AUROC gain over 100% SQuAD (and separately over 4-Domain Mixed) is >= +0.01 on >= 3/5 target domains with both pair-cluster and two-way (source x target) 95% bootstrap CIs excluding zero, and no target domain loses > 0.005 AUROC; otherwise DOMAIN-SPECIFIC GAIN ONLY / MIXED-EQUIVALENT.",
+  "outcome": "Parity passed (max |Delta| = 0.00119 <= 0.005); criterion MET vs. SQuAD (3/5 domains: XSTest +0.012, TruthfulQA +0.047, deepset +0.136; 4T +0.021, two-way [+0.016, +0.029]) and DOMAIN-SPECIFIC GAIN vs. 4-Domain Mixed (1/5 under two-way CI: TruthfulQA +0.045; 4T +0.021, two-way [+0.013, +0.027]; deepset +0.016 crosses zero); all major headline margins retained strictly positive two-way 95% CIs."
+}
